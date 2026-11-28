@@ -1,0 +1,24 @@
+# Ambiente virtual e Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Ferramentas de qualidade e cache local
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# Arquivos brutos de origem (originais pesados antes da otimização)
+raw_assets/
+raw_assets_obras/
+
+# Sistema operacional e editores
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+*.swp
+*~

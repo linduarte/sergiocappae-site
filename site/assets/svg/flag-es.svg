@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 38 22" role="img" aria-label="Español">
+  <rect width="38" height="22" fill="#AA151B"/>
+  <rect y="5.5" width="38" height="11" fill="#F1BF00"/>
+  <!-- Escudo simplificado -->
+  <g transform="translate(9.5, 7.5)">
+    <rect x="1.5" y="1" width="4" height="5" rx="1.5" fill="#AA151B" stroke="#7A4B00" stroke-width="0.4"/>
+    <rect x="1.5" y="1" width="2" height="2.5" fill="#F1BF00"/>
+    <rect x="3.5" y="3.5" width="2" height="2.5" fill="#F1BF00"/>
+    <rect x="0.3" y="1.5" width="0.7" height="4.5" fill="#C0C0C0"/>
+    <rect x="6.0" y="1.5" width="0.7" height="4.5" fill="#C0C0C0"/>
+    <path d="M1.8 0.8h3.4l-0.4-0.7H2.2z" fill="#AA151B"/>
+  </g>
+</svg>

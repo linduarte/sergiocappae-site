@@ -1,0 +1,122 @@
+Working copy changes:
+[38;5;2mA .gitignore[39m
+[38;5;2mA .python-version[39m
+[38;5;2mA .vscode\settings.json[39m
+[38;5;2mA pyproject.toml[39m
+[38;5;2mA site\assets\img\obras\full\pag 0.webp[39m
+[38;5;2mA site\assets\img\obras\full\pag 00.webp[39m
+[38;5;2mA site\assets\img\obras\full\pag 001.webp[39m
+[38;5;2mA site\assets\img\obras\full\pag 002.webp[39m
+[38;5;2mA site\assets\img\obras\full\pag 003.webp[39m
+[38;5;2mA site\assets\img\obras\full\pag 004.webp[39m
+[38;5;2mA site\assets\img\obras\full\pag 005.webp[39m
+[38;5;2mA site\assets\img\obras\full\pag 006.webp[39m
+[38;5;2mA site\assets\img\obras\full\pag 007.webp[39m
+[38;5;2mA site\assets\img\obras\full\pag 008.webp[39m
+[38;5;2mA site\assets\img\obras\full\pag 009.webp[39m
+[38;5;2mA site\assets\img\obras\full\pag 010.webp[39m
+[38;5;2mA site\assets\img\obras\full\pag 011.webp[39m
+[38;5;2mA site\assets\img\obras\full\pag 012.webp[39m
+[38;5;2mA site\assets\img\obras\full\pag 013.webp[39m
+[38;5;2mA site\assets\img\obras\full\pag1.1.webp[39m
+[38;5;2mA site\assets\img\obras\full\pag1.2.webp[39m
+[38;5;2mA site\assets\img\obras\full\pag1.3.webp[39m
+[38;5;2mA site\assets\img\obras\full\pag1.4.webp[39m
+[38;5;2mA site\assets\img\obras\full\pag1.5.webp[39m
+[38;5;2mA site\assets\img\obras\full\pag1.6.webp[39m
+[38;5;2mA site\assets\img\obras\full\pag1.7.webp[39m
+[38;5;2mA site\assets\img\obras\full\pag1.8.webp[39m
+[38;5;2mA site\assets\img\obras\full\pag1.9.webp[39m
+[38;5;2mA site\assets\img\obras\full\pag2.0.webp[39m
+[38;5;2mA site\assets\img\obras\full\pag2.1.webp[39m
+[38;5;2mA site\assets\img\obras\full\pag2.2.webp[39m
+[38;5;2mA site\assets\img\obras\full\pag2.3.webp[39m
+[38;5;2mA site\assets\img\obras\full\pag2.4.webp[39m
+[38;5;2mA site\assets\img\obras\full\pag2.5.webp[39m
+[38;5;2mA site\assets\img\obras\full\pag2.6.webp[39m
+[38;5;2mA site\assets\img\obras\full\pag2.7.webp[39m
+[38;5;2mA site\assets\img\obras\full\pag2.8.webp[39m
+[38;5;2mA site\assets\img\obras\full\pag2.9.webp[39m
+[38;5;2mA site\assets\img\obras\full\pag3.0.webp[39m
+[38;5;2mA site\assets\img\obras\full\pag3.1.webp[39m
+[38;5;2mA site\assets\img\obras\full\pag3.10.webp[39m
+[38;5;2mA site\assets\img\obras\full\pag3.11.webp[39m
+[38;5;2mA site\assets\img\obras\full\pag3.12.webp[39m
+[38;5;2mA site\assets\img\obras\full\pag3.13.webp[39m
+[38;5;2mA site\assets\img\obras\full\pag3.14.webp[39m
+[38;5;2mA site\assets\img\obras\full\pag3.15.webp[39m
+[38;5;2mA site\assets\img\obras\full\pag3.2.webp[39m
+[38;5;2mA site\assets\img\obras\full\pag3.3.webp[39m
+[38;5;2mA site\assets\img\obras\full\pag3.4.webp[39m
+[38;5;2mA site\assets\img\obras\full\pag3.5.webp[39m
+[38;5;2mA site\assets\img\obras\full\pag3.6.webp[39m
+[38;5;2mA site\assets\img\obras\full\pag3.7.webp[39m
+[38;5;2mA site\assets\img\obras\full\pag3.8.webp[39m
+[38;5;2mA site\assets\img\obras\full\pag3.9.webp[39m
+[38;5;2mA site\assets\img\obras\full\pag4.03.webp[39m
+[38;5;2mA site\assets\img\obras\full\pag5.0.webp[39m
+[38;5;2mA site\assets\img\obras\thumbs\pag 0.webp[39m
+[38;5;2mA site\assets\img\obras\thumbs\pag 00.webp[39m
+[38;5;2mA site\assets\img\obras\thumbs\pag 001.webp[39m
+[38;5;2mA site\assets\img\obras\thumbs\pag 002.webp[39m
+[38;5;2mA site\assets\img\obras\thumbs\pag 003.webp[39m
+[38;5;2mA site\assets\img\obras\thumbs\pag 004.webp[39m
+[38;5;2mA site\assets\img\obras\thumbs\pag 005.webp[39m
+[38;5;2mA site\assets\img\obras\thumbs\pag 006.webp[39m
+[38;5;2mA site\assets\img\obras\thumbs\pag 007.webp[39m
+[38;5;2mA site\assets\img\obras\thumbs\pag 008.webp[39m
+[38;5;2mA site\assets\img\obras\thumbs\pag 009.webp[39m
+[38;5;2mA site\assets\img\obras\thumbs\pag 010.webp[39m
+[38;5;2mA site\assets\img\obras\thumbs\pag 011.webp[39m
+[38;5;2mA site\assets\img\obras\thumbs\pag 012.webp[39m
+[38;5;2mA site\assets\img\obras\thumbs\pag 013.webp[39m
+[38;5;2mA site\assets\img\obras\thumbs\pag1.1.webp[39m
+[38;5;2mA site\assets\img\obras\thumbs\pag1.2.webp[39m
+[38;5;2mA site\assets\img\obras\thumbs\pag1.3.webp[39m
+[38;5;2mA site\assets\img\obras\thumbs\pag1.4.webp[39m
+[38;5;2mA site\assets\img\obras\thumbs\pag1.5.webp[39m
+[38;5;2mA site\assets\img\obras\thumbs\pag1.6.webp[39m
+[38;5;2mA site\assets\img\obras\thumbs\pag1.7.webp[39m
+[38;5;2mA site\assets\img\obras\thumbs\pag1.8.webp[39m
+[38;5;2mA site\assets\img\obras\thumbs\pag1.9.webp[39m
+[38;5;2mA site\assets\img\obras\thumbs\pag2.0.webp[39m
+[38;5;2mA site\assets\img\obras\thumbs\pag2.1.webp[39m
+[38;5;2mA site\assets\img\obras\thumbs\pag2.2.webp[39m
+[38;5;2mA site\assets\img\obras\thumbs\pag2.3.webp[39m
+[38;5;2mA site\assets\img\obras\thumbs\pag2.4.webp[39m
+[38;5;2mA site\assets\img\obras\thumbs\pag2.5.webp[39m
+[38;5;2mA site\assets\img\obras\thumbs\pag2.6.webp[39m
+[38;5;2mA site\assets\img\obras\thumbs\pag2.7.webp[39m
+[38;5;2mA site\assets\img\obras\thumbs\pag2.8.webp[39m
+[38;5;2mA site\assets\img\obras\thumbs\pag2.9.webp[39m
+[38;5;2mA site\assets\img\obras\thumbs\pag3.0.webp[39m
+[38;5;2mA site\assets\img\obras\thumbs\pag3.1.webp[39m
+[38;5;2mA site\assets\img\obras\thumbs\pag3.10.webp[39m
+[38;5;2mA site\assets\img\obras\thumbs\pag3.11.webp[39m
+[38;5;2mA site\assets\img\obras\thumbs\pag3.12.webp[39m
+[38;5;2mA site\assets\img\obras\thumbs\pag3.13.webp[39m
+[38;5;2mA site\assets\img\obras\thumbs\pag3.14.webp[39m
+[38;5;2mA site\assets\img\obras\thumbs\pag3.15.webp[39m
+[38;5;2mA site\assets\img\obras\thumbs\pag3.2.webp[39m
+[38;5;2mA site\assets\img\obras\thumbs\pag3.3.webp[39m
+[38;5;2mA site\assets\img\obras\thumbs\pag3.4.webp[39m
+[38;5;2mA site\assets\img\obras\thumbs\pag3.5.webp[39m
+[38;5;2mA site\assets\img\obras\thumbs\pag3.6.webp[39m
+[38;5;2mA site\assets\img\obras\thumbs\pag3.7.webp[39m
+[38;5;2mA site\assets\img\obras\thumbs\pag3.8.webp[39m
+[38;5;2mA site\assets\img\obras\thumbs\pag3.9.webp[39m
+[38;5;2mA site\assets\img\obras\thumbs\pag4.03.webp[39m
+[38;5;2mA site\assets\img\obras\thumbs\pag5.0.webp[39m
+[38;5;2mA site\assets\svg\flag-br.svg[39m
+[38;5;2mA site\assets\svg\flag-es.svg[39m
+[38;5;2mA site\assets\svg\flag-us.svg[39m
+[38;5;2mA site\assets\svg\icon-arrow-left.svg[39m
+[38;5;2mA site\assets\svg\icon-arrow-right.svg[39m
+[38;5;2mA site\assets\svg\icon-close.svg[39m
+[38;5;2mA site\assets\svg\icon-zoom.svg[39m
+[38;5;2mA site\assets\svg\logo-sergiocappae.svg[39m
+[38;5;2mA tools\generate_svgs.py[39m
+[38;5;2mA tools\optimize_images.py[39m
+[38;5;2mA uv.lock[39m
+Working copy  (@) : [1m[38;5;13mu[38;5;8mruuoqlt[39m [38;5;12m1[38;5;8m59a63b4[39m [38;5;3m(no description set)[0m
+Parent commit (@-): [1m[38;5;5mz[0m[38;5;8mzzzzzzz[39m [1m[38;5;4m0[0m[38;5;8m0000000[39m [38;5;2m(empty)[39m [38;5;2m(no description set)[39m
