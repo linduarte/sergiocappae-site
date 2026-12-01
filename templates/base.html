@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="{{ lang_html }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page_title }} — Sergio Cappae</title>
+  <link rel="stylesheet" href="{{ asset_prefix }}assets/css/site.css">
+</head>
+<body class="page-{{ page_id }}">
+  <header class="site-header" data-site-nav>
+    <div class="site-header__inner">
+      <a class="brand" href="{{ root_prefix }}index.html">SERGIO CAPPAE</a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        popovertarget="mobile-nav-popover"
+        aria-label="{{ ui.open_menu }}"
+      >
+        ☰
+      </button>
+
+      <nav class="site-nav site-nav--desktop" aria-label="{{ ui.nav_label }}">
+        <a href="{{ root_prefix }}biografia/index.html" {% if page_id == 'biografia' %}aria-current="page"{% endif %}>{{ ui.nav_bio }}</a>
+        <a href="{{ root_prefix }}historico/index.html" {% if page_id == 'historico' %}aria-current="page"{% endif %}>{{ ui.nav_history }}</a>
+        <a href="{{ root_prefix }}obras/index.html" {% if page_id == 'obras' %}aria-current="page"{% endif %}>{{ ui.nav_works }}</a>
+        <a href="{{ root_prefix }}arte-presente/index.html" {% if page_id == 'arte-presente' %}aria-current="page"{% endif %}>{{ ui.nav_art_present }}</a>
+        <button type="button" class="nav-contact-btn" data-open-contact>{{ ui.nav_contact }}</button>
+      </nav>
+
+      <div class="lang-switch" aria-label="{{ ui.lang_label }}">
+        <a href="{{ lang_urls.pt }}" {% if lang == 'pt' %}aria-current="true"{% endif %}>PT</a>
+        <a href="{{ lang_urls.en }}" {% if lang == 'en' %}aria-current="true"{% endif %}>EN</a>
+        <a href="{{ lang_urls.es }}" {% if lang == 'es' %}aria-current="true"{% endif %}>ES</a>
+      </div>
+    </div>
+
+    <div id="mobile-nav-popover" popover class="mobile-drawer">
+      <nav class="site-nav site-nav--drawer" aria-label="{{ ui.nav_label }}">
+        <a href="{{ root_prefix }}biografia/index.html">{{ ui.nav_bio }}</a>
+        <a href="{{ root_prefix }}historico/index.html">{{ ui.nav_history }}</a>
+        <a href="{{ root_prefix }}obras/index.html">{{ ui.nav_works }}</a>
+        <a href="{{ root_prefix }}arte-presente/index.html">{{ ui.nav_art_present }}</a>
+        <button type="button" class="nav-contact-btn" data-open-contact>{{ ui.nav_contact }}</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <dialog id="contact-dialog" class="contact-dialog">
+    <div class="lightbox-dialog__bar">
+      <strong>{{ ui.nav_contact }} — Sergio Cappae</strong>
+      <button type="button" id="contact-close" class="lightbox-dialog__close" aria-label="{{ ui.close_modal }}">✕</button>
+    </div>
+    <p class="contact-dialog__text">{{ ui.contact_lead }}</p>
+    <p class="contact-dialog__domain">scappae.art.br</p>
+  </dialog>
+
+  <dialog id="lightbox-dialog" class="lightbox-dialog">
+    <div class="lightbox-dialog__bar">
+      <span id="lightbox-caption" class="lightbox-dialog__caption"></span>
+      <button type="button" id="lightbox-close" class="lightbox-dialog__close" aria-label="{{ ui.close_modal }}">✕</button>
+    </div>
+    <figure class="lightbox-dialog__figure">
+      <img id="lightbox-img" src="" alt="">
+    </figure>
+  </dialog>
+
+  <footer class="site-footer">
+    <p>{{ ui.footer_note }}</p>
+  </footer>
+
+  <script src="{{ asset_prefix }}assets/js/site.js" defer></script>
+</body>
+</html>

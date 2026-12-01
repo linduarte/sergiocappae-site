@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="section-header">
+  <h1>{{ ui.history_title }}</h1>
+  <p>{{ ui.history_lead }}</p>
+</section>
+
+<div class="editorial-list">
+  {% for entry in entries %}
+    <article class="editorial-card">
+      <div class="editorial-card__media">
+        <button
+          type="button"
+          class="thumb-trigger"
+          data-open-lightbox
+          data-img-src="{{ root_prefix }}{{ entry.rel_url_from_site }}"
+          data-img-caption="{{ entry.filename }}"
+          aria-label="{{ ui.zoom_label }}: {{ entry.filename }}"
+        >
+          <img
+            src="{{ root_prefix }}{{ entry.rel_url_from_site }}"
+            alt="{{ entry.filename }}"
+            loading="lazy"
+          >
+        </button>
+      </div>
+      <div class="editorial-card__body">
+        {% for paragraph in entry.paragraphs %}
+          <p>{{ paragraph }}</p>
+        {% endfor %}
+        <details class="entry-meta">
+          <summary>{{ ui.record_details }}</summary>
+          <p>{{ ui.file_label }}: <code>{{ entry.filename }}</code></p>
+        </details>
+      </div>
+    </article>
+  {% endfor %}
+</div>
+{% endblock %}

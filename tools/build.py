@@ -1,0 +1,247 @@
+"""Build the multilingual site for Sergio Cappae."""
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Literal
+from urllib.parse import quote
+
+from jinja2 import Environment, FileSystemLoader, select_autoescape
+
+from tools.load_acervo import (
+    DEFAULT_XLSX_PATH,
+    PROJECT_ROOT,
+    AcervoItem,
+    group_by_section,
+    load_acervo,
+)
+
+LangCode = Literal["pt", "en", "es"]
+Section = Literal[
+    "landing", "biografia", "historico", "arte-presente", "obras", "outros"
+]
+
+SITE_DIR = PROJECT_ROOT / "site"
+TEMPLATES_DIR = PROJECT_ROOT / "templates"
+
+UI_STRINGS: dict[LangCode, dict[str, str]] = {
+    "pt": {
+        "lang_html": "pt-BR",
+        "nav_label": "Navegação principal",
+        "lang_label": "Idioma",
+        "open_menu": "Abrir menu",
+        "nav_home": "Início",
+        "nav_bio": "Biografia",
+        "nav_history": "Histórico",
+        "nav_works": "Obras",
+        "nav_art_present": "Arte + Presente",
+        "nav_contact": "Contato",
+        "contact_lead": "Informações e contato sobre o acervo e exposições.",
+        "close_modal": "Fechar visualização",
+        "bio_title": "Biografia",
+        "bio_lead": "Percurso de vida e formação artística de Sergio Cappae.",
+        "history_title": "Histórico",
+        "history_lead": "Cronologia, exposições e registros históricos do acervo.",
+        "zoom_label": "Ampliar imagem",
+        "record_details": "Detalhes do registro",
+        "file_label": "Arquivo de origem",
+        "footer_note": "scappae.art.br — Acervo de Sergio Cappae.",
+    },
+    "en": {
+        "lang_html": "en",
+        "nav_label": "Primary navigation",
+        "lang_label": "Language",
+        "open_menu": "Open menu",
+        "nav_home": "Home",
+        "nav_bio": "Biography",
+        "nav_history": "History",
+        "nav_works": "Works",
+        "nav_art_present": "Art + Present",
+        "nav_contact": "Contact",
+        "contact_lead": "Inquiries regarding the archive, works, and exhibitions.",
+        "close_modal": "Close viewer",
+        "bio_title": "Biography",
+        "bio_lead": "Life path and artistic background of Sergio Cappae.",
+        "history_title": "History",
+        "history_lead": "Chronology, exhibitions, and historical archive records.",
+        "zoom_label": "Enlarge image",
+        "record_details": "Record details",
+        "file_label": "Source file",
+        "footer_note": "scappae.art.br — Sergio Cappae Archive.",
+    },
+    "es": {
+        "lang_html": "es",
+        "nav_label": "Navegación principal",
+        "lang_label": "Idioma",
+        "open_menu": "Abrir menú",
+        "nav_home": "Inicio",
+        "nav_bio": "Biografía",
+        "nav_history": "Historial",
+        "nav_works": "Obra",
+        "nav_art_present": "Arte + Presente",
+        "nav_contact": "Contacto",
+        "contact_lead": "Consultas sobre el archivo, obra y exposiciones.",
+        "close_modal": "Cerrar visor",
+        "bio_title": "Biografía",
+        "bio_lead": "Trayectoria vital y formación artística de Sergio Cappae.",
+        "history_title": "Historial",
+        "history_lead": "Cronología, exposiciones y registros históricos del archivo.",
+        "zoom_label": "Ampliar imagen",
+        "record_details": "Detalles del registro",
+        "file_label": "Archivo de origen",
+        "footer_note": "scappae.art.br — Archivo de Sergio Cappae.",
+    },
+}
+
+
+def rel_url_from_site(item: AcervoItem) -> str:
+    """Return URL-safe path relative to the site/ directory."""
+    try:
+        rel_to_site = item.resolved_image_path.relative_to(SITE_DIR)
+        parts = [quote(part) for part in rel_to_site.parts]
+        return "/".join(parts)
+    except ValueError:
+        return item.url_path
+
+
+def prefixes_for(lang: LangCode, subpath: str) -> tuple[str, str]:
+    """Return (root_prefix, asset_prefix) relative to the generated HTML file."""
+    depth = 0 if lang == "pt" else 1
+    if subpath:
+        depth += 1
+    asset_prefix = "../" * depth if depth > 0 else ""
+    root_prefix = asset_prefix
+    return root_prefix, asset_prefix
+
+
+def build_lang_switcher(current_lang: LangCode, subpath: str) -> dict[LangCode, str]:
+    """Compute relative URLs between PT (/), EN (/en/), and ES (/es/) for the current page."""
+    rel_file = subpath if subpath else "index.html"
+    urls: dict[LangCode, str] = {}
+    for target_lang in ("pt", "en", "es"):
+        if target_lang == current_lang:
+            urls[target_lang] = (
+                "./" if rel_file == "index.html" else rel_file.split("/")[-1]
+            )
+            continue
+
+        if current_lang == "pt" and rel_file == "index.html":
+            urls[target_lang] = f"{target_lang}/index.html"
+        elif current_lang == "pt" and rel_file != "index.html":
+            urls[target_lang] = f"../{target_lang}/{rel_file}"
+        elif current_lang != "pt" and target_lang == "pt" and rel_file == "index.html":
+            urls[target_lang] = "../index.html"
+        elif current_lang != "pt" and target_lang == "pt" and rel_file != "index.html":
+            urls[target_lang] = f"../../{rel_file}"
+        else:
+            if rel_file == "index.html":
+                urls[target_lang] = f"../{target_lang}/index.html"
+            else:
+                urls[target_lang] = f"../../{target_lang}/{rel_file}"
+    return urls
+
+
+def output_path_for(lang: LangCode, subpath: str) -> Path:
+    """Return the destination path for a page in the selected language."""
+    base = SITE_DIR if lang == "pt" else SITE_DIR / lang
+    if not subpath:
+        return base / "index.html"
+    return base / subpath
+
+
+def _build_page_context(
+    lang: LangCode,
+    subpath: str,
+    page_id: str,
+    ui: dict[str, str],
+    grouped: dict[Section, list[AcervoItem]],
+) -> dict[str, object]:
+    """Build the template context for one generated page."""
+    root_prefix, asset_prefix = prefixes_for(lang, subpath)
+    context: dict[str, object] = {
+        "lang": lang,
+        "lang_html": ui["lang_html"],
+        "page_id": page_id,
+        "root_prefix": root_prefix,
+        "asset_prefix": asset_prefix,
+        "lang_urls": build_lang_switcher(lang, subpath),
+        "ui": ui,
+    }
+
+    if page_id == "landing":
+        context["page_title"] = ui["nav_home"]
+        landing_items = grouped["landing"]
+        landing_item = landing_items[0] if landing_items else None
+        context["landing_item"] = (
+            {
+                "filename": landing_item.filename,
+                "rel_url_from_site": rel_url_from_site(landing_item),
+            }
+            if landing_item
+            else None
+        )
+    else:
+        section: Section = "biografia" if page_id == "biografia" else "historico"
+        context["page_title"] = (
+            ui["bio_title"] if page_id == "biografia" else ui["history_title"]
+        )
+        context["entries"] = [
+            {
+                "filename": item.filename,
+                "rel_url_from_site": rel_url_from_site(item),
+                "paragraphs": item.paragraphs(lang),
+            }
+            for item in grouped[section]
+        ]
+
+    return context
+
+
+def build_site(
+    xlsx_path: Path = DEFAULT_XLSX_PATH,
+    require_all_translations: bool = True,
+) -> list[Path]:
+    """Load the archive data and generate the multilingual static site."""
+    if not TEMPLATES_DIR.is_dir():
+        raise FileNotFoundError(f"Pasta de templates não encontrada: {TEMPLATES_DIR}")
+
+    items = load_acervo(
+        xlsx_path=xlsx_path,
+        project_root=PROJECT_ROOT,
+        require_all_translations=require_all_translations,
+    )
+    grouped = group_by_section(items)
+    env = Environment(
+        loader=FileSystemLoader(str(TEMPLATES_DIR)),
+        autoescape=select_autoescape(["html", "xml"]),
+    )
+
+    generated_files: list[Path] = []
+    pages: list[tuple[str, str, str]] = [
+        ("landing.html", "landing", ""),
+        ("biografia.html", "biografia", "biografia/index.html"),
+        ("historico.html", "historico", "historico/index.html"),
+    ]
+
+    for lang in ("pt", "en", "es"):
+        ui = UI_STRINGS[lang]
+        for template_name, page_id, subpath in pages:
+            context = _build_page_context(lang, subpath, page_id, ui, grouped)
+            rendered = env.get_template(template_name).render(**context)
+            out_file = output_path_for(lang, subpath)
+            out_file.parent.mkdir(parents=True, exist_ok=True)
+            out_file.write_text(rendered, encoding="utf-8")
+            generated_files.append(out_file)
+
+    return generated_files
+
+
+def main() -> None:
+    """Build the complete multilingual site and print generated file paths."""
+    generated = build_site(require_all_translations=True)
+    print(f"Build concluído com sucesso! Arquivos gerados ({len(generated)}):")
+    for path in generated:
+        print(f"  - {path.relative_to(PROJECT_ROOT).as_posix()}")
+
+
+if __name__ == "__main__":
+    main()

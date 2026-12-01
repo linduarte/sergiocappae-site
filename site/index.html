@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Início — Sergio Cappae</title>
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="page-landing">
+  <header class="site-header" data-site-nav>
+    <div class="site-header__inner">
+      <a class="brand" href="index.html">SERGIO CAPPAE</a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        popovertarget="mobile-nav-popover"
+        aria-label="Abrir menu"
+      >
+        ☰
+      </button>
+
+      <nav class="site-nav site-nav--desktop" aria-label="Navegação principal">
+        <a href="biografia/index.html" >Biografia</a>
+        <a href="historico/index.html" >Histórico</a>
+        <a href="obras/index.html" >Obras</a>
+        <a href="arte-presente/index.html" >Arte + Presente</a>
+        <button type="button" class="nav-contact-btn" data-open-contact>Contato</button>
+      </nav>
+
+      <div class="lang-switch" aria-label="Idioma">
+        <a href="./" aria-current="true">PT</a>
+        <a href="en/index.html" >EN</a>
+        <a href="es/index.html" >ES</a>
+      </div>
+    </div>
+
+    <div id="mobile-nav-popover" popover class="mobile-drawer">
+      <nav class="site-nav site-nav--drawer" aria-label="Navegação principal">
+        <a href="biografia/index.html">Biografia</a>
+        <a href="historico/index.html">Histórico</a>
+        <a href="obras/index.html">Obras</a>
+        <a href="arte-presente/index.html">Arte + Presente</a>
+        <button type="button" class="nav-contact-btn" data-open-contact>Contato</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    
+<section class="landing-showcase">
+  
+    <figure class="landing-showcase__figure">
+      <img
+        src="assets/img/biografia/pag%2000.webp"
+        alt="Sergio Cappae — pag 00.webp"
+        class="landing-showcase__img"
+        loading="eager"
+      >
+    </figure>
+  
+</section>
+
+  </main>
+
+  <dialog id="contact-dialog" class="contact-dialog">
+    <div class="lightbox-dialog__bar">
+      <strong>Contato — Sergio Cappae</strong>
+      <button type="button" id="contact-close" class="lightbox-dialog__close" aria-label="Fechar visualização">✕</button>
+    </div>
+    <p class="contact-dialog__text">Informações e contato sobre o acervo e exposições.</p>
+    <p class="contact-dialog__domain">scappae.art.br</p>
+  </dialog>
+
+  <dialog id="lightbox-dialog" class="lightbox-dialog">
+    <div class="lightbox-dialog__bar">
+      <span id="lightbox-caption" class="lightbox-dialog__caption"></span>
+      <button type="button" id="lightbox-close" class="lightbox-dialog__close" aria-label="Fechar visualização">✕</button>
+    </div>
+    <figure class="lightbox-dialog__figure">
+      <img id="lightbox-img" src="" alt="">
+    </figure>
+  </dialog>
+
+  <footer class="site-footer">
+    <p>scappae.art.br — Acervo de Sergio Cappae.</p>
+  </footer>
+
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>

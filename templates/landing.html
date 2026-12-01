@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="landing-showcase">
+  {% if landing_item %}
+    <figure class="landing-showcase__figure">
+      <img
+        src="{{ root_prefix }}{{ landing_item.rel_url_from_site }}"
+        alt="Sergio Cappae — {{ landing_item.filename }}"
+        class="landing-showcase__img"
+        loading="eager"
+      >
+    </figure>
+  {% endif %}
+</section>
+{% endblock %}
