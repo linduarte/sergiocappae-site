@@ -27,7 +27,17 @@
       </div>
       <div class="editorial-card__body">
         {% for paragraph in entry.paragraphs %}
-          <p>{{ paragraph }}</p>
+          {% if ';' in paragraph %}
+            <ul class="bio-exhibitions">
+              {% for item in paragraph.split(';') %}
+                {% if item.strip() %}
+                  <li>{{ item.strip() }}</li>
+                {% endif %}
+              {% endfor %}
+            </ul>
+          {% else %}
+            <p>{{ paragraph }}</p>
+          {% endif %}
         {% endfor %}
         <details class="entry-meta">
           <summary>{{ ui.record_details }}</summary>

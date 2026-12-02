@@ -14,6 +14,7 @@ build/
 # Arquivos brutos de origem (originais pesados antes da otimização)
 raw_assets/
 raw_assets_obras/
+raw_assets_obras_backup
 
 # Sistema operacional e editores
 .DS_Store

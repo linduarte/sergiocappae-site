@@ -9,7 +9,13 @@
 <body class="page-{{ page_id }}">
   <header class="site-header" data-site-nav>
     <div class="site-header__inner">
-      <a class="brand" href="{{ root_prefix }}index.html">SERGIO CAPPAE</a>
+      <a class="brand" href="{{ root_prefix }}index.html" aria-label="Sergio Cappae">
+        <img
+          src="{{ asset_prefix }}assets/svg/logo-sergiocappae.svg"
+          alt="Sergio Cappae"
+          class="brand__logo"
+        >
+      </a>
 
       <button
         type="button"
@@ -29,9 +35,15 @@
       </nav>
 
       <div class="lang-switch" aria-label="{{ ui.lang_label }}">
-        <a href="{{ lang_urls.pt }}" {% if lang == 'pt' %}aria-current="true"{% endif %}>PT</a>
-        <a href="{{ lang_urls.en }}" {% if lang == 'en' %}aria-current="true"{% endif %}>EN</a>
-        <a href="{{ lang_urls.es }}" {% if lang == 'es' %}aria-current="true"{% endif %}>ES</a>
+        <a href="{{ lang_urls.pt }}" {% if lang == 'pt' %}aria-current="true"{% endif %} aria-label="Português">
+          <img src="{{ asset_prefix }}assets/svg/flag-br.svg" alt="" width="22" height="15" aria-hidden="true">
+        </a>
+        <a href="{{ lang_urls.en }}" {% if lang == 'en' %}aria-current="true"{% endif %} aria-label="English">
+          <img src="{{ asset_prefix }}assets/svg/flag-us.svg" alt="" width="22" height="15" aria-hidden="true">
+        </a>
+        <a href="{{ lang_urls.es }}" {% if lang == 'es' %}aria-current="true"{% endif %} aria-label="Español">
+          <img src="{{ asset_prefix }}assets/svg/flag-es.svg" alt="" width="22" height="15" aria-hidden="true">
+        </a>
       </div>
     </div>
 
@@ -53,7 +65,9 @@
   <dialog id="contact-dialog" class="contact-dialog">
     <div class="lightbox-dialog__bar">
       <strong>{{ ui.nav_contact }} — Sergio Cappae</strong>
-      <button type="button" id="contact-close" class="lightbox-dialog__close" aria-label="{{ ui.close_modal }}">✕</button>
+      <button type="button" id="contact-close" class="lightbox-dialog__close" aria-label="{{ ui.close_modal }}">
+        <img src="{{ asset_prefix }}assets/svg/icon-close.svg" alt="" width="16" height="16" aria-hidden="true">
+      </button>
     </div>
     <p class="contact-dialog__text">{{ ui.contact_lead }}</p>
     <p class="contact-dialog__domain">scappae.art.br</p>
@@ -62,7 +76,9 @@
   <dialog id="lightbox-dialog" class="lightbox-dialog">
     <div class="lightbox-dialog__bar">
       <span id="lightbox-caption" class="lightbox-dialog__caption"></span>
-      <button type="button" id="lightbox-close" class="lightbox-dialog__close" aria-label="{{ ui.close_modal }}">✕</button>
+      <button type="button" id="lightbox-close" class="lightbox-dialog__close" aria-label="{{ ui.close_modal }}">
+        <img src="{{ asset_prefix }}assets/svg/icon-close.svg" alt="" width="16" height="16" aria-hidden="true">
+      </button>
     </div>
     <figure class="lightbox-dialog__figure">
       <img id="lightbox-img" src="" alt="">

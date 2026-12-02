@@ -9,7 +9,13 @@
 <body class="page-historico">
   <header class="site-header" data-site-nav>
     <div class="site-header__inner">
-      <a class="brand" href="../index.html">SERGIO CAPPAE</a>
+      <a class="brand" href="../index.html" aria-label="Sergio Cappae">
+        <img
+          src="../assets/svg/logo-sergiocappae.svg"
+          alt="Sergio Cappae"
+          class="brand__logo"
+        >
+      </a>
 
       <button
         type="button"
@@ -29,9 +35,15 @@
       </nav>
 
       <div class="lang-switch" aria-label="Idioma">
-        <a href="index.html" aria-current="true">PT</a>
-        <a href="../en/historico/index.html" >EN</a>
-        <a href="../es/historico/index.html" >ES</a>
+        <a href="index.html" aria-current="true" aria-label="Português">
+          <img src="../assets/svg/flag-br.svg" alt="" width="22" height="15" aria-hidden="true">
+        </a>
+        <a href="../en/historico/index.html"  aria-label="English">
+          <img src="../assets/svg/flag-us.svg" alt="" width="22" height="15" aria-hidden="true">
+        </a>
+        <a href="../es/historico/index.html"  aria-label="Español">
+          <img src="../assets/svg/flag-es.svg" alt="" width="22" height="15" aria-hidden="true">
+        </a>
       </div>
     </div>
 
@@ -434,7 +446,9 @@ Tanto a exposição “Arte Hoje-88”, na Casa da Cultura – com obras de Jos�
   <dialog id="contact-dialog" class="contact-dialog">
     <div class="lightbox-dialog__bar">
       <strong>Contato — Sergio Cappae</strong>
-      <button type="button" id="contact-close" class="lightbox-dialog__close" aria-label="Fechar visualização">✕</button>
+      <button type="button" id="contact-close" class="lightbox-dialog__close" aria-label="Fechar visualização">
+        <img src="../assets/svg/icon-close.svg" alt="" width="16" height="16" aria-hidden="true">
+      </button>
     </div>
     <p class="contact-dialog__text">Informações e contato sobre o acervo e exposições.</p>
     <p class="contact-dialog__domain">scappae.art.br</p>
@@ -443,7 +457,9 @@ Tanto a exposição “Arte Hoje-88”, na Casa da Cultura – com obras de Jos�
   <dialog id="lightbox-dialog" class="lightbox-dialog">
     <div class="lightbox-dialog__bar">
       <span id="lightbox-caption" class="lightbox-dialog__caption"></span>
-      <button type="button" id="lightbox-close" class="lightbox-dialog__close" aria-label="Fechar visualização">✕</button>
+      <button type="button" id="lightbox-close" class="lightbox-dialog__close" aria-label="Fechar visualização">
+        <img src="../assets/svg/icon-close.svg" alt="" width="16" height="16" aria-hidden="true">
+      </button>
     </div>
     <figure class="lightbox-dialog__figure">
       <img id="lightbox-img" src="" alt="">
