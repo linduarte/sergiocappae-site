@@ -2,8 +2,8 @@
 
 {% block content %}
 <section class="section-header">
-  <h1>{{ ui.history_title }}</h1>
-  <p>{{ ui.history_lead }}</p>
+  <h1>{{ ui.bio_title }}</h1>
+  <p>{{ ui.bio_lead }}</p>
 </section>
 
 <div class="editorial-list">
@@ -25,15 +25,7 @@
           >
         </button>
       </div>
-      <div class="editorial-card__body">
-        {% for paragraph in entry.paragraphs %}
-          <p>{{ paragraph }}</p>
-        {% endfor %}
-        <details class="entry-meta">
-          <summary>{{ ui.record_details }}</summary>
-          <p>{{ ui.file_label }}: <code>{{ entry.filename }}</code></p>
-        </details>
-      </div>
+      {% include "_editorial_body.html" %}
     </article>
   {% endfor %}
 </div>

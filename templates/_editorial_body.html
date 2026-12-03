@@ -1,0 +1,29 @@
+{% macro highlight_name(text) -%}
+  {%- set s = text | string -%}
+  {%- set s = s | replace("SERGIO CAPPAE", '<strong class="artist-name">SERGIO CAPPAE</strong>') -%}
+  {%- set s = s | replace("SÉRGIO CAPPAE", '<strong class="artist-name">SÉRGIO CAPPAE</strong>') -%}
+  {%- set s = s | replace("Sergio Cappae", '<strong class="artist-name">Sergio Cappae</strong>') -%}
+  {%- set s = s | replace("Sérgio Cappae", '<strong class="artist-name">Sérgio Cappae</strong>') -%}
+  {{ s | safe }}
+{%- endmacro %}
+
+<div class="editorial-card__body">
+  {% for paragraph in entry.paragraphs %}
+    {% if ';' in paragraph %}
+      <ul class="editorial-list-items">
+        {% for item in paragraph.split(';') %}
+          {% if item.strip() %}
+            <li>{{ highlight_name(item.strip()) }}</li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>{{ highlight_name(paragraph) }}</p>
+    {% endif %}
+  {% endfor %}
+
+  <details class="entry-meta">
+    <summary>{{ ui.record_details }}</summary>
+    <p>{{ ui.file_label }}: <code>{{ entry.filename }}</code></p>
+  </details>
+</div>
