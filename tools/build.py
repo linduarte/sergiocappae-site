@@ -110,6 +110,28 @@ def _natural_key(path: Path) -> tuple[int | str, ...]:
     return tuple(int(p) if p.isdigit() else p for p in parts)
 
 
+def load_arte_presente_gallery() -> list[dict[str, str]]:
+    """Load the Arte Presente gallery images used in the site."""
+    section_dir = PROJECT_ROOT / "site" / "assets" / "img" / "arte-presente"
+    if not section_dir.is_dir():
+        return []
+
+    items: list[dict[str, str]] = []
+    for img in sorted(section_dir.glob("*.webp"), key=_natural_key):
+        if img.name.lower() in {"pag 0.webp", "pag 00.webp"}:
+            continue
+        encoded = quote(img.name)
+        rel_url = f"assets/img/arte-presente/{encoded}"
+        items.append(
+            {
+                "thumb_url": rel_url,
+                "full_url": rel_url,
+                "caption": img.stem,
+            }
+        )
+    return items
+
+
 def load_obras_gallery() -> list[dict[str, str]]:
     """Load artwork thumbnails and full-size image metadata for the gallery."""
     thumbs_dir = PROJECT_ROOT / "site" / "assets" / "img" / "obras" / "thumbs"

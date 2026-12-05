@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-head">
+  <h1>{{ page_title }}</h1>
+  {% if art_present_lead %}
+  <p class="page-head__lead">{{ art_present_lead }}</p>
+  {% endif %}
+</section>
+
+<section class="art-present-gallery" aria-label="{{ page_title }}">
+  {% if items %}
+  <div class="works-grid">
+    {% for item in items %}
+    <figure class="works-card">
+      <button
+        type="button"
+        class="works-card__trigger"
+        data-open-lightbox
+        data-img-src="{{ asset_prefix }}{{ item.img_url }}"
+        data-img-caption="{{ item.caption }}"
+        aria-label="{{ ui.zoom_label }}: {{ item.caption }}"
+      >
+        <img
+          src="{{ asset_prefix }}{{ item.img_url }}"
+          alt="{{ item.caption }}"
+          loading="lazy"
+          class="works-card__img"
+        >
+      </button>
+    </figure>
+    {% endfor %}
+  </div>
+  {% endif %}
+</section>
+{% endblock %}
