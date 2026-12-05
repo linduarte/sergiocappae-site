@@ -1,6 +1,8 @@
 """Build the multilingual site for Sergio Cappae."""
+
 from __future__ import annotations
 
+import re
 from pathlib import Path
 from typing import Literal
 from urllib.parse import quote
@@ -103,6 +105,36 @@ def rel_url_from_site(item: AcervoItem) -> str:
         return item.url_path
 
 
+def _natural_key(path: Path) -> tuple[int | str, ...]:
+    parts = re.split(r"(\d+)", path.stem.lower())
+    return tuple(int(p) if p.isdigit() else p for p in parts)
+
+
+def load_obras_gallery() -> list[dict[str, str]]:
+    """Load artwork thumbnails and full-size image metadata for the gallery."""
+    thumbs_dir = PROJECT_ROOT / "site" / "assets" / "img" / "obras" / "thumbs"
+    full_dir = PROJECT_ROOT / "site" / "assets" / "img" / "obras" / "full"
+    if not thumbs_dir.is_dir():
+        return []
+
+    items = []
+    for thumb in sorted(thumbs_dir.glob("*.webp"), key=_natural_key):
+        # Ignora arquivos de capa/bio caso existam na pasta
+        if thumb.name.lower() in {"pag 0.webp", "pag 00.webp"}:
+            continue
+        if not (full_dir / thumb.name).is_file():
+            continue
+        encoded = quote(thumb.name)
+        items.append(
+            {
+                "thumb_url": f"assets/img/obras/thumbs/{encoded}",
+                "full_url": f"assets/img/obras/full/{encoded}",
+                "caption": thumb.stem,
+            }
+        )
+    return items
+
+
 def prefixes_for(lang: LangCode, subpath: str) -> tuple[str, str]:
     """Return (root_prefix, asset_prefix) relative to the generated HTML file."""
     depth = 0 if lang == "pt" else 1
@@ -179,6 +211,12 @@ def _build_page_context(
             if landing_item
             else None
         )
+
+    elif page_id == "obras":
+        context["page_title"] = ui["nav_works"]
+        context["works_lead"] = ui.get("works_lead", "")
+        context["works"] = load_obras_gallery()
+
     else:
         section: Section = "biografia" if page_id == "biografia" else "historico"
         context["page_title"] = (
@@ -216,10 +254,11 @@ def build_site(
     )
 
     generated_files: list[Path] = []
-    pages: list[tuple[str, str, str]] = [
-        ("landing.html", "landing", ""),
+    pages = [
+        ("landing.html", "landing", "index.html"),
         ("biografia.html", "biografia", "biografia/index.html"),
         ("historico.html", "historico", "historico/index.html"),
+        ("obras.html", "obras", "obras/index.html"),
     ]
 
     for lang in ("pt", "en", "es"):

@@ -421,3 +421,51 @@ body {
   cursor: pointer;
   font-weight: 600;
 }
+
+/* Remove marcadores e recuo padrão de listas na Biografia e no Histórico */
+.editorial-card ul,
+.editorial-card ol,
+.editorial-list ul,
+.editorial-list ol,
+.page-biografia main ul,
+.page-biografia main ol,
+.page-historico main ul,
+.page-historico main ol {
+  list-style: none;
+  margin-left: 0;
+  padding-left: 0;
+}
+
+.editorial-card li,
+.page-biografia main li,
+.page-historico main li {
+  list-style: none;
+  margin-left: 0;
+  padding-left: 0;
+}
+
+/* Grade de miniaturas com foco visual para Obras */
+.works-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.works-card {
+  margin: 0;
+}
+
+.works-card__trigger {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.works-card__img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
