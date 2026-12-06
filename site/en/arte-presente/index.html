@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>History — Sergio Cappae</title>
+  <link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body class="page-arte-presente">
+  <header class="site-header" data-site-nav>
+    <div class="site-header__inner">
+      <a class="brand" href="../../index.html" aria-label="Sergio Cappae">
+        <img
+          src="../../assets/svg/logo-sergiocappae.svg"
+          alt="Sergio Cappae"
+          class="brand__logo"
+        >
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        popovertarget="mobile-nav-popover"
+        aria-label="Open menu"
+      >
+        ☰
+      </button>
+
+      <nav class="site-nav site-nav--desktop" aria-label="Primary navigation">
+        <a href="../../biografia/index.html" >Biography</a>
+        <a href="../../historico/index.html" >History</a>
+        <a href="../../obras/index.html" >Works</a>
+        <a href="../../arte-presente/index.html" aria-current="page">Art + Present</a>
+        <button type="button" class="nav-contact-btn" data-open-contact>Contact</button>
+      </nav>
+
+      <div class="lang-switch" aria-label="Language">
+        <a href="../../arte-presente/index.html"  aria-label="Português">
+          <img src="../../assets/svg/flag-br.svg" alt="" width="22" height="15" aria-hidden="true">
+        </a>
+        <a href="index.html" aria-current="true" aria-label="English">
+          <img src="../../assets/svg/flag-us.svg" alt="" width="22" height="15" aria-hidden="true">
+        </a>
+        <a href="../../es/arte-presente/index.html"  aria-label="Español">
+          <img src="../../assets/svg/flag-es.svg" alt="" width="22" height="15" aria-hidden="true">
+        </a>
+      </div>
+    </div>
+
+    <div id="mobile-nav-popover" popover class="mobile-drawer">
+      <nav class="site-nav site-nav--drawer" aria-label="Primary navigation">
+        <a href="../../biografia/index.html">Biography</a>
+        <a href="../../historico/index.html">History</a>
+        <a href="../../obras/index.html">Works</a>
+        <a href="../../arte-presente/index.html">Art + Present</a>
+        <button type="button" class="nav-contact-btn" data-open-contact>Contact</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    
+<section class="page-head">
+  <h1>History</h1>
+  
+</section>
+
+<section class="art-present-gallery" aria-label="History">
+  
+</section>
+
+  </main>
+
+  <dialog id="contact-dialog" class="contact-dialog">
+    <div class="lightbox-dialog__bar">
+      <strong>Contact — Sergio Cappae</strong>
+      <button type="button" id="contact-close" class="lightbox-dialog__close" aria-label="Close viewer">
+        <img src="../../assets/svg/icon-close.svg" alt="" width="16" height="16" aria-hidden="true">
+      </button>
+    </div>
+    <p class="contact-dialog__text">Inquiries regarding the archive, works, and exhibitions.</p>
+    <p class="contact-dialog__domain">scappae.art.br</p>
+  </dialog>
+
+  <dialog id="lightbox-dialog" class="lightbox-dialog">
+    <div class="lightbox-dialog__bar">
+      <span id="lightbox-caption" class="lightbox-dialog__caption"></span>
+      <button type="button" id="lightbox-close" class="lightbox-dialog__close" aria-label="Close viewer">
+        <img src="../../assets/svg/icon-close.svg" alt="" width="16" height="16" aria-hidden="true">
+      </button>
+    </div>
+    <figure class="lightbox-dialog__figure">
+      <img id="lightbox-img" src="" alt="">
+    </figure>
+  </dialog>
+
+  <footer class="site-footer">
+    <p>scappae.art.br — Sergio Cappae Archive.</p>
+  </footer>
+
+  <script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

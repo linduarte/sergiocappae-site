@@ -47,6 +47,23 @@ UI_STRINGS: dict[LangCode, dict[str, str]] = {
         "record_details": "Detalhes do registro",
         "file_label": "Arquivo de origem",
         "footer_note": "scappae.art.br — Acervo de Sergio Cappae.",
+        "contact_name_label": "Nome",
+        "contact_name_placeholder": "Seu nome completo",
+        "contact_email_label": "E-mail",
+        "contact_email_placeholder": "seu@email.com",
+        "contact_whatsapp_label": "WhatsApp",
+        "contact_whatsapp_placeholder": "+55 (00) 99999-9999",
+        "contact_interest_label": "Interesse",
+        "contact_interest_obras": "Obras",
+        "contact_interest_art_present": "Arte + Presente",
+        "contact_interest_exhibitions": "Exposições",
+        "contact_interest_other": "Outro assunto",
+        "contact_message_label": "Mensagem",
+        "contact_message_placeholder": "Conte-nos sobre seu interesse...",
+        "contact_submit": "Enviar mensagem",
+        "contact_sending": "Enviando mensagem...",
+        "contact_success": "Mensagem enviada com sucesso! Em breve entraremos em contato.",
+        "contact_error": "Não foi possível enviar no momento. Tente novamente em instantes.",
     },
     "en": {
         "lang_html": "en",
@@ -69,6 +86,23 @@ UI_STRINGS: dict[LangCode, dict[str, str]] = {
         "record_details": "Record details",
         "file_label": "Source file",
         "footer_note": "scappae.art.br — Sergio Cappae Archive.",
+        "contact_name_label": "Name",
+        "contact_name_placeholder": "Your full name",
+        "contact_email_label": "Email",
+        "contact_email_placeholder": "you@email.com",
+        "contact_whatsapp_label": "WhatsApp",
+        "contact_whatsapp_placeholder": "+1 (555) 000-0000",
+        "contact_interest_label": "Interest",
+        "contact_interest_obras": "Works",
+        "contact_interest_art_present": "Art + Present",
+        "contact_interest_exhibitions": "Exhibitions",
+        "contact_interest_other": "Other",
+        "contact_message_label": "Message",
+        "contact_message_placeholder": "Tell us about your interest...",
+        "contact_submit": "Send message",
+        "contact_sending": "Sending message...",
+        "contact_success": "Message sent successfully! We will get back to you soon.",
+        "contact_error": "Could not send right now. Please try again shortly.",
     },
     "es": {
         "lang_html": "es",
@@ -91,6 +125,23 @@ UI_STRINGS: dict[LangCode, dict[str, str]] = {
         "record_details": "Detalles del registro",
         "file_label": "Archivo de origen",
         "footer_note": "scappae.art.br — Archivo de Sergio Cappae.",
+        "contact_name_label": "Nombre",
+        "contact_name_placeholder": "Su nombre completo",
+        "contact_email_label": "Correo electrónico",
+        "contact_email_placeholder": "usted@correo.com",
+        "contact_whatsapp_label": "WhatsApp",
+        "contact_whatsapp_placeholder": "+34 600 000 000",
+        "contact_interest_label": "Interés",
+        "contact_interest_obras": "Obras",
+        "contact_interest_art_present": "Arte + Presente",
+        "contact_interest_exhibitions": "Exposiciones",
+        "contact_interest_other": "Otro asunto",
+        "contact_message_label": "Mensaje",
+        "contact_message_placeholder": "Cuéntenos sobre su interés...",
+        "contact_submit": "Enviar mensaje",
+        "contact_sending": "Enviando mensaje...",
+        "contact_success": "¡Mensaje enviado con éxito! Pronto nos pondremos en contacto.",
+        "contact_error": "No se pudo enviar en este momento. Inténtelo de nuevo en unos instantes.",
     },
 }
 
@@ -239,6 +290,9 @@ def _build_page_context(
         context["works_lead"] = ui.get("works_lead", "")
         context["works"] = load_obras_gallery()
 
+    elif page_id == "contato":
+        context["page_title"] = ui["nav_contact"]
+
     else:
         section: Section = "biografia" if page_id == "biografia" else "historico"
         context["page_title"] = (
@@ -276,11 +330,13 @@ def build_site(
     )
 
     generated_files: list[Path] = []
-    pages = [
-        ("landing.html", "landing", "index.html"),
-        ("biografia.html", "biografia", "biografia/index.html"),
-        ("historico.html", "historico", "historico/index.html"),
-        ("obras.html", "obras", "obras/index.html"),
+    pages: list[tuple[str, str, str]] = [
+    ("landing.html", "index", "index.html"),
+    ("biografia.html", "biografia", "biografia/index.html"),
+    ("historico.html", "historico", "historico/index.html"),
+    ("obras.html", "obras", "obras/index.html"),
+    ("arte_presente.html", "arte-presente", "arte-presente/index.html"),
+    ("contato.html", "contato", "contato/index.html"),
     ]
 
     for lang in ("pt", "en", "es"):

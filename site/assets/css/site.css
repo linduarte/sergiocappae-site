@@ -469,3 +469,67 @@ body {
   width: 100%;
   height: auto;
 }
+
+/* Contato */
+.contact-section {
+  display: flex;
+  justify-content: center;
+  padding: 3rem 1rem 4.5rem;
+  background: #efefef; /* Cinza claro (Sergio) */
+  border-top: 1px solid #e0e0e0;
+}
+
+.contact-card {
+  width: min(560px, 100%);
+  background: #d96b38; /* Laranja (Cappae) */
+  padding: 2.25rem;
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+}
+
+.contact-card label {
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.contact-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.contact-field label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.contact-card input,
+.contact-card select,
+.contact-card textarea {
+  background: #ffffff;
+  color: #2b2b2b;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.contact-field input:focus,
+.contact-field select:focus,
+.contact-field textarea:focus {
+  outline: 2px solid #6b4a32;
+  border-color: #6b4a32;
+}
+
+.contact-submit {
+  background: #3d3d3d; /* Cinza escuro do "SERGIO" para contrastar com o laranja */
+  color: #ffffff;
+}
+
+.contact-submit:hover {
+  background: #2b2b2b;
+}
