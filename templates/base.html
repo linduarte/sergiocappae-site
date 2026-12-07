@@ -31,7 +31,7 @@
         <a href="{{ root_prefix }}historico/index.html" {% if page_id == 'historico' %}aria-current="page"{% endif %}>{{ ui.nav_history }}</a>
         <a href="{{ root_prefix }}obras/index.html" {% if page_id == 'obras' %}aria-current="page"{% endif %}>{{ ui.nav_works }}</a>
         <a href="{{ root_prefix }}arte-presente/index.html" {% if page_id == 'arte-presente' %}aria-current="page"{% endif %}>{{ ui.nav_art_present }}</a>
-        <button type="button" class="nav-contact-btn" data-open-contact>{{ ui.nav_contact }}</button>
+        <a href="{{ root_prefix }}contato/index.html" class="nav-contact-link">{{ ui.nav_contact }}</a>
       </nav>
 
       <div class="lang-switch" aria-label="{{ ui.lang_label }}">
@@ -53,7 +53,7 @@
         <a href="{{ root_prefix }}historico/index.html">{{ ui.nav_history }}</a>
         <a href="{{ root_prefix }}obras/index.html">{{ ui.nav_works }}</a>
         <a href="{{ root_prefix }}arte-presente/index.html">{{ ui.nav_art_present }}</a>
-        <button type="button" class="nav-contact-btn" data-open-contact>{{ ui.nav_contact }}</button>
+        <a href="{{ root_prefix }}contato/index.html" class="nav-contact-link">{{ ui.nav_contact }}</a>
       </nav>
     </div>
   </header>

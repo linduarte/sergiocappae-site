@@ -25,8 +25,76 @@
           >
         </button>
       </div>
-      {% include "_editorial_body.html" %}
+
+      {% set ns = namespace(section='bio', bio=[], premios=[], exposicoes=[]) %}
+      {% for p in entry.paragraphs %}
+        {% set p_clean = p.strip() %}
+        {% set p_lower = p_clean.lower() %}
+
+        {% if p_lower.startswith('premiaç') or p_lower.startswith('premiac') or p_lower.startswith('prêmio') or p_lower.startswith('premio') or p_lower.startswith('award') %}
+          {% set ns.section = 'premios' %}
+        {% elif p_lower.startswith('salões') or p_lower.startswith('saloes') or p_lower.startswith('salones') or 'coletivas' in p_lower or 'exposi' in p_lower or 'exhibit' in p_lower %}
+          {% set ns.section = 'exposicoes' %}
+        {% endif %}
+
+        {% if ns.section == 'bio' %}
+          {% set ns.bio = ns.bio + [p_clean] %}
+        {% elif ns.section == 'premios' %}
+          {% set ns.premios = ns.premios + [p_clean] %}
+        {% else %}
+          {% set ns.exposicoes = ns.exposicoes + [p_clean] %}
+        {% endif %}
+      {% endfor %}
+
+      <div class="editorial-card__body">
+        <div class="bio-grid">
+          <section class="bio-block bio-block--bio">
+            {% for item in ns.bio %}
+              {% for part in item.split(';') %}
+                {% if part.strip() %}
+                  <p>{{ part.strip() }}</p>
+                {% endif %}
+              {% endfor %}
+            {% endfor %}
+          </section>
+
+          <section class="bio-block bio-block--premios">
+            {% for item in ns.premios %}
+              {% set item_l = item.strip().lower() %}
+              {% if item_l in ['premiações', 'premiacoes', 'premiaciones', 'awards', 'premios', 'prêmios'] %}
+                <h3>{{ item }}</h3>
+              {% else %}
+                {% for part in item.split(';') %}
+                  {% if part.strip() %}
+                    <p>{{ part.strip() }}</p>
+                  {% endif %}
+                {% endfor %}
+              {% endif %}
+            {% endfor %}
+          </section>
+
+          <section class="bio-block bio-block--exposicoes">
+            {% for item in ns.exposicoes %}
+              {% if item.lower().startswith(('salões', 'saloes', 'salones', 'exposi', 'exhibit')) %}
+                <h3>{{ item }}</h3>
+              {% else %}
+                <p class="bio-exposicoes-flow">
+                  {% for part in item.split(';') %}
+                    {% if part.strip() %}
+                      <span>{{ part.strip() }}{% if not loop.last %} • {% endif %}</span>
+                    {% endif %}
+                  {% endfor %}
+                </p>
+              {% endif %}
+            {% endfor %}
+          </section>
+        </div>
+      </div>
     </article>
   {% endfor %}
+</div>
+
+<div class="back-to-top">
+  <a href="#top" class="back-to-top__link" aria-label="Header">↑</a>
 </div>
 {% endblock %}

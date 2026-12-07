@@ -10,12 +10,12 @@
 
 <section class="art-present-gallery" aria-label="{{ page_title }}">
   {% if items %}
-  <div class="works-grid">
+  <div class="art-present-sequence">
     {% for item in items %}
-    <figure class="works-card">
+    <figure class="art-present-card">
       <button
         type="button"
-        class="works-card__trigger"
+        class="art-present-card__trigger"
         data-open-lightbox
         data-img-src="{{ asset_prefix }}{{ item.img_url }}"
         data-img-caption="{{ item.caption }}"
@@ -24,8 +24,8 @@
         <img
           src="{{ asset_prefix }}{{ item.img_url }}"
           alt="{{ item.caption }}"
-          loading="lazy"
-          class="works-card__img"
+          loading="{% if loop.first %}eager{% else %}lazy{% endif %}"
+          class="art-present-card__img"
         >
       </button>
     </figure>
@@ -33,4 +33,7 @@
   </div>
   {% endif %}
 </section>
+<div class="back-to-top">
+  <a href="#top" class="back-to-top__link" aria-label="Header">↑</a>
+</div>
 {% endblock %}

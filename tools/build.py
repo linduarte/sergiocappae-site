@@ -175,6 +175,7 @@ def load_arte_presente_gallery() -> list[dict[str, str]]:
         rel_url = f"assets/img/arte-presente/{encoded}"
         items.append(
             {
+                "img_url": rel_url,
                 "thumb_url": rel_url,
                 "full_url": rel_url,
                 "caption": img.stem,
@@ -272,18 +273,24 @@ def _build_page_context(
         "ui": ui,
     }
 
-    if page_id == "landing":
+    if page_id in ("index", "landing"):
         context["page_title"] = ui["nav_home"]
         landing_items = grouped["landing"]
-        landing_item = landing_items[0] if landing_items else None
-        context["landing_item"] = (
-            {
+        if landing_items:
+            landing_item = landing_items[0]
+            context["landing_item"] = {
                 "filename": landing_item.filename,
                 "rel_url_from_site": rel_url_from_site(landing_item),
             }
-            if landing_item
-            else None
-        )
+        else:
+            fallback_img = SITE_DIR / "assets" / "img" / "biografia" / "pag 00.webp"
+            if fallback_img.is_file():
+                context["landing_item"] = {
+                    "filename": fallback_img.name,
+                    "rel_url_from_site": "assets/img/biografia/pag%2000.webp",
+                }
+            else:
+                context["landing_item"] = None
 
     elif page_id == "obras":
         context["page_title"] = ui["nav_works"]
@@ -292,6 +299,19 @@ def _build_page_context(
 
     elif page_id == "contato":
         context["page_title"] = ui["nav_contact"]
+
+    elif page_id == "arte-presente":
+        context["page_title"] = ui["nav_art_present"]
+        context["art_present_lead"] = ui.get("art_present_lead", "")
+        context["items"] = load_arte_presente_gallery()
+        context["arte_presente_entries"] = [
+            {
+                "filename": item.filename,
+                "rel_url_from_site": rel_url_from_site(item),
+                "paragraphs": item.paragraphs(lang),
+            }
+            for item in grouped["arte-presente"]
+        ]
 
     else:
         section: Section = "biografia" if page_id == "biografia" else "historico"
