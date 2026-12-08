@@ -115,9 +115,9 @@ class AcervoItem(BaseModel):
 
     @property
     def url_path(self) -> str:
-        """Return the site-relative image path as a URL-safe string."""
+        """Return the site-relative image path without a leading slash."""
         parts = [quote(part) for part in Path(self.rel_path).parts]
-        return "/".join(parts)
+        return "/".join(parts).lstrip("/")
 
     @property
     def is_complete_i18n(self) -> bool:

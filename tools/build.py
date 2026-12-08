@@ -213,12 +213,12 @@ def load_obras_gallery() -> list[dict[str, str]]:
 def prefixes_for(lang: LangCode, subpath: str) -> tuple[str, str]:
     """Return (root_prefix, asset_prefix) relative to the generated HTML file."""
     depth = 0 if lang == "pt" else 1
-    if subpath:
-        depth += 1
+    normalized = subpath.strip("/")
+    if normalized and "/" in normalized:
+        depth += normalized.count("/")
     asset_prefix = "../" * depth if depth > 0 else ""
     root_prefix = asset_prefix
     return root_prefix, asset_prefix
-
 
 def build_lang_switcher(current_lang: LangCode, subpath: str) -> dict[LangCode, str]:
     """Compute relative URLs between PT (/), EN (/en/), and ES (/es/) for the current page."""
