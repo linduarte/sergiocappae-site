@@ -22,8 +22,9 @@ Section = Literal[
     "landing", "biografia", "historico", "arte-presente", "obras", "outros"
 ]
 
+ROOT_DIR = Path(__file__).resolve().parent.parent
 SITE_DIR = PROJECT_ROOT / "site"
-TEMPLATES_DIR = PROJECT_ROOT / "templates"
+TEMPLATES_DIR = ROOT_DIR / "templates"
 
 UI_STRINGS: dict[LangCode, dict[str, str]] = {
     "pt": {
@@ -351,12 +352,12 @@ def build_site(
 
     generated_files: list[Path] = []
     pages: list[tuple[str, str, str]] = [
-    ("landing.html", "index", "index.html"),
-    ("biografia.html", "biografia", "biografia/index.html"),
-    ("historico.html", "historico", "historico/index.html"),
-    ("obras.html", "obras", "obras/index.html"),
-    ("arte_presente.html", "arte-presente", "arte-presente/index.html"),
-    ("contato.html", "contato", "contato/index.html"),
+        ("landing.html", "index", "index.html"),
+        ("biografia.html", "biografia", "biografia/index.html"),
+        ("historico.html", "historico", "historico/index.html"),
+        ("obras.html", "obras", "obras/index.html"),
+        ("arte_presente.html", "arte-presente", "arte-presente/index.html"),
+        ("contato.html", "contato", "contato/index.html"),
     ]
 
     for lang in ("pt", "en", "es"):
