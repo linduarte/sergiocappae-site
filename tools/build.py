@@ -11,7 +11,6 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from tools.load_acervo import (
     DEFAULT_XLSX_PATH,
-    PROJECT_ROOT,
     AcervoItem,
     group_by_section,
     load_acervo,
@@ -23,7 +22,8 @@ Section = Literal[
 ]
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
-SITE_DIR = PROJECT_ROOT / "site"
+SITE_DIR = ROOT_DIR / "site"
+PROJECT_ROOT = ROOT_DIR
 TEMPLATES_DIR = ROOT_DIR / "templates"
 
 UI_STRINGS: dict[LangCode, dict[str, str]] = {

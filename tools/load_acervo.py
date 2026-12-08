@@ -10,7 +10,7 @@ from urllib.parse import quote
 from openpyxl import load_workbook  # type: ignore[import-untyped]
 from pydantic import BaseModel, Field, field_validator, model_validator
 
-PROJECT_ROOT = Path(r"D:\reposground\personal\sergiocappae-site")
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_XLSX_PATH = PROJECT_ROOT / "content" / "acervo_cappae.xlsx"
 
 SectionName = Literal[
