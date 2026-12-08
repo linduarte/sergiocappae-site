@@ -11,24 +11,49 @@ from openpyxl import load_workbook  # type: ignore[import-untyped]
 from pydantic import BaseModel, Field, field_validator, model_validator
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
+SITE_DIR = PROJECT_ROOT / "site"
 DEFAULT_XLSX_PATH = PROJECT_ROOT / "content" / "acervo_cappae.xlsx"
+
+WINDOWS_REPO_PREFIXES = (
+    "d:/reposground/personal/sergiocappae-site/",
+    "d:\\reposground\\personal\\sergiocappae-site\\",
+)
 
 SectionName = Literal[
     "landing", "biografia", "historico", "arte-presente", "obras", "outros"
 ]
 LangCode = Literal["pt", "en", "es"]
 
-def _normalize_image_path(raw_path: str, site_dir: Path) -> Path:
-    normalized = raw_path.strip().replace("\\", "/")
-    win_prefix = "d:/reposground/personal/sergiocappae-site/"
-    if normalized.lower().startswith(win_prefix):
-        normalized = normalized[len(win_prefix):]
-    if normalized.startswith("site/"):
-        normalized = normalized[len("site/"):]
+
+def _normalize_raw_path(raw_file_value: str) -> str:
+    """Normalize Windows drive prefixes, slashes, and leading site/ segments."""
+    cleaned = raw_file_value.strip().replace("\\", "/")
+    lowered = cleaned.lower()
+    for prefix in WINDOWS_REPO_PREFIXES:
+        norm_prefix = prefix.replace("\\", "/").lower()
+        if lowered.startswith(norm_prefix):
+            cleaned = cleaned[len(norm_prefix) :]
+            break
+
+    cleaned = cleaned.lstrip("/")
+    if cleaned.lower().startswith("site/"):
+        cleaned = cleaned[len("site/") :]
+
+    return cleaned.lstrip("/")
+
+
+def resolve_image_path(
+    raw_file_value: str,
+    project_root: Path = PROJECT_ROOT,
+) -> Path:
+    """Resolve an image path relative to <project_root>/site across OSes."""
+    normalized = _normalize_raw_path(raw_file_value)
     candidate = Path(normalized)
     if candidate.is_absolute():
-        return candidate
-    return site_dir / candidate
+        return candidate.resolve()
+
+    site_root = (project_root / "site").resolve()
+    return (site_root / candidate).resolve()
 
 
 class AcervoItem(BaseModel):
@@ -80,16 +105,17 @@ class AcervoItem(BaseModel):
 
     @property
     def rel_path(self) -> str:
-        """Return the image path relative to the project root when possible."""
-        try:
-            rel = self.resolved_image_path.relative_to(PROJECT_ROOT)
-            return rel.as_posix()
-        except ValueError:
-            return self.resolved_image_path.as_posix()
+        """Return the image path relative to site/ (or project root fallback)."""
+        for base in (SITE_DIR.resolve(), PROJECT_ROOT.resolve()):
+            try:
+                return self.resolved_image_path.relative_to(base).as_posix()
+            except ValueError:
+                continue
+        return self.resolved_image_path.as_posix()
 
     @property
     def url_path(self) -> str:
-        """Return the project-relative image path as a URL-safe string."""
+        """Return the site-relative image path as a URL-safe string."""
         parts = [quote(part) for part in Path(self.rel_path).parts]
         return "/".join(parts)
 
@@ -118,14 +144,6 @@ class AcervoItem(BaseModel):
         return [p.strip() for p in re.split(r"\n\s*\n", raw) if p.strip()]
 
 
-def resolve_image_path(raw_file_value: str, project_root: Path = PROJECT_ROOT) -> Path:
-    """Resolve an image path relative to the project root when needed."""
-    candidate = Path(raw_file_value.strip())
-    if candidate.is_absolute():
-        return candidate.resolve()
-    return (project_root / candidate).resolve()
-
-
 def infer_section(resolved_path: Path) -> SectionName:
     """Infer the archive section from the resolved image path."""
     normalized_name = re.sub(r"\s+", " ", resolved_path.name.strip().lower())
@@ -149,58 +167,67 @@ def load_acervo(
         raise FileNotFoundError(f"Planilha não encontrada: {xlsx_path}")
 
     wb = load_workbook(filename=xlsx_path, read_only=True, data_only=True)
-    sheet_name = "Sheet1" if "Sheet1" in wb.sheetnames else wb.sheetnames[0]
-    ws = wb[sheet_name]
+    try:
+        sheet_name = "Sheet1" if "Sheet1" in wb.sheetnames else wb.sheetnames[0]
+        ws = wb[sheet_name]
 
-    rows_iter = ws.iter_rows(values_only=True)
-    header_row = next(rows_iter, None)
-    if not header_row:
-        raise ValueError("A planilha está vazia.")
+        rows_iter = ws.iter_rows(values_only=True)
+        header_row = next(rows_iter, None)
+        if not header_row:
+            raise ValueError("A planilha está vazia.")
 
-    headers = [str(col).strip() if col is not None else "" for col in header_row]
-    col_index = {name: idx for idx, name in enumerate(headers)}
+        headers = [str(col).strip() if col is not None else "" for col in header_row]
+        col_index = {name: idx for idx, name in enumerate(headers)}
 
-    required_cols = ["Arquivo", "texto_pt", "texto_en", "texto_es"]
-    missing_cols = [col for col in required_cols if col not in col_index]
-    if missing_cols:
-        raise ValueError(f"Colunas obrigatórias ausentes na planilha: {missing_cols}")
+        required_cols = ["Arquivo", "texto_pt", "texto_en", "texto_es"]
+        missing_cols = [col for col in required_cols if col not in col_index]
+        if missing_cols:
+            raise ValueError(f"Colunas obrigatórias ausentes na planilha: {missing_cols}")
 
-    items: list[AcervoItem] = []
-    for excel_row_num, row_values in enumerate(rows_iter, start=2):
-        if row_values is None or all(
-            v is None or str(v).strip() == "" for v in row_values
-        ):
-            continue
+        items: list[AcervoItem] = []
+        for excel_row_num, row_values in enumerate(rows_iter, start=2):
+            if row_values is None or all(
+                v is None or str(v).strip() == "" for v in row_values
+            ):
+                continue
 
-        raw_arquivo = row_values[col_index["Arquivo"]]
-        if raw_arquivo is None or not str(raw_arquivo).strip():
-            raise ValueError(f"Linha {excel_row_num}: coluna 'Arquivo' vazia.")
+            raw_arquivo = row_values[col_index["Arquivo"]]
+            if raw_arquivo is None or not str(raw_arquivo).strip():
+                raise ValueError(f"Linha {excel_row_num}: coluna 'Arquivo' vazia.")
 
-        raw_path_str = str(raw_arquivo).strip()
-        resolved_img = resolve_image_path(raw_path_str, project_root=project_root)
-        section = infer_section(resolved_img)
+            raw_path_str = str(raw_arquivo).strip()
+            resolved_img = resolve_image_path(raw_path_str, project_root=project_root)
+            section = infer_section(resolved_img)
 
-        item = AcervoItem(
-            row_number=excel_row_num,
-            section=section,
-            raw_path=raw_path_str,
-            resolved_image_path=resolved_img,
-            texto_pt=row_values[col_index["texto_pt"]],
-            texto_en=row_values[col_index["texto_en"]],
-            texto_es=row_values[col_index["texto_es"]],
-        )
-
-        is_landing_image_only = item.section == "landing" and not item.is_complete_i18n
-        if require_all_translations and not is_landing_image_only and not item.is_complete_i18n:
-            raise ValueError(
-                f"Linha {item.row_number} ({item.filename}): "
-                f"idiomas em falta -> {', '.join(item.missing_langs)}"
+            item = AcervoItem(
+                row_number=excel_row_num,
+                section=section,
+                raw_path=raw_path_str,
+                resolved_image_path=resolved_img,
+                texto_pt=row_values[col_index["texto_pt"]],
+                texto_en=row_values[col_index["texto_en"]],
+                texto_es=row_values[col_index["texto_es"]],
             )
 
-        items.append(item)
+            is_landing_image_only = (
+                item.section == "landing" and not item.is_complete_i18n
+            )
+            if (
+                require_all_translations
+                and not is_landing_image_only
+                and not item.is_complete_i18n
+            ):
+                raise ValueError(
+                    f"Linha {item.row_number} ({item.filename}): "
+                    f"idiomas em falta -> {', '.join(item.missing_langs)}"
+                )
 
-    wb.close()
+            items.append(item)
+    finally:
+        wb.close()
+
     return items
+
 
 def group_by_section(items: list[AcervoItem]) -> dict[SectionName, list[AcervoItem]]:
     """Group acervo items by their inferred section."""
