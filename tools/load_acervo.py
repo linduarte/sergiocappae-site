@@ -18,6 +18,18 @@ SectionName = Literal[
 ]
 LangCode = Literal["pt", "en", "es"]
 
+def _normalize_image_path(raw_path: str, site_dir: Path) -> Path:
+    normalized = raw_path.strip().replace("\\", "/")
+    win_prefix = "d:/reposground/personal/sergiocappae-site/"
+    if normalized.lower().startswith(win_prefix):
+        normalized = normalized[len(win_prefix):]
+    if normalized.startswith("site/"):
+        normalized = normalized[len("site/"):]
+    candidate = Path(normalized)
+    if candidate.is_absolute():
+        return candidate
+    return site_dir / candidate
+
 
 class AcervoItem(BaseModel):
     """Represent a validated acervo spreadsheet record and its image asset."""
