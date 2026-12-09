@@ -1,18 +1,18 @@
-"""Load and validate records from the acervo spreadsheet."""
+"""Load and validate records from the acervo TOML file."""
 
 from __future__ import annotations
 
 import re
+import tomllib
 from pathlib import Path
-from typing import Literal
+from typing import Any, Literal
 from urllib.parse import quote
 
-from openpyxl import load_workbook  # type: ignore[import-untyped]
 from pydantic import BaseModel, Field, field_validator, model_validator
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 SITE_DIR = PROJECT_ROOT / "site"
-DEFAULT_XLSX_PATH = PROJECT_ROOT / "content" / "acervo_cappae.xlsx"
+DEFAULT_TOML_PATH = PROJECT_ROOT / "content" / "acervo.toml"
 
 WINDOWS_REPO_PREFIXES = (
     "d:/reposground/personal/sergiocappae-site/",
@@ -57,9 +57,9 @@ def resolve_image_path(
 
 
 class AcervoItem(BaseModel):
-    """Represent a validated acervo spreadsheet record and its image asset."""
+    """Represent a validated acervo record and its image asset."""
 
-    row_number: int = Field(ge=2)
+    row_number: int = Field(ge=1)
     section: SectionName
     raw_path: str
     resolved_image_path: Path
@@ -70,16 +70,16 @@ class AcervoItem(BaseModel):
     @field_validator("raw_path")
     @classmethod
     def validate_raw_path(cls, value: str) -> str:
-        """Validate and trim the raw spreadsheet file path."""
+        """Validate and trim the raw file path."""
         cleaned = value.strip()
         if not cleaned:
-            raise ValueError("Coluna 'Arquivo' não pode estar vazia.")
+            raise ValueError("Campo 'image' (ou 'arquivo') não pode estar vazio.")
         return cleaned
 
     @field_validator("texto_pt", "texto_en", "texto_es", mode="before")
     @classmethod
     def normalize_text(cls, value: object) -> str | None:
-        """Normalize spreadsheet text by trimming and cleaning line breaks."""
+        """Normalize text by trimming and cleaning line breaks."""
         if value is None:
             return None
         text = str(value).strip()
@@ -94,7 +94,7 @@ class AcervoItem(BaseModel):
         """Validate that the resolved image path exists on disk."""
         if not self.resolved_image_path.is_file():
             raise ValueError(
-                f"Linha {self.row_number}: imagem não encontrada no disco -> {self.resolved_image_path}"
+                f"Item #{self.row_number}: imagem não encontrada no disco -> {self.resolved_image_path}"
             )
         return self
 
@@ -157,80 +157,83 @@ def infer_section(resolved_path: Path) -> SectionName:
     return "outros"
 
 
+def _extract_raw_path(entry: dict[str, Any], item_index: int) -> str:
+    """Extract image path from a TOML [[items]] table."""
+    for key in ("image", "arquivo", "raw_path"):
+        val = entry.get(key)
+        if val is not None and str(val).strip():
+            return str(val).strip()
+    raise ValueError(f"Item #{item_index}: campo 'image' (ou 'arquivo') vazio ou ausente.")
+
+
 def load_acervo(
-    xlsx_path: Path = DEFAULT_XLSX_PATH,
+    toml_path: Path = DEFAULT_TOML_PATH,
     project_root: Path = PROJECT_ROOT,
     require_all_translations: bool = False,
 ) -> list[AcervoItem]:
-    """Load, validate, and return records from the acervo spreadsheet."""
-    if not xlsx_path.is_file():
-        raise FileNotFoundError(f"Planilha não encontrada: {xlsx_path}")
+    """Load, validate, and return records from the acervo TOML file."""
+    if not toml_path.is_file():
+        raise FileNotFoundError(f"Ficheiro TOML não encontrado: {toml_path}")
 
-    wb = load_workbook(filename=xlsx_path, read_only=True, data_only=True)
-    try:
-        sheet_name = "Sheet1" if "Sheet1" in wb.sheetnames else wb.sheetnames[0]
-        ws = wb[sheet_name]
+    with toml_path.open("rb") as fh:
+        data = tomllib.load(fh)
 
-        rows_iter = ws.iter_rows(values_only=True)
-        header_row = next(rows_iter, None)
-        if not header_row:
-            raise ValueError("A planilha está vazia.")
+    raw_items = data.get("items")
+    if not isinstance(raw_items, list):
+        raise ValueError("O ficheiro TOML deve conter uma lista de tabelas [[items]].")
 
-        headers = [str(col).strip() if col is not None else "" for col in header_row]
-        col_index = {name: idx for idx, name in enumerate(headers)}
+    items: list[AcervoItem] = []
+    for idx, entry in enumerate(raw_items, start=1):
+        if not isinstance(entry, dict):
+            raise ValueError(f"Item #{idx} em acervo.toml deve ser uma tabela.")
 
-        required_cols = ["Arquivo", "texto_pt", "texto_en", "texto_es"]
-        missing_cols = [col for col in required_cols if col not in col_index]
-        if missing_cols:
-            raise ValueError(f"Colunas obrigatórias ausentes na planilha: {missing_cols}")
+        raw_path_str = _extract_raw_path(entry, idx)
+        resolved_img = resolve_image_path(raw_path_str, project_root=project_root)
 
-        items: list[AcervoItem] = []
-        for excel_row_num, row_values in enumerate(rows_iter, start=2):
-            if row_values is None or all(
-                v is None or str(v).strip() == "" for v in row_values
-            ):
-                continue
+        declared_section = str(entry.get("section") or "").strip().lower()
+        section: SectionName = (
+            declared_section  # type: ignore[assignment]
+            if declared_section in {
+                "landing",
+                "biografia",
+                "historico",
+                "arte-presente",
+                "obras",
+                "outros",
+            }
+            else infer_section(resolved_img)
+        )
 
-            raw_arquivo = row_values[col_index["Arquivo"]]
-            if raw_arquivo is None or not str(raw_arquivo).strip():
-                raise ValueError(f"Linha {excel_row_num}: coluna 'Arquivo' vazia.")
+        item = AcervoItem(
+            row_number=idx,
+            section=section,
+            raw_path=raw_path_str,
+            resolved_image_path=resolved_img,
+            texto_pt=entry.get("texto_pt"),
+            texto_en=entry.get("texto_en"),
+            texto_es=entry.get("texto_es"),
+        )
 
-            raw_path_str = str(raw_arquivo).strip()
-            resolved_img = resolve_image_path(raw_path_str, project_root=project_root)
-            section = infer_section(resolved_img)
-
-            item = AcervoItem(
-                row_number=excel_row_num,
-                section=section,
-                raw_path=raw_path_str,
-                resolved_image_path=resolved_img,
-                texto_pt=row_values[col_index["texto_pt"]],
-                texto_en=row_values[col_index["texto_en"]],
-                texto_es=row_values[col_index["texto_es"]],
+        is_landing_image_only = (
+            item.section == "landing" and not item.is_complete_i18n
+        )
+        if (
+            require_all_translations
+            and not is_landing_image_only
+            and not item.is_complete_i18n
+        ):
+            raise ValueError(
+                f"Item #{item.row_number} ({item.filename}): "
+                f"idiomas em falta -> {', '.join(item.missing_langs)}"
             )
 
-            is_landing_image_only = (
-                item.section == "landing" and not item.is_complete_i18n
-            )
-            if (
-                require_all_translations
-                and not is_landing_image_only
-                and not item.is_complete_i18n
-            ):
-                raise ValueError(
-                    f"Linha {item.row_number} ({item.filename}): "
-                    f"idiomas em falta -> {', '.join(item.missing_langs)}"
-                )
-
-            items.append(item)
-    finally:
-        wb.close()
+        items.append(item)
 
     return items
 
 
 def group_by_section(items: list[AcervoItem]) -> dict[SectionName, list[AcervoItem]]:
-    """Group acervo items by their inferred section."""
+    """Group acervo items by their section."""
     grouped: dict[SectionName, list[AcervoItem]] = {
         "landing": [],
         "biografia": [],

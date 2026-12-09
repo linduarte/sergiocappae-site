@@ -26,67 +26,121 @@
         </button>
       </div>
 
-      {% set ns = namespace(section='bio', bio=[], premios=[], exposicoes=[]) %}
+      {% set ns = namespace(current_section='bio', bio_raw=[], premios_raw=[], exposicoes_raw=[]) %}
       {% for p in entry.paragraphs %}
         {% set p_clean = p.strip() %}
         {% set p_lower = p_clean.lower() %}
 
-        {% if p_lower.startswith('premiaç') or p_lower.startswith('premiac') or p_lower.startswith('prêmio') or p_lower.startswith('premio') or p_lower.startswith('award') %}
-          {% set ns.section = 'premios' %}
-        {% elif p_lower.startswith('salões') or p_lower.startswith('saloes') or p_lower.startswith('salones') or 'coletivas' in p_lower or 'exposi' in p_lower or 'exhibit' in p_lower %}
-          {% set ns.section = 'exposicoes' %}
+        {% if p_lower.startswith(('premiaç', 'premiac', 'prêmio', 'premio', 'premiacion', 'premiación', 'award')) %}
+          {% set ns.current_section = 'premios' %}
+        {% elif p_lower.startswith(('salões', 'saloes', 'salones', 'exposi', 'exhibit')) or 'coletivas' in p_lower %}
+          {% set ns.current_section = 'exposicoes' %}
         {% endif %}
 
-        {% if ns.section == 'bio' %}
-          {% set ns.bio = ns.bio + [p_clean] %}
-        {% elif ns.section == 'premios' %}
-          {% set ns.premios = ns.premios + [p_clean] %}
+        {% if ns.current_section == 'bio' %}
+          {% set ns.bio_raw = ns.bio_raw + [p_clean] %}
+        {% elif ns.current_section == 'premios' %}
+          {% set ns.premios_raw = ns.premios_raw + [p_clean] %}
         {% else %}
-          {% set ns.exposicoes = ns.exposicoes + [p_clean] %}
+          {% set ns.exposicoes_raw = ns.exposicoes_raw + [p_clean] %}
         {% endif %}
       {% endfor %}
+
+      {# Separa trechos da biografia em linhas/itens legíveis #}
+      {% set ns_bio = namespace(items=[]) %}
+      {% for item in ns.bio_raw %}
+        {% for line in item.splitlines() %}
+          {% for part in line.split(';') %}
+            {% set clean_part = part.strip() %}
+            {% if clean_part %}
+              {% set ns_bio.items = ns_bio.items + [clean_part] %}
+            {% endif %}
+          {% endfor %}
+        {% endfor %}
+      {% endfor %}
+
+      {# Separa título e itens de premiações #}
+      {% set ns_premios = namespace(heading='', items=[]) %}
+      {% for item in ns.premios_raw %}
+        {% set item_clean = item.strip() %}
+        {% set item_lower = item_clean.lower() %}
+        {% if item_lower in ['premiações', 'premiacoes', 'premiaciones', 'awards', 'premios', 'prêmios'] and not ns_premios.heading %}
+          {% set ns_premios.heading = item_clean %}
+        {% else %}
+          {% for line in item_clean.splitlines() %}
+            {% for part in line.split(';') %}
+              {% set clean_part = part.strip() %}
+              {% if clean_part %}
+                {% set ns_premios.items = ns_premios.items + [clean_part] %}
+              {% endif %}
+            {% endfor %}
+          {% endfor %}
+        {% endif %}
+      {% endfor %}
+
+      {# Separa título e lista quantitativa de exposições em dois blocos #}
+      {% set ns_exp = namespace(heading='', items=[]) %}
+      {% for item in ns.exposicoes_raw %}
+        {% for line in item.splitlines() %}
+          {% set line_clean = line.strip() %}
+          {% if line_clean %}
+            {% set line_lower = line_clean.lower() %}
+            {% if line_lower.startswith(('salões', 'saloes', 'salones', 'exposi', 'exhibit')) and not ns_exp.heading %}
+              {% set ns_exp.heading = line_clean %}
+            {% else %}
+              {% for part in line_clean.split(';') %}
+                {% set clean_part = part.strip() %}
+                {% if clean_part %}
+                  {% set ns_exp.items = ns_exp.items + [clean_part] %}
+                {% endif %}
+              {% endfor %}
+            {% endif %}
+          {% endif %}
+        {% endfor %}
+      {% endfor %}
+
+      {% set total_exp = ns_exp.items | length %}
+      {% set half_exp = (total_exp + 1) // 2 %}
 
       <div class="editorial-card__body">
         <div class="bio-grid">
           <section class="bio-block bio-block--bio">
-            {% for item in ns.bio %}
-              {% for part in item.split(';') %}
-                {% if part.strip() %}
-                  <p>{{ part.strip() }}</p>
-                {% endif %}
-              {% endfor %}
+            {% for bio_item in ns_bio.items %}
+              <p>{{ bio_item }}</p>
             {% endfor %}
           </section>
 
           <section class="bio-block bio-block--premios">
-            {% for item in ns.premios %}
-              {% set item_l = item.strip().lower() %}
-              {% if item_l in ['premiações', 'premiacoes', 'premiaciones', 'awards', 'premios', 'prêmios'] %}
-                <h3>{{ item }}</h3>
-              {% else %}
-                {% for part in item.split(';') %}
-                  {% if part.strip() %}
-                    <p>{{ part.strip() }}</p>
-                  {% endif %}
-                {% endfor %}
-              {% endif %}
+            {% if ns_premios.heading %}
+              <h3>{{ ns_premios.heading }}</h3>
+            {% endif %}
+            {% for premio_item in ns_premios.items %}
+              <p>{{ premio_item }}</p>
             {% endfor %}
           </section>
 
           <section class="bio-block bio-block--exposicoes">
-            {% for item in ns.exposicoes %}
-              {% if item.lower().startswith(('salões', 'saloes', 'salones', 'exposi', 'exhibit')) %}
-                <h3>{{ item }}</h3>
-              {% else %}
-                <p class="bio-exposicoes-flow">
-                  {% for part in item.split(';') %}
-                    {% if part.strip() %}
-                      <span>{{ part.strip() }}{% if not loop.last %} • {% endif %}</span>
-                    {% endif %}
-                  {% endfor %}
-                </p>
-              {% endif %}
-            {% endfor %}
+            {% if ns_exp.heading %}
+              <h3 class="bio-exposicoes-title">{{ ns_exp.heading }}</h3>
+            {% endif %}
+
+            {% if ns_exp.items %}
+              <div class="bio-exposicoes-center">
+                <div class="bio-exposicoes-columns">
+                  <ul class="bio-exposicoes-col">
+                    {% for exp_item in ns_exp.items[:half_exp] %}
+                      <li>{{ exp_item }}</li>
+                    {% endfor %}
+                  </ul>
+
+                  <ul class="bio-exposicoes-col">
+                    {% for exp_item in ns_exp.items[half_exp:] %}
+                      <li>{{ exp_item }}</li>
+                    {% endfor %}
+                  </ul>
+                </div>
+              </div>
+            {% endif %}
           </section>
         </div>
       </div>

@@ -1,0 +1,884 @@
+# Gerado automaticamente a partir de acervo_cappae.xlsx
+
+# Revise os textos em PT, EN e ES e mantenha os parágrafos separados por linha em branco.
+
+
+
+[[items]]
+image = "D:\\reposground\\personal\\sergiocappae-site\\site\\assets\\img\\biografia\\pag 0.webp"
+texto_pt = """
+biografia
+SERGIO CAPPAE
+
+nasceu em Belo Horizonte 1958
+                                           estudou Belas Artes Universidade Federal de Minas Gerais
+                                           Design Universidade do Estado de Minas Gerais
+                                           Gestão Cultural Fundação Clóvis Salgado  
+                                           vive e trabalha em Belo Horizonte Brasil
+
+Premiações
+
+Grande Prêmio    
+UFMG-ICB-Integrarte-BH-MG
+ 
+Prêmio Pintura 
+UFV-Viçosa-MG-VIII Salão Nello Nuno 
+
+Prêmio Pintura 
+XII SARP-Casa da Cultura-Ribeirão Preto-SP
+
+Salões,coletivas e individuais
+
+Atelier Livre-Estrela do Oeste Clube-Divinópolis - MG
+
+Desenho-Palácio das Artes-BH-MG
+
+I Salão De Artes Visuais-FCS-Palácio das Artes-BH-MG
+
+VII Salão Nello Nuno-Ouro Preto-MG
+
+II Salão Pirelli de Pintura-MASP-SP
+
+UFMG Reitoria-BH-MG
+
+Festival de Inverno-Diamantina-BH-MG
+
+Prefeitura de Montes Claros-Montes Claros-MG
+
+Ponto de Arte Galeria-BH-MG
+
+II Salão de Artes Visuais-FCS-Palácio das Artes-BH-MG
+
+UFMG Reitoria-BH-MG
+
+UFMG ICB Integrarte-BH-MG
+
+Novíssimos de Minas-Biblioteca Pública-BH-MG
+
+II Salão da Aeronáutica-Museu De Arte-BH-MG
+
+VIII Salão Nello Nuno-Viçosa-MG
+
+XII SARP-Salão de Arte Ribeirão Preto-SP
+
+III Salão de Arte Contemporânea de Americana-MAM-Americana-SP
+
+Galeria Cristal-SP
+
+III Salão da Aeronáutica-Museu De Arte-BH-MG
+
+XIII SARP-Salão de Arte Ribeirão Preto-SP
+
+Galeria RPPAP-Ribeirão Preto-SP
+
+XIV SARP-Salão de Arte-Ribeirão Preto-SP
+
+Galeria Rppap - Ribeirão Preto - SP
+
+Galeria Agnus Dei-BH-MG
+
+PUC MINAS-Galeria de Arte Padre Alberto Antoniazzi 2016 Duplo Sentido / 2027 Inquietações
+"""
+texto_en = """
+Biography
+SERGIO CAPPAE
+
+Born in Belo Horizonte, 1958
+Studied Fine Arts at the Federal University of Minas Gerais (UFMG)
+Studied Design at the State University of Minas Gerais (UEMG)
+Studied Cultural Management at the Clóvis Salgado Foundation (FCS)
+Lives and works in Belo Horizonte, Brazil
+
+Awards
+
+Grand Prize
+UFMG-ICB-Integrarte – Belo Horizonte, MG
+
+Painting Prize
+VIII Nello Nuno Salon – UFV, Viçosa, MG
+
+Painting Prize
+XII SARP (Ribeirão Preto Art Salon) – Casa da Cultura, Ribeirão Preto, SP
+
+Exhibitions (Salons, Group, and Solo Shows)
+
+Atelier Livre – Estrela do Oeste Clube, Divinópolis, MG
+
+Drawing Exhibition – Palácio das Artes, Belo Horizonte, MG
+
+I Visual Arts Salon – FCS, Palácio das Artes, Belo Horizonte, MG
+
+VII Nello Nuno Salon – Ouro Preto, MG
+
+II Pirelli Painting Salon – MASP, São Paulo, SP
+
+UFMG Rectory – Belo Horizonte, MG
+
+Winter Festival – Diamantina, MG
+
+Montes Claros City Hall – Montes Claros, MG
+
+Ponto de Arte Gallery – Belo Horizonte, MG
+
+II Visual Arts Salon – FCS, Palácio das Artes, Belo Horizonte, MG
+
+UFMG Rectory – Belo Horizonte, MG
+
+UFMG-ICB-Integrarte – Belo Horizonte, MG
+
+"Novíssimos de Minas" (Emerging Artists of Minas) – Public Library, Belo Horizonte, MG
+
+II Aeronautics Salon – Art Museum, Belo Horizonte, MG
+
+VIII Nello Nuno Salon – Viçosa, MG
+
+XII SARP (Ribeirão Preto Art Salon) – Ribeirão Preto, SP
+
+III Contemporary Art Salon of Americana – MAM, Americana, SP
+
+Galeria Cristal – São Paulo, SP
+
+III Aeronautics Salon – Art Museum, Belo Horizonte, MG
+
+XIII SARP (Ribeirão Preto Art Salon) – Ribeirão Preto, SP
+
+Galeria RPPAP – Ribeirão Preto, SP
+
+XIV SARP (Ribeirão Preto Art Salon) – Ribeirão Preto, SP Preto-SP
+
+Rppap Gallery - Ribeirão Preto - SP
+
+Agnus Dei Gallery - BH - MG
+PUC MINAS - Padre Alberto Antoniazzi Art Gallery 2016 Double Meaning / 2027 Restlessness
+
+"""
+texto_es = """
+biografía
+SERGIO CAPPAE
+
+ nació en Belo Horizonte en 1958
+                                           estudió Bellas Artes en la Universidad Federal de Minas Gerais
+                                           Diseño en la Universidad del Estado de Minas Gerais
+                                           Gestión Cultural en la Fundación Clóvis Salgado  
+                                           vive y trabaja en Belo Horizonte, Brasil
+Premios
+
+Gran Premio    
+UFMG-ICB-Integrarte-BH-MG
+ 
+Premio de Pintura 
+UFV-Viçosa-MG-VIII Salón Nello Nuno 
+
+Premio de Pintura 
+XII SARP-Casa da Cultura-Ribeirão Preto-SP
+
+Salones, exposiciones colectivas e individuales
+
+Atelier Livre-Estrela do Oeste Clube-Divinópolis - MG
+
+Dibujo-Palácio das Artes-BH-MG
+
+I Salón de Artes Visuales-FCS-Palácio das Artes-BH-MG
+
+VII Salón Nello Nuno-Ouro Preto-MG
+
+II Salón Pirelli de Pintura-MASP-SP
+
+UFMG Reitoria-BH-MG
+
+Festival de Invierno-Diamantina-BH-MG
+
+Alcaldía de Montes Claros-Montes Claros-MG
+
+Ponto de Arte Galeria-BH-MG
+
+II Salón de Artes Visuales-FCS-Palácio das Artes-BH-MG
+
+UFMG Reitoria-BH-MG
+
+UFMG ICB Integrarte-BH-MG
+
+Novíssimos de Minas-Biblioteca Pública-BH-MG
+
+II Salón de la Aeronáutica-Museo de Arte-BH-MG
+
+VIII Salón Nello Nuno-Viçosa-MG
+
+XII SARP-Salón de Arte Ribeirão Preto-SP
+
+III Salón de Arte Contemporáneo de Americana-MAM-Americana-SP
+
+Galeria Cristal-SP
+
+III Salón de la Aeronáutica-Museo de Arte-BH-MG
+
+XIII SARP-Salón de Arte Ribeirão Preto-SP
+
+Galeria RPPAP-Ribeirão Preto-SP
+
+XIV SARP-Salón de Arte-Ribeirão Preto-SP
+
+Galería Rppap - Ribeirão Preto - SP
+
+Galería Agnus Dei - BH - MG
+
+PUC MINAS - Galería de Arte Padre Alberto Antoniazzi 2016 Doble Sentido / 2027 Inquietudes
+"""
+
+[[items]]
+image = "D:\\reposground\\personal\\sergiocappae-site\\site\\assets\\img\\historico\\pag 001.webp"
+texto_pt = """
+José Alberto Nemer
+Manoel Serpa de Andrade
+
+  Para quem acompanha o dia-a-dia criativo desses jovens artistas, sem dúvida gratificante ver seus trabalhos juntos, reunidos nessa exposição. Diante da experiência livre e muitas vezes dispersa do Atelier, só mesmo quem acredita no processo de criar e em sua força maior consegue     ficar imune ao ceticismo e ao descrédito. Várias tendências, diferentes abordagens, técnicas variadas. Isso é sempre um bom sinal, quando se faz o balanço de um Atelier coletivo no âmbito de uma instituição. Aí está o que produz o Atelier de Desenho da Escola de Belas Artes da UFMG. Essa exposição se deve ao apoio da Associação de Cultura Franco-Brasileira que tem, a cada dia, consolidado sua participação na vida cultural da comunidade.
+
+José Alberto NEMER
+"""
+texto_en = """
+José Alberto Nemer
+Manuel Serpa de Andrade
+
+  For those who follow the creative day-to-day work of these young artists, it is undoubtedly gratifying to see their works together in this exhibition. Given the free and often scattered experience of the Atelier, only those who believe in the creative process and its greater power can remain immune to skepticism and disbelief. Various trends, different approaches, varied techniques. This is always a good sign when assessing a collective Atelier within an institution. This is what the Drawing Atelier of the School of Fine Arts at UFMG produces. This exhibition is thanks to the support of the Franco-Brazilian Cultural Association, which has increasingly consolidated its participation in the cultural life of the community.
+
+José Alberto NEMER
+"""
+texto_es = """
+José Alberto Nemer
+Manuel Serpa de Andrade
+
+  Para quienes siguen el trabajo creativo diario de estos jóvenes artistas, resulta sin duda gratificante ver sus obras reunidas en esta exposición. Dada la experiencia libre y a menudo dispersa del Atelier, solo quienes creen en el proceso creativo y su gran poder pueden permanecer inmunes al escepticismo y la incredulidad. Diversas tendencias, diferentes enfoques, técnicas variadas. Esto siempre es una buena señal al evaluar un Atelier colectivo dentro de una institución. Esto es lo que produce el Atelier de Dibujo de la Facultad de Bellas Artes de la UFMG. Esta exposición es posible gracias al apoyo de la Asociación Cultural Franco-Brasileña, que ha consolidado cada vez más su participación en la vida cultural de la comunidad.
+
+José Alberto NEMER
+"""
+
+[[items]]
+image = "D:\\reposground\\personal\\sergiocappae-site\\site\\assets\\img\\historico\\pag 002.webp"
+texto_pt = """
+Artes visuais        Mari'Stella TRISTÃO
+
+O I Salão de Artes Visuais da Fundação Clóvis Salgado
+
+Com uma movimentada programação que inclui debates e palestras, mostras de vídeo e filmes experimentais, lançamentos de livros, oficina de criação, espaço livre aberto à criatividade do público, além da exposição dos artistas premiados e selecionados, será aberto, oficialmente, hoje, às 21h, no Grande Teatro do Palácio das Artes I Salão de Artes Visuais da Fundação Clóvis Salgado. Na solenidade de abertura, serão entregues os prêmios do Salão aos artistas Marcos Coelho Benjamim, Marisa Trancoso, Cláudia Renault, Marco Túlio Resende, Marina Nazareth, George Hardy, Egydio Dias Maciel Jr., Gerson Berr, Maiato, Conceição Bicalho, Luiz Felipe Cabral, Ery Gomes, Júlio César Vaz Santos e Paulo Pardini.
+Bastante procurado pelos artistas mineiros, inclusive, com uma grande participação de artistas do interior, o I Salão de Artes Visuais da Fundação Clóvis Salgado recebeu um total de 316 inscrições, reunindo em torno de mil obras concorrentes, que foram julgadas por uma comissão formada por Celso Renato de Lima, Fábio Magalhães, Evandro Lemos e Márcio Sampaio.
+
+A programação
+
+Até o dia 18 de novembro, artistas e público terão um contato direto com o que vem sendo produzido na atualidade no campo das artes visuais. Para isso, além da mostra propriamente dita dos artistas premiados e selecionados (em torno de 100 participantes), a Fundação Clóvis Salgado organizou uma série de atividades paralelas, indo de debates e palestras dirigidas por especialistas em cada área, até uma expressiva amostragem do que vem sendo feito em vídeo e cinema experimental.  No caso de cinema, por exemplo, a mostra reúne em torno de 200 filmes nacionais e internacionais de curta-metragem.
+Serão também criados dois módulos diretamente ligados ao fazer artístico. No caso, uma Oficina de Criação, orientada por artistas convidados e visando a troca de conhecimentos técnicos, com pesquisas de formas e expressões e um Espaço Livre, já com inscrições abertas ao público, dedicado à manifestação espontânea de quem quer que deseje participar.
+Por outro lado, dentro do título geral “A Circunstância da Arte”, o I Salão de Artes Visuais abrigará um intenso ciclo de debates, englobando temas como “Função Social da Arte”, “Arte/Resistência”, “Patrimônio Cultural” e “Política da Atuação Com as Comunidades”. Essa sequência de assuntos será aberta com a apresentação conceitual “Exclusão e Retomada”, que inspirou a criação do certame.
+E também como temas de debates, haverá um ciclo de discussões sobre as novas mídias. Por exemplo, “Videorte”, “Informática: Novas Tecnologias Para Criação Artística” e Fotografia e Audiovisual Como Linguagens Artísticas”. Finalmente, a programação inclui vários lançamentos de livros como “Caixa, Casa, Corpo”, “Guia do Vídeo no Brasil”, além de álbuns de gravuras e livros de arte de autores mineiros.
+
+Os selecionados
+
+Pintura – Marcos Coelho Benjamim, Mariza Trancoso, Marco Túlio Resende, Marina Nazareth, Elisabeth Ramos, Raimunda, Leonard Brizola, Túlio Alvim, Jader Barroso, Henrique Lott, Konstantin, Adriano, Sérgio Cappae, Sílvia Tovo, Dorcelino, Inês de Melo Sá, Adriana F. de Vasconcelos, Celina Rubino, Fani Bracher, Juarez A. Dias Costa, Ricardo Ferrari, Ângelo Marzano, Sônia Ledic, Piti, Eri Gomes, Natália B. Assis, Aretuza Moura, Miguel Gontijo C. Demolin, Nelson Alves da Cruz, Lúcia Marques, Jaime Fortes, Selma Weissmann, Marcos Sestini, Marcelo AB, Ana Amélia Camargo, Francisco Carlos de Almeida Magalhães, Fátima Pena, Assunção Nunes, Cida Nogueira, Fernando Pacheco, Antônio Braga e Fernando Lucchesi.
+Desenho – Gerson Berr Maiato, Egídio Dias Maciel Jr., Mário Azevedo, Getúlio Moreira, Soraia Neves, Zara de Castro, Eymar Brandão, Carlos Wolney, Irma Renault, Clébio Maduro, Oswaldo Mello, Sérgio de Paula e Mônica Serpa.
+Gravura – Conceição Bicalho, Paulo Pardini, Wanda Tófani, Annamélia, Sidmar Estevam, George Gosling, Kiyosi Matumoto e Maluba.
+Colagem – Terezinha Escobar, V. Vilela e Ninya de Aragão.
+Papel Artesanal – Edna Moura.
+Escultura e Objeto – Cláudia Renault, George Hardy, Marlene Trindade, Gute Brandão, R.Mutt, Ivelly, Sérgio Martins Machado, Patrícia Bernardes, Roberto Vieira, Helena Netto, Maria Tereza Baldoni, Lindsley Daibert, Sônia Labouriau, Erli Fantini/Adel Souki, A. Jorge, Fernando Flávio Rodrigues, Raimundo Gualberto, Waldecyr Bringhenti, Laurita Trancoso, Humberto Guimarães e Sérgio Lucas B.
+Audiovisual – Eri Gomes/ Dui e George Helt.
+Fotografia – Luiz Felipe Cabral, Fernando G. Dutra, Dilú e Rosângela Rennó.
+Vídeo – Manoel Serpa, Paulo Rossi e Eder Santos.
+"""
+texto_en = """
+Visual arts				Mari'Stella TRISTÃO
+
+O I  Visual Arts Salon of the Clóvis Salgado Foundation
+
+With a busy program that includes debates and lectures, video screenings and experimental films, book launches, a creative workshop, a free space open to public creativity, as well as an exhibition of the award-winning and selected artists, the 1st Visual Arts Salon of the Clóvis Salgado Foundation will officially open today at 9 pm in the Grande Teatro of the Palácio das Artes. At the opening ceremony, the Salon's prizes will be awarded to the artists Marcos Coelho Benjamim, Marisa Trancoso, Cláudia Renault, Marco Túlio Resende, Marina Nazareth, George Hardy, Egydio Dias Maciel Jr., Gerson Berr, Maiato, Conceição Bicalho, Luiz Felipe Cabral, Ery Gomes, Júlio César Vaz Santos, and Paulo Pardini.
+Highly sought after by artists from Minas Gerais, including a large number of artists from the interior of the state, the 1st Visual Arts Salon of the Clóvis Salgado Foundation received a total of 316 entries, bringing together around a thousand competing works, which were judged by a committee formed by Celso Renato de Lima, Fábio Magalhães, Evandro Lemos and Márcio Sampaio.
+
+The schedule
+
+Until November 18th, artists and the public will have direct contact with what is currently being produced in the field of visual arts. To this end, in addition to the exhibition itself featuring the awarded and selected artists (around 100 participants), the Clóvis Salgado Foundation has organized a series of parallel activities, ranging from debates and lectures led by specialists in each area, to a significant sampling of what is being done in experimental video and film. In the case of film, for example, the exhibition brings together around 200 national and international short films.
+Two modules directly linked to artistic creation will also be developed. These will be a Creation Workshop, led by guest artists and aimed at exchanging technical knowledge, exploring forms and expressions and a Free Space, with registration already open to the public, dedicated to the spontaneous expression of anyone who wishes to participate.
+On the other hand, within the general theme "The Circumstance of Art," the 1st Visual Arts Salon will host an intense series of debates, encompassing themes such as "Social Function of Art," "Art/Resistance," "Cultural Heritage," and "Politics of Interaction with Communities." This sequence of topics will open with the conceptual presentation "Exclusion and Reclaiming," which inspired the creation of the event.
+And also as topics for debate, there will be a series of discussions on new media. For example, “Video Art”, “Informatics: New Technologies for Artistic Creation” and “Photography and Audiovisual as Artistic Languages”. Finally, the program includes several book launches such as “Box, House, Body”, “Guide to Video in Brazil”, as well as albums of engravings and art books by authors from Minas Gerais.
+
+The selected ones
+
+Painting – Marcos Coelho Benjamim, Mariza Trancoso, Marco Túlio Resende, Marina Nazareth, Elisabeth Ramos, Raimunda, Leonard Brizola, Túlio Alvim, Jader Barroso, Henrique Lott, Konstantin, Adriano, Sérgio Cappae , Sílvia Tovo, Dorcelino, Inês de Melo Sá, Adriana F. de Vasconcelos, Celina Rubino, Fani Bracher, Juarez A. Dias Costa, Ricardo Ferrari, Ângelo Marzano, Sônia Ledic, Piti, Eri Gomes, Natália B. Assis, Aretuza Moura, Miguel Gontijo C. Demolin, Nelson Alves da Cruz, Lúcia Marques, Jaime Fortes, Selma Weissmann, Marcos Sestini, Marcelo AB, Ana Amélia Camargo, Francisco Carlos de Almeida Magalhães, Fátima Pena, Assunção Nunes, Cida Nogueira, Fernando Pacheco, Antônio Braga and Fernando Lucchesi.
+Drawing – Gerson Berr Maiato, Egídio Dias Maciel Jr., Mário Azevedo, Getúlio Moreira, Soraia Neves, Zara de Castro, Eymar Brandão, Carlos Wolney, Irma Renault, Clébio Maduro, Oswaldo Mello, Sérgio de Paula and Mônica Serpa.
+Engraving – Conceição Bicalho, Paulo Pardini, Wanda Tófani, Annamélia, Sidmar Estevam, George Gosling, Kiyosi Matumoto and Maluba.
+Collage – Terezinha Escobar, V. Vilela and Ninya de Aragão.
+Handmade Paper – Edna Moura.
+Sculpture and Object – Cláudia Renault, George Hardy, Marlene Trindade, Gute Brandão, R.Mutt, Ivelly, Sérgio Martins Machado, Patrícia Bernardes, Roberto Vieira, Helena Netto, Maria Tereza Baldoni, Lindsley Daibert, Sônia Labouriau, Erli Fantini/Adel Souki, A. Jorge, Fernando Flávio Rodrigues, Raimundo Gualberto, Waldecyr Bringhenti, Laurita Trancoso, Humberto Guimarães and Sérgio Lucas B.
+Audiovisual – Eri Gomes/ Dui and George Helt.
+Photography – Luiz Felipe Cabral, Fernando G. Dutra, Dilú and Rosângela Rennó.
+Video – Manoel Serpa, Paulo Rossi and Eder Santos.
+"""
+texto_es = """
+Artes Visuales            Mari'Stella TRISTÃO
+
+OI  Salón de Artes Visuales de la Fundación Clóvis Salgado
+
+Con una intensa programación que incluye debates y conferencias, proyecciones de videos y películas experimentales, presentaciones de libros, un taller creativo, un espacio gratuito abierto a la creatividad pública, además de una exposición de los artistas premiados y seleccionados, el 1er Salón de Artes Visuales de la Fundación Clóvis Salgado se inaugurará oficialmente hoy, a las 21 horas, en el Gran Teatro del Palacio de las Artes. En la ceremonia de apertura, los premios del Salón serán entregados a los artistas Marcos Coelho Benjamim, Marisa Trancoso, Cláudia Renault, Marco Túlio Resende, Marina Nazareth, George Hardy, Egydio Dias Maciel Jr., Gerson Berr, Maiato, Conceição Bicalho, Luiz Felipe Cabral, Ery Gomes, Júlio César Vaz Santos y Paulo Pardini.
+Muy solicitado por los artistas de Minas Gerais, entre ellos un gran número de artistas del interior del estado, el 1er Salón de Artes Visuales de la Fundación Clóvis Salgado recibió un total de 316 inscripciones, reuniendo alrededor de mil obras en competencia, que fueron juzgadas por un comité formado por Celso Renato de Lima, Fábio Magalhães, Evandro Lemos y Márcio Sampaio.
+
+El horario
+
+Hasta el 18 de noviembre, artistas y público podrán tener contacto directo con la producción actual en el campo de las artes visuales. Para ello, además de la propia exposición, que presenta a los artistas premiados y seleccionados (alrededor de 100 participantes), la Fundación Clóvis Salgado ha organizado una serie de actividades paralelas, que incluyen debates y conferencias impartidas por especialistas en cada área, así como una muestra representativa de la producción de vídeo y cine experimental. En el caso del cine, por ejemplo, la exposición reúne cerca de 200 cortometrajes nacionales e internacionales.
+También se desarrollarán dos módulos directamente vinculados a la creación artística. Estos serán un Taller de Creación, dirigido por artistas invitados y orientado al intercambio de conocimientos técnicos, la exploración de formas y expresiones y un Espacio Libre, con inscripción ya abierta al público, dedicado a la expresión espontánea de cualquier persona que desee participar.
+Por otro lado, dentro del tema general "La Circunstancia del Arte", el 1er Salón de Artes Visuales acogerá una intensa serie de debates que abarcarán temas como "La Función Social del Arte", "Arte/Resistencia", "Patrimonio Cultural" y "Políticas de Interacción con las Comunidades". Esta secuencia de temas se inaugurará con la presentación conceptual "Exclusión y Reivindicación", que inspiró la creación del evento.
+Además, se abordarán diversos temas de debate, como las nuevas tecnologías de la comunicación, entre las que se incluyen: «Videoarte», «Informática: Nuevas Tecnologías para la Creación Artística» y «Fotografía y Audiovisual como Lenguajes Artísticos». El programa también contempla la presentación de varios libros, como «Caja, Casa, Cuerpo» y «Guía de Video en Brasil», así como álbumes de grabados y libros de arte de autores de Minas Gerais.
+
+Los seleccionados
+
+Pintura – Marcos Coelho Benjamim, Mariza Trancoso, Marco Túlio Resende, Marina Nazareth, Elisabeth Ramos, Raimunda, Leonard Brizola, Túlio Alvim, Jader Barroso, Henrique Lott, Konstantin, Adriano, Sérgio Cappae , Sílvia Tovo, Dorcelino, Inês de Melo Sá, Adriana F. de Vasconcelos, Celina Rubino, Fani Bracher, Juarez A. Dias Costa, Ricardo Ferrari, Ângelo Marzano, Sônia Ledic, Piti, Eri Gomes, Natália B. Assis, Aretuza Moura, Miguel Gontijo C. Demolin, Nelson Alves da Cruz, Lúcia Marques, Jaime Fortes, Selma Weissmann, Marcos Sestini, Marcelo AB, Ana Amélia Camargo, Francisco Carlos de Almeida Magalhães, Fátima Pena, Assunção nunes, Cida Nogueira, Fernando Pacheco, Antônio Braga y Fernando Lucchesi.
+Dibujo – Gerson Berr Maiato, Egídio Dias Maciel Jr., Mário Azevedo, Getúlio Moreira, Soraia Neves, Zara de Castro, Eymar Brandão, Carlos Wolney, Irma Renault, Clébio Maduro, Oswaldo Mello, Sérgio de Paula y Mônica Serpa.
+Grabado – Conceição Bicalho, Paulo Pardini, Wanda Tófani, Annamélia, Sidmar Estevam, George Gosling, Kiyosi Matumoto y Maluba.
+Collage – Terezinha Escobar, V. Vilela y Ninya de Aragão.
+Papel hecho a mano – Edna Moura.
+Escultura y Objeto – Cláudia Renault, George Hardy, Marlene Trindade, Gute Brandão, R.Mutt, Ivelly, Sérgio Martins Machado, Patrícia Bernardes, Roberto Vieira, Helena Netto, Maria Tereza Baldoni, Lindsley Daibert, Sônia Labouriau, Erli Fantini/Adel Souki, A. Jorge, Fernando Flávio Rodrigues, Raimundo Gualberto, Waldecyr Bringhenti, Laurita Trancoso, Humberto Guimarães y Sérgio Lucas B.
+Audiovisual – Eri Gomes/ Dui y George Helt.
+Fotografía – Luiz Felipe Cabral, Fernando G. Dutra, Dilú y Rosângela Rennó.
+Vídeo – Manoel Serpa, Paulo Rossi y Eder Santos.
+
+"""
+
+[[items]]
+image = "D:\\reposground\\personal\\sergiocappae-site\\site\\assets\\img\\historico\\pag 003.webp"
+texto_pt = """
+Salão da Pirelli: Resultado Regional
+
+Os selecionados
+
+Em função do confronto nacional a que serão submetidas às obras mineiras, o Júri procedeu a uma escolha rigorosa, obedecendo ao critério de contemporaneidade da obra, a par da criatividade e valores técnicos da pintura.
+Foram selecionados: Maria de Fátima Inchaust, Márcio Antônio Pereira, Cássio Roberto Savassi Longo, Sérgio Nunes de Morais, Marcos Sestini, Júnia Andrade Silva, Raquel Teixeira, Maria de Fátima Oliveira, Samuel Pereira de Souza, Rui Antônio Santana, Sergio Cappae, Juçara Costa, Mário Lúcio A. Maia, Egídio D. Maciel Júnior, Afonso
+Pena Mascarenhas Júnior, Ricardo Ferrari, Maria Fernanda C. Beneti, Junia Maria Paiva, Fernando Flávio Rodrigues e Fernando Fonseca.
+Os artistas inscritos são de Ipatinga, Coronel Fabriciano, Ouro Preto, Lafayete, Sete Lagoas, Lagoa Santa, Juiz de Fora, Barbacena, Belo Horizonte, Itaúna e Viçosa.
+Os selecionados tiveram seus trabalhos expostos no Via Marquês, ontem durante o coquetel oferecido pela Pirelli.
+"""
+texto_en = """
+Pirelli Salon: Regional Results
+
+The Selected Artists
+
+Given the national-level competition that the works from Minas Gerais will face, the jury conducted a rigorous selection process, prioritizing the contemporary nature of the pieces, alongside their creativity and technical merit.
+The following artists were selected: Maria de Fátima Inchaust, Márcio Antônio Pereira, Cássio Roberto Savassi Longo, Sérgio Nunes de Morais, Marcos Sestini, Júnia Andrade Silva, Raquel Teixeira, Maria de Fátima Oliveira, Samuel Pereira de Souza, Rui Antônio Santana, Sergio Cappae, Juçara Costa, Mário Lúcio A. Maia, Egídio D. Maciel Júnior, and Afonso Pena Mascarenhas Júnior. Ricardo Ferrari, Maria Fernanda C. Beneti, Junia Maria Paiva, Fernando Flávio Rodrigues, and Fernando Fonseca.
+"""
+texto_es = """
+Salón Pirelli: Resultado 
+
+Los seleccionados
+
+Dada la instancia nacional a la que se someterán las obras provenientes de Minas Gerais, el jurado realizó una selección rigurosa, basándose en el criterio de contemporaneidad de la obra, así como en la creatividad y los valores técnicos de la pintura.
+Fueron seleccionados: Maria de Fátima Inchaust, Márcio Antônio Pereira, Cássio Roberto Savassi Longo, Sérgio Nunes de Morais, Marcos Sestini, Júnia Andrade Silva, Raquel Teixeira, Maria de Fátima Oliveira, Samuel Pereira de Souza, Rui Antônio Santana, Sergio Cappae, Juçara Costa, Mário Lúcio A. Maia, Egídio D. Maciel Júnior, Afonso Pena Mascarenhas Júnior. Ricardo Ferrari, Maria Fernanda C. Beneti, Junia Maria Paiva, Fernando Flávio Rodrigues y Fernando Fonseca.
+"""
+
+[[items]]
+image = "D:\\reposground\\personal\\sergiocappae-site\\site\\assets\\img\\historico\\pag 004.webp"
+texto_pt = """
+Os Selecionados e premiados do II Salão de Artes da FCS
+
+Depois de 20 horas de trabalho, no sábado e domingo últimos, o júri do Segundo Salão de Artes Visuais da Fundação Clóvis Salgado decidiu pela aprovação de 20% dos trabalhos apresentados.
+O júri foi composto pelos críticos convidados, Alberto Beuttenmuller e Mari’Stella Tristão, o crítico Pierre Santos e a artista Nícia Mafra, eleitos pelos artistas inscritos e convocados pela ordem de votação. Maria do Carmo Arantes e Márcio Sampaio, também eleitos com expressiva votação, declinaram da sua participação no júri. Os jurados elegeram o crítico A. Beuttenmuller presidente do júri, ficando nesse caso com o voto de minerva em caso de empate, devido à ausência de crítico convidado, Olívio Tavares de Araújo.
+Consideram-se para a seleção das obras os critérios de contemporaneidade, criatividade e a boa qualidade técnica a um só tempo. O júri observou que houve melhor qualidade estética e técnica nos trabalhos de desenho e gravura e surpreendeu-se com a ausência de linguagens mais avançadas, novas mídias (arte laser, computador, holografias, vídeo-linguagem, instalações, etc.,) e a presença maior de linguagens mais tradicionais. Por isso decidiu-se aconselhar que se faça no futuro constar do regulamento do Salão itens especialmente referentes a essas novas linguagens, visando estimular a criatividade nos termos atuais.
+Dos 400 inscritos num total de 1800 trabalhos, foram selecionados 84 artistas.
+
+Os premiados
+
+1)      Prêmio Governador do Estado de Minas Gerais
+Artista: Selma Weissmann – Pintura.
+2)      Prêmio Secretaria de Estado da Cultura
+Artista: Maria do Carmo Freitas – Gravura.
+3)      Prêmio Fundação Clóvis Salgado – “Ano Nacional da Cultura”
+Artista: Mário Lúcio Zavagli – Desenho – Grande Prêmio.
+4)      Prêmio Prefeitura Municipal de Belo Horizonte
+Artista: Ricardo Cury – Filme.
+5)      Prêmio Esso Brasileira de Petróleo
+Artista: Fernando Pacheco – Pintura.
+6)      Prêmio Rede Globo Minas
+Artista: Wanda Tófani – Desenho.
+7)      Prêmio Sociedade Amigas da Cultura
+Artista: Paulo Pardini – Gravura.
+8)      Prêmio Instituto Cultural Newton de Paiva Ferreira
+Artista: Uziel K. Rozenwajn – Desenho.
+9)      Prêmio Minerações Brasileiras Reunidas S/A
+Artista: Antônio Eustáquio Antunes – Pintura.
+10)   Prêmio Estado de Minas S/A
+Artista: Irma Renault – Desenho.
+
+Merecem ainda destaque, Luiz Augusto de Lima, Marcos Garcia, Conceição Bicalho, Mônica Serpa, Paulo Schmidt e Sérgio Cappae.
+"""
+texto_en = """
+Selected Works and Award Winners at the 2nd FCS Art Salon
+
+Following 20 hours of deliberation this past Saturday and Sunday, the jury for the 2nd Visual Arts Salon of the Clóvis Salgado Foundation (FCS) approved 20% of the submitted works.
+The jury consisted of invited critics Alberto Beuttenmuller and Mari’Stella Tristão, along with critic Pierre Santos and artist Nícia Mafra—the latter two having been elected by the participating artists based on the number of votes received. Maria do Carmo Arantes and Márcio Sampaio, who were also elected with a significant number of votes, declined to participate in the jury. The jurors appointed critic A. Beuttenmuller as jury president, granting him the tie-breaking vote—a measure necessitated by the absence of another invited critic, Olívio Tavares de Araújo.
+The selection process was based on a combination of criteria: contemporaneity, creativity, and high technical quality. The jury noted a superior level of aesthetic and technical quality in the drawing and printmaking entries they were also struck by the absence of more avant-garde forms—such as new media (laser art, computer-based art, holography, video art, installations, etc.)—and the predominance of more traditional artistic approaches. Consequently, the jury recommended that future Salon regulations include specific provisions for these new forms of expression, with the aim of fostering creativity in line with contemporary practices.
+Out of 400 entrants who submitted a total of 1,800 works, 84 artists were selected.
+
+The Award Winners
+1)      Governor of the State of Minas Gerais Award
+Artist: Selma Weissmann – Painting.
+2)      State Secretariat of Culture Award
+Artist: Maria do Carmo Freitas – Printmaking.
+3)      Clóvis Salgado Foundation Award – “National Year of Culture”
+Artist: Mário Lúcio Zavagli – Drawing – Grand Prize.
+4)      Belo Horizonte Municipal Government Award
+Artist: Ricardo Cury – Film.
+5)      Esso Brasileira de Petróleo Award
+Artist: Fernando Pacheco – Painting.
+6)      Rede Globo Minas Award
+Artist: Wanda Tófani – Drawing.
+7)      Sociedade Amigas da Cultura Award
+Artist: Paulo Pardini – Printmaking.
+8)      Newton de Paiva Ferreira Cultural Institute Award
+Artist: Uziel K. Rozenwajn – Drawing.
+9)      Minerações Brasileiras Reunidas S/A Award
+Artist: Antônio Eustáquio Antunes – Painting.
+10)   Estado de Minas S/A Award
+Artist: Irma Renault – Drawing.
+
+Also deserving of special mention are Luiz Augusto de Lima, Marcos Garcia, Conceição Bicalho, Mônica Serpa, Paulo Schmidt, and Sérgio Cappae.
+"""
+texto_es = """
+Seleccionados y premiados del II Salón de Artes de la FCS
+
+Tras 20 horas de trabajo, durante el pasado sábado y domingo, el jurado del Segundo Salón de Artes Visuales de la Fundación Clóvis Salgado aprobó el 20 % de las obras presentadas.
+El jurado estuvo compuesto por los críticos invitados Alberto Beuttenmuller y Mari’Stella Tristão, el crítico Pierre Santos y la artista Nícia Mafra —elegidos por los artistas inscritos y convocados según el orden de votación—. Maria do Carmo Arantes y Márcio Sampaio, quienes también resultaron elegidos con un número significativo de votos, declinaron su participación en el jurado. Los miembros del jurado eligieron al crítico A. Beuttenmuller como presidente, otorgándole —ante la ausencia del crítico invitado Olívio Tavares de Araújo— el voto de calidad para dirimir posibles empates.
+Para la selección de las obras se tuvieron en cuenta, de manera simultánea, los criterios de contemporaneidad, creatividad y buena calidad técnica. El jurado observó una mayor calidad estética y técnica en las obras de dibujo y grabado asimismo, manifestó su sorpresa ante la ausencia de lenguajes más avanzados —nuevos medios como arte láser, informática, holografía, videoarte, instalaciones, etc.— y la predominancia de lenguajes más tradicionales. Por ello, se recomendó incluir en el reglamento del Salón, para futuras ediciones, apartados específicos referidos a estos nuevos lenguajes, con el fin de estimular la creatividad en el contexto actual.
+De los 400 artistas inscritos, que presentaron un total de 1800 obras, fueron seleccionados 84 artistas.
+
+Los premiados
+
+1)      Premio Gobernador del Estado de Minas Gerais
+Artista: Selma Weissmann – Pintura.
+2)      Premio Secretaría de Estado de Cultura
+Artista: Maria do Carmo Freitas – Grabado.
+3)      Premio Fundación Clóvis Salgado – “Año Nacional de la Cultura”
+Artista: Mário Lúcio Zavagli – Dibujo – Gran Premio.
+4)      Premio Alcaldía Municipal de Belo Horizonte
+Artista: Ricardo Cury – Cine.
+5)      Premio Esso Brasileira de Petróleo
+Artista: Fernando Pacheco – Pintura.
+6)      Premio Rede Globo Minas
+Artista: Wanda Tófani – Dibujo.
+7)      Premio Sociedad Amigas de la Cultura
+Artista: Paulo Pardini – Grabado.
+8)      Premio Instituto Cultural Newton de Paiva Ferreira
+Artista: Uziel K. Rozenwajn – Dibujo.
+9)      Premio Minerações Brasileiras Reunidas S/A
+Artista: Antônio Eustáquio Antunes – Pintura.
+10)   Premio Estado de Minas S/A
+Artista: Irma Renault – Dibujo.
+
+Merecen también una mención especial: Luiz Augusto de Lima, Marcos Garcia, Conceição Bicalho, Mônica Serpa, Paulo Schmidt y Sérgio Cappae.
+"""
+
+[[items]]
+image = "D:\\reposground\\personal\\sergiocappae-site\\site\\assets\\img\\historico\\pag 005.webp"
+texto_pt = """
+///
+"""
+texto_en = """
+///
+"""
+texto_es = """
+///
+"""
+
+[[items]]
+image = "D:\\reposground\\personal\\sergiocappae-site\\site\\assets\\img\\historico\\pag 006.webp"
+texto_pt = """
+Os Novos de 80
+
+Resgatar a infância, pelos seus signos iluminados ou manter, como prática de resistência, a postura clara à participante, engajada no processo de conscientização e denúncia de uma realidade cruel ou, ainda como forma de resistência, preencher as áreas de sombra de nosso tempo com a certeza de uma poesia nova, pela projeção lírica ou lúdica — eis alguns dos modos que a geração de artistas, que emerge nestes anos oitenta, quer manifestar-se.
+
+Em Minas, neste espaço especial de reflexão, manifesta-se a jovem arte, hoje, com maior desenvoltura, sem contudo perder aquela ordenação disciplinar que responde às forças interiores, antes de aplicar as ressonâncias externas das tendências artísticas ditadas pelos grandes centros produtores. Mas a sensibilidade de nossos artistas, sobretudo os jovens, não deixará de abrir-se para aquelas forças que, organicamente, disseminam seus signos por todo o Planeta, e exigem, pelas iguais circunstâncias que vivem as sociedades, as respostas imediatas, que resultam similares.
+
+Essa magia contaminante, que faz surgirem formas e imagens semelhantes e concomitantes em vários e diferentes locais do Planeta, contribui para que expressões específicas de regiões e culturas ganhem universalidade. Já não será, assim, surpreendente que a linguagem do artista de Minas, ou do Brasil, ou da América Latina, esteja cada vez mais afastada de uma especificidade regional, folclórica, inscrevendo-se com seus signos próprios, no amplo círculo das dominantes tendências sem perda de sua identidade.
+
+Quero ver, na diversidade de expressões, técnicas e tendências dos jovens artistas (que, em boa hora, reinauguram este precioso espaço de arte que é a Galeria Paulo Campos Guimarães, da Biblioteca Estadual), uma afirmação de força e criatividade, de aprofundamento do sensível e de atualidade. Artistas, na sua maioria saídos das nossas Escolas de Arte, com uma sólida formação, conduzem sua expressão para uma inevitável modernidade, com a vitalidade só possível naqueles que realmente acreditam no ofício da arte, como meio de abrir a consciência para o mundo novo que em breve se inaugura.
+
+E para sinalizar este próximo roteiro, o jovem artista de hoje vai buscar no inconsciente a liberação selvagem, primária de seus signos, reinventando a infância e a forma mais sagrada da loucura, fixando o momento de fogo da liberdade, da libertação dos conceitos e preconceitos dos sistemas estabelecidos, propondo o jogo e elegendo o acaso. Sinais que pressupõem o numinoso, o mágico. Mas a estrada a percorrer passa, também, pelas áreas sombrias que devem ser decifradas, porque habitadas pelos mitos urgentes que alimentam e ao mesmo tempo devoram a consciência do homem moderno.
+
+Também estas áreas têm de ser, por sua vez, recuperadas, e nossos jovens artistas as enfrentam, no ritual da decifração, na batalha da denúncia, com um expressionismo fortemente torturado mas que, fragmentando, deformando, as figuras e as paisagens, acabam por resgatar-lhe a dignidade nesse outro lado do espelho.
+
+Por fim, no roteiro desta jovem arte mineira, há de se encontrar a lírica dos puros que se sobrepõem à ação perversa do tempo e das civilizações, reintegrando, por outras vias, no espaço da infância.
+
+Novíssimos de Minas na Biblioteca Estadual
+
+Os Novíssimos de Minas expondo desde ontem na Galeria de Arte da Biblioteca Pública Estadual na Praça da Liberdade
+
+Dentro da programação de reabertura da Biblioteca Pública Estadual Luiz de Bessa (Praça da Liberdade, 21), ontem, às 18 horas, a galeria de arte, que fica no hall de entrada daquele prédio, está promovendo a mostra de artistas plásticos intitulada “Novíssimos de Minas”. Trata-se de uma iniciativa que visa o registro e a divulgação dos artistas jovens que vêm atuando em Belo Horizonte, cujas obras ainda não foram devidamente conhecidas.
+
+“Novíssimos de Minas” reúne doze artistas da geração de oitenta, alguns deles formados pela UFMG e pela Escola Guignard. São eles: Mirella Spinelli, Andréa Vilela, Demóstenes Vargas, Eduardo Motta, Angela Fonseca, Tucha, Andréa Lanna, Isaura Pena, Mônica Sartori, Sérgio Cappae, Giovanna e Patrícia Leite. Artistas de grande sensibilidade plástica, voltados para a pesquisa e descoberta de novas técnicas e formas de expressão, eles reabrem a Galeria Paulo Campos Guimarães, da Biblioteca Pública, um espaço restaurado e reservado às manifestações culturais.
+
+Com pinturas e desenhos de técnica variada, os “Novíssimos de Minas” representam uma ruptura e uma nova corrente expressiva nas artes plásticas mineiras. Reunidos nessa coletiva, mas com diferenças marcantes entre eles, os artistas novos caracterizam-se por seu subjetivismo, pela expressão marcadamente individual, o que torna a mostra reveladora de uma pluralidade de caminhos na busca de uma nova estética que reflita a contemporaneidade.
+"""
+texto_en = """
+The New Artists of the Eighties
+
+To recover childhood through its luminous symbols or to maintain, as a practice of resistance, a clear and participatory stance, engaged in the process of awareness and denunciation of a cruel reality or, as another form of resistance, to fill the shadowed areas of our time with the certainty of a new poetry through lyrical or playful projection—these are some of the ways in which the generation of artists emerging in the 1980s seeks to express itself.
+
+In Minas, within this special space for reflection, young art today manifests itself with greater freedom, without losing the disciplined order that responds to inner forces before adopting the external echoes of artistic trends dictated by major cultural centers. Yet the sensitivity of our artists, especially the younger ones, remains open to those forces that organically spread their signs throughout the planet and demand immediate responses from societies experiencing similar circumstances.
+
+This contagious magic, which causes similar and simultaneous forms and images to emerge in different parts of the world, contributes to specific expressions of regions and cultures achieving universality. It is therefore no longer surprising that the language of artists from Minas, Brazil, or Latin America is becoming increasingly detached from regional or folkloric specificity, positioning itself within the broad circle of dominant trends while preserving its own identity.
+
+In the diversity of expressions, techniques, and tendencies of these young artists (who fittingly reopen this precious art space, the Paulo Campos Guimarães Gallery of the State Library), I see an affirmation of strength and creativity, a deepening of sensitivity, and a sense of contemporaneity. Most of these artists come from our art schools and possess solid training. They direct their expression toward an inevitable modernity, with a vitality possible only among those who truly believe in the practice of art as a means of opening consciousness to the new world that is soon to emerge.
+
+To signal this forthcoming path, today’s young artist seeks in the unconscious the wild and primal liberation of symbols, reinventing childhood and the most sacred form of madness, capturing the fiery moment of freedom, of liberation from the concepts and prejudices of established systems, embracing play and choosing chance. These are signs that imply the numinous, the magical. Yet the road ahead also passes through shadowy regions that must be deciphered, for they are inhabited by urgent myths that both nourish and devour the consciousness of modern humanity.
+
+These areas must also be reclaimed, and our young artists confront them through the ritual of deciphering and the struggle of denunciation, employing a deeply tortured expressionism that, by fragmenting and distorting figures and landscapes, ultimately restores their dignity on the other side of the mirror.
+
+Finally, within the trajectory of this young art from Minas, one finds the lyricism of the pure, who rise above the corrosive effects of time and civilization, returning by other paths to the realm of childhood.
+
+The Newest Artists of Minas at the State Library
+
+The Newest Artists of Minas exhibiting since yesterday at the Art Gallery of the State Public Library in Praça da Liberdade
+
+As part of the reopening program of the Luiz de Bessa State Public Library (Praça da Liberdade, 21), yesterday at 6 p.m. the art gallery located in the entrance hall of the building opened the exhibition “The Newest Artists of Minas.” The initiative seeks to document and promote young artists active in Belo Horizonte whose works have not yet received adequate recognition.
+
+“The Newest Artists of Minas” brings together twelve artists of the 1980s generation, some of whom graduated from UFMG and the Guignard School. They are: Mirella Spinelli, Andréa Vilela, Demóstenes Vargas, Eduardo Motta, Angela Fonseca, Tucha, Andréa Lanna, Isaura Pena, Mônica Sartori, Sérgio Cappae, Giovanna, and Patrícia Leite.
+
+Artists of great visual sensitivity, dedicated to the exploration of new techniques and forms of expression, they reopen the Paulo Campos Guimarães Gallery of the Public Library, a restored space dedicated to cultural activities.
+
+With paintings and drawings employing varied techniques, “The Newest Artists of Minas” represent a break and a new expressive current in the visual arts of Minas Gerais. Although gathered in a collective exhibition, the artists display notable differences, characterized by strong subjectivity and distinctly individual expression, making the exhibition a revealing display of diverse paths in the search for a new aesthetic that reflects contemporary life.
+"""
+texto_es = """
+Los Nuevos de los Ochenta
+
+Recuperar la infancia a través de sus signos iluminados; o mantener, como práctica de resistencia, una postura clara y participativa, comprometida con el proceso de concienciación y denuncia de una realidad cruel; o incluso, como otra forma de resistencia, llenar las zonas de sombra de nuestro tiempo con la certeza de una nueva poesía mediante la proyección lírica o lúdica: estas son algunas de las formas en que la generación de artistas que surge en los años ochenta desea manifestarse.
+
+En Minas, en este espacio especial de reflexión, el arte joven se manifiesta hoy con mayor desenvoltura, sin perder aquel orden disciplinado que responde a las fuerzas interiores antes de adoptar las resonancias externas de las tendencias artísticas dictadas por los grandes centros productores. Pero la sensibilidad de nuestros artistas, especialmente los jóvenes, no dejará de abrirse a aquellas fuerzas que, de manera orgánica, difunden sus signos por todo el planeta y exigen respuestas inmediatas de sociedades que viven circunstancias semejantes.
+
+Esa magia contagiosa, que hace surgir formas e imágenes semejantes y simultáneas en diversos lugares del planeta, contribuye a que las expresiones específicas de regiones y culturas alcancen una dimensión universal. Por ello, ya no resulta sorprendente que el lenguaje del artista de Minas, de Brasil o de América Latina se aleje cada vez más de una especificidad regional o folclórica, integrándose con sus propios signos en el amplio círculo de las tendencias dominantes sin perder su identidad.
+
+Quiero ver, en la diversidad de expresiones, técnicas y tendencias de los jóvenes artistas (que oportunamente reinauguran este valioso espacio artístico que es la Galería Paulo Campos Guimarães de la Biblioteca Estatal), una afirmación de fuerza y creatividad, de profundización de la sensibilidad y de actualidad. Artistas que, en su mayoría, provienen de nuestras escuelas de arte y cuentan con una sólida formación, orientan su expresión hacia una modernidad inevitable, con una vitalidad posible solo en quienes realmente creen en el oficio del arte como medio para abrir la conciencia al nuevo mundo que pronto se inaugurará.
+
+Y para señalar este próximo recorrido, el joven artista de hoy busca en el inconsciente la liberación salvaje y primaria de sus signos, reinventando la infancia y la forma más sagrada de la locura, fijando el instante ardiente de la libertad, de la liberación de los conceptos y prejuicios de los sistemas establecidos, proponiendo el juego y eligiendo el azar. Son signos que presuponen lo numinoso y lo mágico. Pero el camino por recorrer pasa también por zonas sombrías que deben ser descifradas, pues están habitadas por los mitos urgentes que alimentan y al mismo tiempo devoran la conciencia del hombre moderno.
+
+También estas áreas deben ser recuperadas, y nuestros jóvenes artistas las afrontan en el ritual del desciframiento y en la lucha de la denuncia, mediante un expresionismo intensamente atormentado que, fragmentando y deformando figuras y paisajes, termina por devolverles su dignidad en ese otro lado del espejo.
+
+Por último, en el recorrido de este joven arte mineiro, se encuentra la lírica de los puros, que se sobreponen a la acción perversa del tiempo y de las civilizaciones, reintegrándose por otros caminos al espacio de la infancia.
+
+Los Novísimos de Minas en la Biblioteca Estatal
+
+Los Novísimos de Minas exponen desde ayer en la Galería de Arte de la Biblioteca Pública Estatal en la Plaza de la Libertad
+
+Dentro de la programación de reapertura de la Biblioteca Pública Estatal Luiz de Bessa (Praça da Liberdade, 21), ayer a las 18 horas, la galería de arte ubicada en el vestíbulo de entrada del edificio inauguró la muestra “Novísimos de Minas”. La iniciativa busca registrar y divulgar a los jóvenes artistas que actúan en Belo Horizonte y cuyas obras aún no han sido debidamente conocidas.
+
+“Novísimos de Minas” reúne a doce artistas de la generación de los ochenta, algunos de ellos formados en la UFMG y en la Escuela Guignard. Son: Mirella Spinelli, Andréa Vilela, Demóstenes Vargas, Eduardo Motta, Angela Fonseca, Tucha, Andréa Lanna, Isaura Pena, Mônica Sartori, Sérgio Cappae, Giovanna y Patrícia Leite.
+
+Artistas de gran sensibilidad plástica, orientados a la investigación y al descubrimiento de nuevas técnicas y formas de expresión, reabren la Galería Paulo Campos Guimarães de la Biblioteca Pública, un espacio restaurado y destinado a las manifestaciones culturales.
+
+Con pinturas y dibujos de técnica variada, los “Novísimos de Minas” representan una ruptura y una nueva corriente expresiva en las artes plásticas de Minas Gerais. Reunidos en esta muestra colectiva, pero con marcadas diferencias entre sí, los jóvenes artistas se caracterizan por su subjetivismo y por una expresión claramente individual, lo que convierte la exposición en una revelación de múltiples caminos en la búsqueda de una nueva estética que refleje la contemporaneidad.
+"""
+
+[[items]]
+image = "D:\\reposground\\personal\\sergiocappae-site\\site\\assets\\img\\historico\\pag 007.webp"
+texto_pt = """
+II SALÃO DE ARTES DA AERONÁUTICA
+
+Inaugura-se hoje, às 20 horas, no Museu de Arte de Belo Horizonte – Pampulha – o II Salão da Aeronáutica, evento que oferece ao público um quadro expressivo da atual produção plástica do Estado.
+
+Apesar de realizar-se paralelamente ao Salão Nacional, o salão não sofreu quaisquer desgastes, conseguindo reunir um expressivo contingente de artistas representativos das diversas tendências hoje em voga.
+
+Entre os premiados do salão, destaca-se Jader Barroso com uma pintura bonita e chapada que, pelo seu rigor e síntese, ganhou força e expressão. Ricardo Ferrari, mantendo-se na mesma linha que lhe valeu outro prêmio no Salão do Futebol, realiza uma pintura densamente carregada de símbolos e signos.
+
+Marcos Coelho Benjamin, com um objeto-montagem, reafirma a pertinência e a regularidade de suas premiações em vários salões consecutivos. Há em seu trabalho um viço, uma atualidade e uma permanente novidade que levam o júri a entendê-lo, a cada vez, como uma nova descoberta.
+
+Luiz Henrique Vieira, perfeito nas montagens que elabora e no uso inteligente da colagem e do Xerox, alcança soluções extremamente requintadas e de indisfarçável sabor cítrico. Fernando Flávio Rodrigues sensibiliza o espectador pela veemência de uma pintura solta, despojada e não convencional.
+
+O Grupo Oficina, integrado pelas artistas Glória Lamounier, Helenice Costa, Oneida Gerken, Patrícia Figueiredo, Zélia Mendes e Zirt Greco, faz jus ao prêmio que lhe coube com a série de estandartes em que inova o uso do papel artesanal por meio de uma estética bem resolvida e autenticamente mineira.
+
+Finalmente, Rosângela Rennó recebe referência especial do júri com um trabalho bem realizado, sensível e inteligente.
+
+Também merecem destaque Marcelo Brandão, com seu excelente desenho. Eliana Rangel surpreende pela notável renovação de sua pintura. Carmen Diniz introduz com sabedoria o uso do papel-manteiga. Simone Amaral é autora de um desenho lindíssimo ao qual superpõe aquarela e grafite. Nícia Braga apresenta uma série de caixas de boa inventiva. Sérgio Cappae revela-se um jovem pintor de fôlego e promissor futuro. Ninya Aragão demonstra em sua obra maior liberdade, conferindo vida e movimento às suas figuras.
+
+Flávia Rodrigues Coelho realiza um interessante aproveitamento de materiais descartáveis, no caso o sabugo, culminando numa composição bem estruturada e de bom efeito visual. Cláudia Renault manipula com sabedoria a montagem de caixas e objetos. Thais Helt defende com desenvoltura o vigor da litografia mineira. Eymard Brandão apresenta um desenho sempre seguro e de bom domínio técnico.
+
+AS BOAS SURPRESAS DO SALÃO DA AERONÁUTICA – EDIÇÃO 87
+
+O Salão da Aeronáutica, evento que a cada ano vem adquirindo maior crédito e respeitabilidade, atraiu em sua edição de 1987 um grande contingente de artistas. Foram cerca de 300 inscrições e quase 900 obras submetidas ao julgamento da comissão formada por Maristela Tristão, Sara Avilla, Maria do Carmo Arantes, Tenente-Coronel Jonas Henrique Silveira e esta colunista.
+
+Dentro do elevado percentual de corte, fixado em 75%, o júri pôde estabelecer uma seleção rigorosa e correta. O primeiro prêmio dentro do tema “O Homem e o Espaço” foi concedido a Getúlio Moreira, que conseguiu, com seu desenho miniatural, estabelecer um instigante e sensível questionamento do espaço.
+
+O segundo prêmio coube a Leonardo Mendes, autor de uma pintura espontânea e vigorosa, de paleta forte e arrojada. O terceiro prêmio foi atribuído a Nelson Cruz, cuja pintura eloquente é permeada de símbolos.
+
+As referências especiais do júri foram destinadas ao desenho irreverente e de qualidade de Marco Paulo Ribeiro Rolla e ao interessante e bem realizado trabalho de Nunzia Silluzio.
+
+No tema livre, o primeiro prêmio coube a Claudia Renault, que prossegue com desenvoltura sua pesquisa de intervenção na madeira. O segundo prêmio foi concedido a Breno Barbosa Silva, jovem artista que investe vigorosamente numa pintura de grande impacto.
+
+O terceiro prêmio foi para Luiz Henrique Vieira, sempre um inteligente e sagaz articulador de ideias. Houve ainda indicação de prêmio para Ninya Aragão, por suas caixas e montagens engenhosamente estruturadas como suporte para desenhos, pinturas e colagens.
+
+As referências especiais do júri foram atribuídas também à boa pintura de Fernando Fonseca e Eymard Toledo.
+
+Pela qualidade dos trabalhos apresentados, a coluna destaca ainda Marta Neves, autora de pequenos objetos de delicioso humor. Humberto Guimarães apresenta um desenho sempre correto. Fernando Pacheco começa a enveredar por uma linha próxima à de Schwanke. Também merecem registro Helena Maria Fernandes Muniz, Fernando Flávio, Marcelo Brandão, Cristina Corradi e Eimir Fonseca Magalhães. Túlio Alvin pesquisa as possibilidades do branco. Leandro Gontijo infelizmente apresentou apenas um trabalho. Destacam-se ainda Roseanne Oliveira Silva, Francisco Magalhães, Antônio Eustáquio Costa Dias, José Carlos Macedo, Sergio Cappae, Roberto Simão, em visível crescimento, Ricardo Homem e Fani Braker. Nídia Negromonte é autora de um bom desenho parcialmente prejudicado pelo excesso de montagem. A relação completa-se com Piti e Cida Nogueira.
+"""
+texto_en = """
+II Aeronautics Art Salon
+
+The II Aeronautics Art Salon opens today at 8:00 p.m. at the Belo Horizonte Museum of Art – Pampulha, offering the public a representative overview of the state's current visual arts production.
+
+Although held simultaneously with the National Salon, the exhibition suffered no loss of vitality, successfully bringing together a significant group of artists representing the diverse artistic trends currently in vogue.
+
+Among the award winners, Jader Barroso stands out with a beautiful flat painting whose rigor and synthesis lend it strength and expressive power. Ricardo Ferrari, maintaining the same artistic direction that earned him another award at the Football Salon, presents a painting densely charged with symbols and signs.
+
+Marcos Coelho Benjamin, through an assemblage object, reaffirms the relevance and consistency of his recognition in a succession of exhibitions. His work possesses freshness, contemporaneity, and a constant sense of innovation that leads the jury to regard him repeatedly as a new discovery.
+
+Luiz Henrique Vieira, masterful in the assemblages he creates and in his intelligent use of collage and Xerox techniques, achieves highly refined solutions with unmistakable sharpness. Fernando Flávio Rodrigues moves the viewer through the intensity of a free, stripped-down, unconventional style of painting.
+
+The Grupo Oficina, composed of Glória Lamounier, Helenice Costa, Oneida Gerken, Patrícia Figueiredo, Zélia Mendes, and Zirt Greco, fully merits its award through a series of banners that innovatively employ handmade paper within a well-resolved aesthetic deeply rooted in the culture of Minas Gerais.
+
+Finally, Rosângela Rennó receives a special jury mention for a work that is skillfully executed, sensitive, and intelligent.
+
+Also deserving recognition are Marcelo Brandão, with his excellent drawing. Eliana Rangel stands out for the remarkable renewal of her painting. Carmen Diniz skillfully introduces the use of tracing paper. Simone Amaral is the author of a beautiful drawing enhanced by watercolor and graphite. Nícia Braga presents a series of highly inventive boxes. Sérgio Cappae emerges as a young painter of promise and artistic vitality. Ninya Aragão demonstrates increasing freedom in her work, bringing life and movement to her figures.
+
+Flávia Rodrigues Coelho makes imaginative use of discarded materials, in this case corncobs, creating a well-structured composition with strong visual impact. Cláudia Renault expertly manipulates the assembly of boxes and objects. Thais Helt confidently champions the vigor of lithography in Minas Gerais. Eymard Brandão presents consistently assured drawings marked by strong technical command.
+
+THE PLEASANT SURPRISES OF THE AERONAUTICS SALON – 1987 EDITION
+
+The Aeronautics Salon, an event that has steadily gained prestige and credibility over the years, attracted a large number of artists in its 1987 edition. Approximately 300 submissions and nearly 900 works were evaluated by a jury composed of Maristela Tristão, Sara Avilla, Maria do Carmo Arantes, Lieutenant Colonel Jonas Henrique Silveira, and this columnist.
+
+With a rejection rate of 75 percent, the jury was able to establish a rigorous and accurate selection process. The first prize in the theme category “Man and Space” was awarded to Getúlio Moreira, whose miniature drawing created a compelling and sensitive reflection on space.
+
+The second prize went to Leonardo Mendes, creator of a spontaneous and vigorous painting distinguished by its bold palette. The third prize was awarded to Nelson Cruz, whose eloquent painting is permeated by symbolic imagery.
+
+Special jury mentions were granted to the irreverent and high-quality drawing by Marco Paulo Ribeiro Rolla and to the interesting and well-executed work by Nunzia Silluzio.
+
+In the open category, first prize was awarded to Claudia Renault, who continues her research into interventions in wood with confidence and originality. The second prize went to Breno Barbosa Silva, a young artist investing vigorously in painting of great visual impact.
+
+The third prize was awarded to Luiz Henrique Vieira, always an intelligent and astute creator of ideas. Special recognition was also given to Ninya Aragão for her ingeniously structured boxes and assemblages that serve as supports for drawings, paintings, and collages.
+
+Special jury mentions were also awarded to the accomplished paintings of Fernando Fonseca and Eymard Toledo.
+
+For the overall quality of their contributions, the column also highlights Marta Neves, creator of small objects filled with delightful humor. Humberto Guimarães is noted for his consistently excellent drawing. Fernando Pacheco is beginning to move toward an artistic direction reminiscent of Schwanke. Also worthy of mention are Helena Maria Fernandes Muniz, Fernando Flávio, Marcelo Brandão, Cristina Corradi, and Eimir Fonseca Magalhães. Túlio Alvin explores the possibilities of white. Leandro Gontijo unfortunately presented only one work. Additional artists of note include Roseanne Oliveira Silva, Francisco Magalhães, Antônio Eustáquio Costa Dias, José Carlos Macedo, Sergio Cappae, Roberto Simão, whose work shows visible growth, Ricardo Homem, and Fani Braker. Nídia Negromonte is the author of a strong drawing partially weakened by excessive assemblage intervention. The list concludes with Piti and Cida Nogueira.
+"""
+texto_es = """
+II Salón de Artes de la Aeronáutica
+
+Se inaugura hoy, a las 20:00 horas, en el Museo de Arte de Belo Horizonte – Pampulha, ofreciendo al público una visión representativa de la producción artística actual del estado.
+
+A pesar de celebrarse paralelamente al Salón Nacional, la exposición no sufrió desgaste alguno y logró reunir a un importante grupo de artistas representativos de las diversas tendencias artísticas vigentes.
+
+Entre los artistas premiados destaca Jader Barroso con una pintura hermosa y plana cuya rigurosidad y síntesis le otorgan fuerza y expresividad. Ricardo Ferrari, manteniéndose en la misma línea artística que ya le había valido otro premio en el Salón del Fútbol, presenta una pintura densamente cargada de símbolos y signos.
+
+Marcos Coelho Benjamin, mediante un objeto ensamblado, reafirma la pertinencia y la constancia de los reconocimientos obtenidos en salones consecutivos. Su obra posee frescura, actualidad y una permanente capacidad de innovación que lleva al jurado a considerarlo una y otra vez como un nuevo descubrimiento.
+
+Luiz Henrique Vieira, impecable en los montajes que realiza y en el uso inteligente del collage y la técnica Xerox, alcanza soluciones sumamente refinadas y de notable intensidad. Fernando Flávio Rodrigues conmueve al espectador mediante la intensidad de una pintura libre, despojada y no convencional.
+
+El Grupo Oficina, integrado por Glória Lamounier, Helenice Costa, Oneida Gerken, Patrícia Figueiredo, Zélia Mendes y Zirt Greco, merece plenamente el premio obtenido gracias a una serie de estandartes que innovan en el uso del papel artesanal dentro de una estética bien resuelta y profundamente vinculada a Minas Gerais.
+
+Finalmente, Rosângela Rennó recibe una mención especial del jurado por una obra sensible, inteligente y cuidadosamente realizada.
+
+También merecen reconocimiento Marcelo Brandão, con su excelente dibujo. Eliana Rangel sorprende por la notable renovación de su pintura. Carmen Diniz introduce con gran habilidad el uso del papel mantequilla. Simone Amaral es autora de un bellísimo dibujo enriquecido con acuarela y grafito. Nícia Braga presenta una serie de cajas de gran inventiva. Sérgio Cappae se revela como un joven pintor de gran proyección y vitalidad artística. Ninya Aragão demuestra una libertad cada vez mayor en su trabajo, otorgando vida y movimiento a sus figuras.
+
+Flávia Rodrigues Coelho realiza un interesante aprovechamiento de materiales desechados, en este caso mazorcas de maíz, logrando una composición bien estructurada y de gran efecto visual. Cláudia Renault manipula con maestría el ensamblaje de cajas y objetos. Thais Helt defiende con soltura la fuerza de la litografía de Minas Gerais. Eymard Brandão presenta dibujos siempre seguros y de sólido dominio técnico.
+
+LAS BUENAS SORPRESAS DEL SALÓN DE LA AERONÁUTICA – EDICIÓN 1987
+
+El Salón de la Aeronáutica, evento que año tras año viene adquiriendo mayor prestigio y reconocimiento, atrajo una gran cantidad de artistas en su edición de 1987. Se registraron aproximadamente 300 inscripciones y cerca de 900 obras fueron sometidas a la evaluación de una comisión integrada por Maristela Tristão, Sara Avilla, Maria do Carmo Arantes, el Teniente Coronel Jonas Henrique Silveira y esta columnista.
+
+Con un índice de exclusión del 75 %, el jurado pudo establecer un proceso de selección riguroso y preciso. El primer premio en la categoría temática “El Hombre y el Espacio” fue otorgado a Getúlio Moreira, cuyo dibujo miniaturista consiguió plantear una reflexión sensible y estimulante acerca del espacio.
+
+El segundo premio correspondió a Leonardo Mendes, autor de una pintura espontánea y vigorosa caracterizada por una paleta fuerte y audaz. El tercer premio fue otorgado a Nelson Cruz, cuya pintura elocuente está impregnada de símbolos.
+
+Las menciones especiales del jurado fueron concedidas al dibujo irreverente y de gran calidad de Marco Paulo Ribeiro Rolla y al interesante y bien ejecutado trabajo de Nunzia Silluzio.
+
+En la categoría de tema libre, el primer premio fue para Claudia Renault, quien continúa desarrollando con soltura su investigación sobre intervenciones en madera. El segundo premio recayó en Breno Barbosa Silva, joven artista que apuesta vigorosamente por una pintura de gran impacto.
+
+El tercer premio fue otorgado a Luiz Henrique Vieira, siempre un inteligente y sagaz articulador de ideas. También se otorgó una recomendación especial a Ninya Aragão por sus cajas y montajes ingeniosamente estructurados como soporte para dibujos, pinturas y collages.
+
+Las menciones especiales del jurado fueron concedidas además a las destacadas pinturas de Fernando Fonseca y Eymard Toledo.
+
+Por la calidad general de los trabajos presentados, la columna destaca igualmente a Marta Neves, creadora de pequeños objetos llenos de delicioso humor. Humberto Guimarães se distingue por la calidad constante de su dibujo. Fernando Pacheco comienza a orientarse hacia una línea cercana a la de Schwanke. También merecen mención Helena Maria Fernandes Muniz, Fernando Flávio, Marcelo Brandão, Cristina Corradi y Eimir Fonseca Magalhães. Túlio Alvin investiga las posibilidades del blanco. Leandro Gontijo lamentablemente presentó una sola obra. También destacan Roseanne Oliveira Silva, Francisco Magalhães, Antônio Eustáquio Costa Dias, José Carlos Macedo, Sergio Cappae, Roberto Simão, cuyo trabajo evidencia un crecimiento notable, Ricardo Homem y Fani Braker. Nídia Negromonte es autora de un buen dibujo parcialmente perjudicado por el exceso de montaje. La relación se completa con Piti y Cida Nogueira.
+"""
+
+[[items]]
+image = "D:\\reposground\\personal\\sergiocappae-site\\site\\assets\\img\\historico\\pag 008.webp"
+texto_pt = """
+Outros artistas premiados
+
+·        Além da mostra de 39 trabalhos da retrospectiva dos Salões anteriores, cerca de 680 obras concorreram no VIII Salão e destas 159 foram selecionadas pelo júri para serem expostas dando ao espectador uma visão do panorama das artes plásticas mineira contemporânea e o de conhecer o que se faz hoje em Minas. Um total de 53 artistas estão expondo seus trabalhos até o dia 14 de junho, no Centro de Vivência, aberto à visitação pública no horário de 12 às 22 horas.
+·        Os artistas premiados foram: Paulo Pardini, gravura em metal, denominada Movimentos – Leonino Leão, pinturas denominadas Janela do Caos – Fernando Augusto dos Santos Neto, pinturas. Denominadas, Homem do Corpo Fechado – Sérgio Cappae, pintura, denominada Fantasma Emocional – Fundação João Pinheiro, vídeo-cassete, denominado Dandar Mulher Negra – Raquel Teixeira, desenho, denominado S/T.
+O destaque especial foi para Roberto Vieira, escultura, denominada Fragmentos. Todos receberam prêmios oferecidos pela UFV – Circuito Cultural – Libor Distribuidora de Títulos e Valores Mobiliários e Associação Comercial de Viçosa. O júri que selecionou todos os trabalhos foi formado por Moacyr Laterza, Arlindo Daibert, Celma Alvim, José Guilherme de Oliveira, Fátima Cristina Martins e Nelo Moura Rangel Neto.
+·        Este ano foi escolhido para expor seus trabalhos junto ao Salão, como Sala Especial, o pintor Ruy Merheb, que nasceu em Ipameri-GO, onde viveu apenas sua infância, vindo a seguir residir em Minas Gerais, onde iniciou sua arte, em Juiz de Fora, passando por Ponte Nova e Viçosa, como funcionário concursado do Banco do Brasil. Esta homenagem, além do merecido reconhecimento à sua obra e a seu grande talento, tem um sabor de um “diploma público” de mineiridade, ao que já fazia jus. Na pintura aprofundou-se mais nas técnicas de óleo e têmpera, com participação, desde 1963, de exposições individuais e coletivas em capitais e várias cidades.
+Benito Taranto (centro, de óculos) ladeado por artistas premiados.
+"""
+texto_en = """
+Other award-winning artists
+
+· In addition to the exhibition of 39 works —a retrospective of previous editions of the Salón—, around 680 works participated in the VIII Salón. Of them, 159 were selected by the jury to be exhibited, offering the spectator a vision of the panorama of contemporary plastic arts in Minas Gerais and allowing them to understand what is currently being created in the region. A total of 53 artists exhibited their works until June 14th at the Centro de Vivência, open to the public from 12:00 to 22:00.
+· The award-winning artists were: Paulo Pardini, with a metal engraving entitled *Movimentos*; Leonino Leão, with paintings titled *Window of Chaos*; Fernando Augusto dos Santos Neto, with paintings titled *Homem do Corpo Fechado*; Sérgio Cappae, with a painting titled *Emotional Ghost*; the Fundação João Pinheiro, with a video titled *Dandar Mulher Negra*; and Raquel Teixeira, with a drawing titled *S/T* (No Title).
+A special mention was made to Roberto Vieira for his sculpture entitled *Fragments*. All received prizes offered by the UFV (Federal University of Viçosa), the Cultural Circuit, the Libor distributor Distribuidora de Títulos e Valores Mobiliários and the Asociación Comercial de Viçosa. The jury in charge of selecting works was composed by Moacyr Laterza, Arlindo Daibert, Celma Alvim, José Guilherme de Oliveira, Fátima Cristina Martins and Nelo Moura Rangel Neto.
+· This year, the painter Ruy Merheb was selected to present his works in the Salón landmark, with a «Special Room». Merheb was born in Ipameri (Goiás), where he spent his childhood, before moving to Minas Gerais. There he began his artistic career in Juiz de Fora, later passing through Ponte Nova y Viçosa, while working as an employee of Banco do Brasil after having approved the corresponding public competition. This tribute, in addition to the well-deserved recognition of his work and his great talent, has the character of a «public diploma» of *mineiridade* —the essence of Minas Gerais—, something that he already believed. In painting, he delved deeper into oil and temple techniques, participating, since 1963, in individual and collective exhibitions in capitals and different cities.
+Benito Taranto (in the center, with sunglasses), flanked by award-winning artists.
+"""
+texto_es = """
+Como en los años anteriores, el Salón Nello Nuno, en su octava edición, fue el acontecimiento cultural más importante en los ámbitos municipal y estatal, consolidándose definitivamente como un referente de las artes plásticas.
+
+Nello Nuno de Moura Rangel fue un artista consagrado, nacido en Viçosa en 1939 y fallecido en Belo Horizonte en 1975. En 1986, en homenaje a este gran artista, se celebró el primer salón que llevó su nombre, concebido por el profesor Benito Taranto, quien continúa coordinándolo con el permanente apoyo de la Universidad Federal de Viçosa. Él define el salón de la siguiente manera: “Es un proyecto de la UFV con el objetivo de estimular a los jóvenes artistas de Minas Gerais y difundir el nombre de la UFV como una institución preocupada por la cultura, sin limitarse únicamente a las ciencias agrarias; el Salón Nello Nuno es una de las actividades de extensión de esta institución.”
+
+Otros artistas premiados
+
+Además de la exposición retrospectiva de 39 obras procedentes de los salones anteriores, alrededor de 680 obras participaron en el VIII Salón. De ellas, 159 fueron seleccionadas por el jurado para ser exhibidas, ofreciendo al público una visión panorámica de las artes plásticas contemporáneas de Minas Gerais y permitiendo conocer la producción artística actual del estado. Un total de 53 artistas expusieron sus trabajos hasta el 14 de junio en el Centro de Vivência, abierto al público de 12:00 a 22:00 horas.
+
+Los artistas premiados fueron: Paulo Pardini, por el grabado en metal titulado “Movimientos”; Leonino Leão, por las pinturas tituladas “Ventana del Caos”; Fernando Augusto dos Santos Neto, por las pinturas tituladas “Hombre de Cuerpo Cerrado”; Sérgio Cappae, por la pintura “Fantasma Emocional”; la Fundação João Pinheiro, por el video “Dandar Mujer Negra”; y Raquel Teixeira, por el dibujo titulado “Sin Título”.
+
+El reconocimiento especial fue otorgado a Roberto Vieira por la escultura “Fragmentos”. Todos recibieron premios ofrecidos por la UFV, Circuito Cultural, Libor Distribuidora de Títulos y Valores Mobiliarios y la Asociación Comercial de Viçosa. El jurado encargado de seleccionar las obras estuvo integrado por Moacyr Laterza, Arlindo Daibert, Celma Alvim, José Guilherme de Oliveira, Fátima Cristina Martins y Nelo Moura Rangel Neto.
+
+Este año fue elegido para exhibir sus obras junto al Salón, en una Sala Especial, el pintor Ruy Merheb, nacido en Ipameri, estado de Goiás, donde vivió solamente su infancia. Más tarde se trasladó a Minas Gerais, donde inició su trayectoria artística en Juiz de Fora, pasando también por Ponte Nova y Viçosa, mientras trabajaba como funcionario de carrera del Banco do Brasil.
+
+Este homenaje, además del merecido reconocimiento a su obra y a su gran talento, tiene el valor simbólico de un auténtico “diploma público” de pertenencia a Minas Gerais, una condición que ya merecía desde hacía mucho tiempo. En la pintura profundizó principalmente en las técnicas de óleo y témpera, participando desde 1963 en exposiciones individuales y colectivas en capitales y diversas ciudades brasileñas.
+
+Benito Taranto (en el centro, con gafas) acompañado por artistas premiados.
+"""
+
+[[items]]
+image = "D:\\reposground\\personal\\sergiocappae-site\\site\\assets\\img\\historico\\pag 009.webp"
+texto_pt = """
+XII SALÃO DE RIBEIRÃO PRETO
+
+Inaugura-se, na próxima semana, o XII Salão de Ribeirão Preto, evento que, abastecido de certa dose de tradição, conquistou respeitabilidade e, por isso, transcorre sob forte concorrência de artistas provenientes de várias regiões do país.
+
+Nesta edição, a representação de Minas Gerais foi numerosa, a maior depois da delegação paulista. Não apenas numerosa, mas também notável pela sua indiscutível qualidade.
+
+O Salão, considerado em seu conjunto, traça um panorama significativo das tendências atualmente em evidência no país, graças à diversidade de técnicas, abordagens e enfoques apresentados.
+
+O júri, composto pelo crítico Walmir Ayala, Gilberto Chateaubriand, Fernando Pamplona, diretor da Escola de Belas Artes do Rio de Janeiro, professor Tadeu Chiarelli, da Escola de Arte e Comunicação de São Paulo, e Celma Alvim, premiou diversos artistas de destaque.
+
+Marcos Coelho Benjamin apresentou uma série de objetos em madeira caracterizada por refinado tratamento técnico e inventividade singular. Teresa Duarte recebeu reconhecimento por um excelente desenho. Paulo Pardini destacou-se com aquela que pode ser considerada a melhor gravura do salão. Helena Muniz apresentou um desenho habilmente construído, pertencente à mesma série recentemente premiada no Salão de Viçosa.
+
+Branhuilda recebeu reconhecimento por seu trabalho em técnica mista, com predominância de pintura sobre tecido. José Ricardo Romero conquistou o prêmio especial do júri na categoria vídeo.
+
+As referências especiais do júri foram concedidas ao pintor Alex Fleming e ao escultor Vaccarini.
+
+Diante do grande número de empresas locais interessadas na aquisição de obras do salão, o júri elaborou uma relação complementar com os trabalhos mais significativos do certame, recomendando-os para premiação.
+
+Entre esses artistas encontram-se Cláudia Renault, em sua persistente pesquisa de intervenção na madeira. João Generoso também figura entre os destaques. Sérgio Cappae revela uma pintura que demonstra progressivo amadurecimento e renovação. Ivan Viana apresenta trabalho digno de atenção. Leonardo Maciel confirma a qualidade de sua participação. Erli Fantini mantém sua persistente exploração dos recursos da cerâmica. Lariama marca presença entre os artistas recomendados. Eymard Brandão afirma-se como uma das mais marcantes presenças do setor gráfico desta edição do salão.
+
+Walmir Ayala
+
+"""
+texto_en = """
+12th Ribeirão Preto Art Salon
+
+The 12th Ribeirão Preto Art Salon will open next week. Enriched by a well-established tradition, the event has earned considerable prestige and, as a result, attracts strong competition from artists representing various regions of Brazil.
+
+In this edition, the delegation from Minas Gerais was the largest after that of São Paulo. It was not only numerous but also distinguished by its unquestionable quality.
+
+Taken as a whole, the Salon offers a significant overview of the artistic trends currently in prominence throughout the country, thanks to the diversity of techniques, approaches, and perspectives on display.
+
+The jury, composed of critic Walmir Ayala, Gilberto Chateaubriand, Fernando Pamplona, director of the School of Fine Arts of Rio de Janeiro, Professor Tadeu Chiarelli of the School of Arts and Communication of São Paulo, and Celma Alvim, awarded several outstanding artists.
+
+Marcos Coelho Benjamin presented a series of wooden objects characterized by refined craftsmanship and remarkable inventiveness. Teresa Duarte received recognition for an excellent drawing. Paulo Pardini stood out with what may be considered the finest print in the exhibition. Helena Muniz presented a skillfully constructed drawing from the same series recently awarded at the Viçosa Salon.
+
+Branhuilda was recognized for a mixed-media work featuring painting on fabric as its dominant element. José Ricardo Romero received the jury’s special prize in the video category.
+
+Special jury mentions were awarded to painter Alex Fleming and sculptor Vaccarini.
+
+Given the large number of local companies interested in acquiring works from the exhibition, the jury prepared an additional list of the competition’s most significant works and recommended them for awards.
+
+Among these artists was Cláudia Renault, whose research into interventions in wood continues with persistence and originality. João Generoso was also included among the highlighted participants. Sérgio Cappae demonstrated a painting marked by growing maturity and renewed vigor. Ivan Viana presented work worthy of attention. Leonardo Maciel confirmed the quality of his participation. Erli Fantini continued his persistent exploration of the possibilities of ceramics. Lariama was also among the recommended artists. Eymard Brandão established himself as one of the most distinguished presences in the graphic arts section of this year’s salon.
+
+Walmir Ayala
+
+"""
+texto_es = """
+XII SALÓN DE RIBEIRÃO PRETO
+
+La próxima semana se inaugurará el XII Salón de Ribeirão Preto, un evento que, respaldado por una sólida tradición, ha conquistado prestigio y reconocimiento, atrayendo por ello una intensa participación de artistas procedentes de distintas regiones del país.
+
+En esta edición, la representación de Minas Gerais fue la más numerosa después de la de São Paulo. No solo se destacó por su cantidad, sino también por su indiscutible calidad.
+
+Considerado en su conjunto, el Salón ofrece una visión significativa de las tendencias artísticas actualmente vigentes en Brasil, gracias a la diversidad de técnicas, enfoques y planteamientos presentados.
+
+El jurado, integrado por el crítico Walmir Ayala, Gilberto Chateaubriand, Fernando Pamplona, director de la Escuela de Bellas Artes de Río de Janeiro, el profesor Tadeu Chiarelli, de la Escuela de Arte y Comunicación de São Paulo, y Celma Alvim, otorgó premios a varios artistas destacados.
+
+Marcos Coelho Benjamin presentó una serie de objetos de madera caracterizados por una refinada ejecución técnica y una notable capacidad inventiva. Teresa Duarte fue reconocida por un excelente dibujo. Paulo Pardini destacó con lo que puede considerarse el mejor grabado del salón. Helena Muniz presentó un dibujo hábilmente construido, perteneciente a la misma serie recientemente premiada en el Salón de Viçosa.
+
+Branhuilda recibió reconocimiento por una obra de técnica mixta con predominio de pintura sobre tela. José Ricardo Romero obtuvo el premio especial del jurado en la categoría de video.
+
+Las menciones especiales del jurado fueron otorgadas al pintor Alex Fleming y al escultor Vaccarini.
+
+Dado el gran número de empresas locales interesadas en adquirir obras de la exposición, el jurado elaboró una relación complementaria con los trabajos más significativos del certamen, recomendándolos para premio.
+
+Entre estos artistas se encontraba Cláudia Renault, en su persistente investigación de intervenciones sobre madera. João Generoso también figuró entre los participantes destacados. Sérgio Cappae presentó una pintura marcada por un progresivo proceso de maduración y renovación. Ivan Viana exhibió una obra digna de consideración. Leonardo Maciel confirmó la calidad de su participación. Erli Fantini continuó explorando de manera constante las posibilidades de la cerámica. Lariama también formó parte del grupo de artistas recomendados. Eymard Brandão se consolidó como una de las presencias más destacadas del sector gráfico de esta edición del salón.
+
+Walmir Ayala
+
+"""
+
+[[items]]
+image = "D:\\reposground\\personal\\sergiocappae-site\\site\\assets\\img\\historico\\pag 010.webp"
+texto_pt = """
+13.º SALÃO DE ARTE DE RIBEIRÃO PRETO
+
+SENAC
+
+TADEU CHIARELLI
+
+Dizem que 13 é um número especial e a décima terceira edição do Salão de Arte de Ribeirão Preto (aberto à visitação até o dia 2 de outubro) veio confirmar esta regra. Melhor do que aqueles que o antecederam, o SABR deste ano conseguiu pontuar algumas vertentes significativas da produção contemporânea e a obra de alguns jovens artistas de interesse. Outra qualidade desta edição: evidenciou, através de uma premiação que ultrapassou monetariamente o Salão Paulista, pelo menos dois artistas cujas obras há tempo deveriam ter sido reconhecidas num evento de abrangência nacional. Refiro-me a Eymar Brandão, de Belo Horizonte (Grande Prêmio Cidade de Ribeirão), e a Mauri Lima, de Ribeirão Preto (Prêmio Cidade de Ribeirão).
+
+No primeiro, o desenho de filiação gestual acoplado a materiais reciclados, apesar da indefectível "elegância mineira" (na verdade um fator de preocupação), consegue mostrar-se como uma poética plenamente madura, intrigante em sua singularidade. As esculturas em ferro de Mauri Lima, por outro lado, trafegando sempre no limite entre a aparência da pedra e a realidade do ferro, uma estranha ambiguidade, colocam o artista no pequeno grupo de escultores realmente estimulantes do país.
+
+Além de Brandão e Lima foram destacados no Salão, através dos prêmios, as fotos da artista Rosângela Rennó (Prêmio Cidade de Ribeirão), as pinturas de Rodrigo de Castro e Rui Afonso (ambos dividiram o Prêmio City Bank) e, com uma "referência especial", as pinturas de Rachel Magalhães.
+
+Nas obras desses artistas ficaram patentes os critérios de seleção e premiação do Salão: bom resultado técnico/formal e preocupação com a contemporaneidade. Esses critérios transparentes nas obras dos artistas citados também podiam ser percebidos na maioria das obras selecionadas para o evento, onde se destacaram os trabalhos de Giovanna Martins, Wania Barbosa, Nydia Negromonte, Luiz R. Loreto, Paló Gonçalves, Sergio Cappae, Caetano de Almeida.
+
+O rigor usado para a seleção das obras, foram aceitos cerca de 6% dos trabalhos inscritos, propiciou uma montagem equilibrada, onde o visitante podia averiguar com calma e sem atropelos visuais os trabalhos expostos, fato incomum em eventos do gênero.
+
+Paralelo ao Salão, a comissão responsável preocupou-se em montar outras mostras, sobressaindo-se aquelas com artistas de porte reconhecido no cenário nacional, onde a questão da elaboração de uma visualidade contemporânea foi o critério capital.
+
+Tanto a exposição "Arte Hoje-88", na Casa da Cultura, com obras de José Resende, Waltercio Caldas, Regina Silveira, Daniel Senise, Antonio Manoel e Leonilson, quanto a mostra de Amílcar de Castro numa das galerias da cidade, deram ao público interessado a oportunidade, raríssima fora do eixo São Paulo-Rio, de um contato direto com a obra de alguns dos artistas mais instigantes do país, atualmente.
+
+A estratégia de fazer coexistir num mesmo período exposições com obras de bons artistas profissionais ao lado de um salão de arte resultou extremamente positiva, na medida em que abriu ao público interessado a possibilidade de exercitar mais criticamente seu olhar, através das inevitáveis comparações de tendências, realizações etc.
+
+Pontuando tendências, evidenciando artistas de interesse e, mais do que isso, instigando a reflexão do público sobre a arte contemporânea, o Salão de Arte de Ribeirão Preto inscreveu-se definitivamente no circuito de arte do país. Agora é só aguardar as próximas edições.
+"""
+texto_en = """
+13th Ribeirão Preto Art Salon
+
+SENAC
+
+TADEU CHIARELLI
+
+They say that 13 is a special number, and the thirteenth edition of the Ribeirão Preto Art Salon, open to visitors until October 2, confirmed this rule. Better than its predecessors, this year's event managed to highlight significant trends in contemporary production and the work of several promising young artists. Another merit of this edition was that, through awards whose monetary value surpassed that of the São Paulo Salon, it recognized at least two artists whose work had long deserved national recognition. I am referring to Eymar Brandão, from Belo Horizonte, winner of the Grand Ribeirão City Prize, and Mauri Lima, from Ribeirão Preto, winner of the Ribeirão City Prize.
+
+In the first case, a gestural style of drawing combined with recycled materials, despite an unmistakable "Minas Gerais elegance", actually a source of concern, reveals a fully mature artistic language, intriguing in its uniqueness. Mauri Lima's iron sculptures, on the other hand, constantly operating on the boundary between the appearance of stone and the reality of iron, create a strange ambiguity that places the artist among the small group of truly stimulating sculptors in the country.
+
+In addition to Brandão and Lima, the Salon recognized the photographs of Rosângela Rennó, winner of the Ribeirão City Prize, the paintings of Rodrigo de Castro and Rui Afonso, who shared the City Bank Prize, and, with a special mention, the paintings of Rachel Magalhães.
+
+The works of these artists clearly revealed the Salon's selection and award criteria: strong technical and formal results along with a concern for contemporaneity. These criteria, evident in the works of the award-winning artists, could also be perceived in most of the selected works, among which stood out the contributions of Giovanna Martins, Wania Barbosa, Nydia Negromonte, Luiz R. Loreto, Paló Gonçalves, Sergio Cappae, and Caetano de Almeida.
+
+The strictness of the selection process, with only about 6 percent of submitted works being accepted, resulted in a balanced exhibition layout where visitors could observe the exhibited works calmly and without visual overload, something uncommon in events of this type.
+
+Alongside the Salon, the organizing committee also arranged other exhibitions, especially those featuring nationally recognized artists, in which the creation of a contemporary visual language was the main criterion.
+
+Both the exhibition "Art Today-88" at the House of Culture, featuring works by José Resende, Waltercio Caldas, Regina Silveira, Daniel Senise, Antonio Manoel, and Leonilson, and the exhibition of Amílcar de Castro at one of the city's galleries, offered interested visitors a rare opportunity outside the São Paulo-Rio axis to encounter directly the work of some of the country's most compelling artists.
+
+The strategy of presenting exhibitions by professional artists alongside the art salon during the same period proved extremely positive, as it allowed the public to develop a more critical perspective through inevitable comparisons of trends, achievements, and artistic approaches.
+
+By highlighting trends, revealing important artists, and encouraging public reflection on contemporary art, the Ribeirão Preto Art Salon definitively established itself within the country's art circuit. Now all that remains is to await future editions.
+
+
+"""
+texto_es = """
+13.º Salón de Arte de Ribeirão Preto
+
+SENAC
+
+TADEU CHIARELLI
+
+Se dice que el número 13 es especial, y la decimotercera edición del Salón de Arte de Ribeirão Preto, abierto al público hasta el 2 de octubre, vino a confirmar esta regla. Mejor que las ediciones anteriores, el evento de este año logró destacar importantes vertientes de la producción contemporánea y la obra de varios jóvenes artistas de interés. Otra cualidad de esta edición fue que, mediante una premiación que superó económicamente al Salón Paulista, reconoció al menos a dos artistas cuyas obras desde hacía tiempo merecían reconocimiento nacional. Me refiero a Eymar Brandão, de Belo Horizonte, ganador del Gran Premio Ciudad de Ribeirão, y a Mauri Lima, de Ribeirão Preto, ganador del Premio Ciudad de Ribeirão.
+
+En el primer caso, el dibujo de filiación gestual combinado con materiales reciclados, pese a la inconfundible "elegancia minera", en realidad un factor de preocupación, consigue presentarse como una poética plenamente madura, intrigante por su singularidad. Las esculturas de hierro de Mauri Lima, por su parte, moviéndose siempre en el límite entre la apariencia de la piedra y la realidad del hierro, generan una extraña ambigüedad que sitúa al artista dentro del reducido grupo de escultores verdaderamente estimulantes del país.
+
+Además de Brandão y Lima, el Salón destacó, mediante sus premios, las fotografías de Rosângela Rennó, ganadora del Premio Ciudad de Ribeirão, las pinturas de Rodrigo de Castro y Rui Afonso, que compartieron el Premio City Bank, y, con una mención especial, las pinturas de Rachel Magalhães.
+
+En las obras de estos artistas quedaron claros los criterios de selección y premiación del Salón: buenos resultados técnicos y formales junto con una preocupación por la contemporaneidad. Estos criterios, transparentes en las obras de los artistas premiados, también podían percibirse en la mayoría de las obras seleccionadas para el evento, entre las que destacaron los trabajos de Giovanna Martins, Wania Barbosa, Nydia Negromonte, Luiz R. Loreto, Paló Gonçalves, Sergio Cappae y Caetano de Almeida.
+
+El rigor aplicado en la selección de las obras, de las cuales se aceptó aproximadamente el 6 por ciento de las presentadas, permitió una disposición equilibrada de la muestra, donde el visitante podía observar las obras con calma y sin sobrecarga visual, algo poco común en eventos de este tipo.
+
+Paralelamente al Salón, la comisión organizadora se preocupó por montar otras exposiciones, destacándose aquellas con artistas de reconocido prestigio nacional, en las que la construcción de una visualidad contemporánea fue el criterio principal.
+
+Tanto la exposición "Arte Hoy-88", en la Casa de la Cultura, con obras de José Resende, Waltercio Caldas, Regina Silveira, Daniel Senise, Antonio Manoel y Leonilson, como la muestra de Amílcar de Castro en una de las galerías de la ciudad, ofrecieron al público interesado una oportunidad muy poco frecuente fuera del eje São Paulo-Río de entrar en contacto directo con la obra de algunos de los artistas más estimulantes del país.
+
+La estrategia de hacer coexistir en un mismo período exposiciones de artistas profesionales junto a un salón de arte resultó extremadamente positiva, ya que permitió al público ejercitar una mirada más crítica mediante inevitables comparaciones de tendencias, realizaciones y propuestas artísticas.
+
+Al señalar tendencias, evidenciar artistas de interés y, más aún, estimular la reflexión del público sobre el arte contemporáneo, el Salón de Arte de Ribeirão Preto se inscribió definitivamente en el circuito artístico del país. Ahora solo queda esperar las próximas ediciones.
+"""

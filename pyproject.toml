@@ -11,9 +11,7 @@ dependencies = [
     "markdown>=3.7",
     "pyyaml>=6.0.2",
     "pytest>=8.3.3",
-    "openpyxl>=3.1.5",
 ]
-
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]

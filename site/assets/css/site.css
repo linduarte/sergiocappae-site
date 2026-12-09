@@ -33,15 +33,18 @@ body {
 
 .brand {
   display: inline-flex;
-  align-items: flex-end;
-  text-decoration: none;
+  align-items: center;
   flex-shrink: 0;
+  text-decoration: none;
+  max-width: 100%;
 }
 
 .brand__logo {
-  height: 64px;
-  width: auto;
   display: block;
+  width: auto;
+  height: auto;
+  max-height: 44px; /* ajuste conforme a altura do seu header */
+  max-width: 100%;
 }
 
 .site-nav--desktop {
@@ -674,16 +677,50 @@ html {
 
 .bio-block--exposicoes {
   grid-column: 1 / -1;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--border-subtle, #d8d8d8);
+  width: 100%;
+  max-width: 900px;
+  margin: 1.5rem auto 0;
 }
 
-@media (max-width: 820px) {
-  .bio-grid {
-    grid-template-columns: 1fr;
+.bio-exposicoes-title {
+  text-align: center;
+  margin-bottom: 1.25rem;
+}
+
+.bio-exposicoes-center {
+  width: 100%;
+}
+
+.bio-exposicoes-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 3rem;
+}
+
+.bio-exposicoes-col {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.bio-exposicoes-col li {
+  margin-bottom: 0.45rem;
+}
+
+
+.bio-block--bio {
+  justify-self: end;
+  width: 100%;
+  max-width: 450px;
+}
+
+@media (max-width: 768px) {
+  .bio-block--bio {
+    justify-self: stretch;
+    max-width: none;
   }
 
-  .bio-block--exposicoes {
-    grid-column: auto;
+  .bio-exposicoes-columns {
+    gap: 0.65rem;
   }
 }

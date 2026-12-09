@@ -10,7 +10,7 @@ from urllib.parse import quote
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from tools.load_acervo import (
-    DEFAULT_XLSX_PATH,
+    DEFAULT_TOML_PATH,
     AcervoItem,
     group_by_section,
     load_acervo,
@@ -220,6 +220,7 @@ def prefixes_for(lang: LangCode, subpath: str) -> tuple[str, str]:
     root_prefix = asset_prefix
     return root_prefix, asset_prefix
 
+
 def build_lang_switcher(current_lang: LangCode, subpath: str) -> dict[LangCode, str]:
     """Compute relative URLs between PT (/), EN (/en/), and ES (/es/) for the current page."""
     rel_file = subpath if subpath else "index.html"
@@ -332,23 +333,24 @@ def _build_page_context(
 
 
 def build_site(
-    xlsx_path: Path = DEFAULT_XLSX_PATH,
+    toml_path: Path = DEFAULT_TOML_PATH,
     require_all_translations: bool = True,
 ) -> list[Path]:
     """Load the archive data and generate the multilingual static site."""
     if not TEMPLATES_DIR.is_dir():
         raise FileNotFoundError(f"Pasta de templates não encontrada: {TEMPLATES_DIR}")
 
+    env = Environment(
+        loader=FileSystemLoader(TEMPLATES_DIR),
+        autoescape=select_autoescape(["html", "xml"]),
+    )
+
     items = load_acervo(
-        xlsx_path=xlsx_path,
+        toml_path=toml_path,
         project_root=PROJECT_ROOT,
         require_all_translations=require_all_translations,
     )
     grouped = group_by_section(items)
-    env = Environment(
-        loader=FileSystemLoader(str(TEMPLATES_DIR)),
-        autoescape=select_autoescape(["html", "xml"]),
-    )
 
     generated_files: list[Path] = []
     pages: list[tuple[str, str, str]] = [
