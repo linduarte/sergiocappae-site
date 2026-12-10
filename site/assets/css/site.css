@@ -724,3 +724,46 @@ html {
     gap: 0.65rem;
   }
 }
+
+.lightbox-dialog__nav {
+  display: inline-flex;
+  gap: 0.5rem;
+}
+
+
+
+.lightbox-dialog__btn,
+.lightbox-dialog__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.5rem;
+  height: 2.5rem;
+  padding: 0 0.75rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #111;
+  background-color: #f0f0f0;
+  border: 1.5px solid #333;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+
+.lightbox-dialog__btn:hover,
+.lightbox-dialog__close:hover {
+  background-color: #111;
+  color: #fff;
+}
+
+.lightbox-dialog__btn:focus-visible,
+.lightbox-dialog__close:focus-visible {
+  outline: 2px solid #111;
+  outline-offset: 2px;
+}
+
+.lightbox-dialog__btn:active,
+.lightbox-dialog__close:active {
+  transform: scale(0.96);
+}

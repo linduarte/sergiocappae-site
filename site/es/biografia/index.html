@@ -1021,15 +1021,39 @@
   </dialog>
 
   <dialog id="lightbox-dialog" class="lightbox-dialog">
-    <div class="lightbox-dialog__bar">
-      <span id="lightbox-caption" class="lightbox-dialog__caption"></span>
-      <button type="button" id="lightbox-close" class="lightbox-dialog__close" aria-label="Cerrar visor">
-        <img src="../../assets/svg/icon-close.svg" alt="" width="16" height="16" aria-hidden="true">
+  <div class="lightbox-dialog__bar">
+    <div class="lightbox-dialog__nav">
+      <button
+        type="button"
+        id="lightbox-prev"
+        class="lightbox-dialog__btn"
+        aria-label="Obra anterior"
+      >
+        ←
+      </button>
+      <button
+        type="button"
+        id="lightbox-next"
+        class="lightbox-dialog__btn"
+        aria-label="Próxima obra"
+      >
+        →
       </button>
     </div>
-    <figure class="lightbox-dialog__figure">
-      <img id="lightbox-img" src="" alt="">
-    </figure>
+    <button
+      type="button"
+      id="lightbox-close"
+      class="lightbox-dialog__close"
+      aria-label="Fechar"
+    >
+      ×
+    </button>
+  </div>
+
+  <figure class="lightbox-dialog__figure">
+    <img id="lightbox-img" src="" alt="">
+    <figcaption id="lightbox-caption"></figcaption>
+  </figure>
   </dialog>
 
   <footer class="site-footer">

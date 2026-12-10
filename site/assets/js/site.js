@@ -5,22 +5,72 @@
   const lightboxClose = document.getElementById("lightbox-close");
 
   if (lightboxDialog && lightboxImg && lightboxCaption && lightboxClose) {
-    document.querySelectorAll("[data-open-lightbox]").forEach((btn) => {
+    const triggers = Array.from(document.querySelectorAll("[data-open-lightbox]"));
+    const prevBtn = document.getElementById("lightbox-prev");
+    const nextBtn = document.getElementById("lightbox-next");
+    let currentIndex = -1;
+    let lastTrigger = null;
+
+    function showWorkAt(index) {
+      if (!triggers.length) return;
+      currentIndex = (index + triggers.length) % triggers.length;
+      const btn = triggers[currentIndex];
+      const src = btn.getAttribute("data-img-src") || "";
+      const caption = btn.getAttribute("data-img-caption") || "";
+      lightboxImg.src = src;
+      lightboxImg.alt = caption;
+      lightboxCaption.textContent = caption;
+    }
+
+    triggers.forEach((btn, idx) => {
       btn.addEventListener("click", () => {
-        const src = btn.getAttribute("data-img-src") || "";
-        const caption = btn.getAttribute("data-img-caption") || "";
-        lightboxImg.src = src;
-        lightboxImg.alt = caption;
-        lightboxCaption.textContent = caption;
-        if (typeof lightboxDialog.showModal === "function") {
+        currentIndex = idx;
+        lastTrigger = btn;
+        showWorkAt(currentIndex);
+        if (typeof lightboxDialog.showModal === "function" && !lightboxDialog.open) {
           lightboxDialog.showModal();
         }
       });
     });
 
+    if (prevBtn) {
+      prevBtn.addEventListener("click", () => {
+        if (currentIndex !== -1) showWorkAt(currentIndex - 1);
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener("click", () => {
+        if (currentIndex !== -1) showWorkAt(currentIndex + 1);
+      });
+    }
+
+    lightboxDialog.addEventListener("keydown", (event) => {
+      if (!lightboxDialog.open) return;
+
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        if (currentIndex !== -1) showWorkAt(currentIndex - 1);
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        if (currentIndex !== -1) showWorkAt(currentIndex + 1);
+      } else if (event.key === "Escape") {
+        event.preventDefault();
+        lightboxDialog.close();
+      }
+    });
+
     lightboxClose.addEventListener("click", () => lightboxDialog.close());
+
     lightboxDialog.addEventListener("click", (event) => {
       if (event.target === lightboxDialog) lightboxDialog.close();
+    });
+
+    lightboxDialog.addEventListener("close", () => {
+      if (lastTrigger && typeof lastTrigger.focus === "function") {
+        lastTrigger.focus();
+      }
+      lastTrigger = null;
     });
   }
 
