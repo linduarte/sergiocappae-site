@@ -35,16 +35,13 @@ body {
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
-  text-decoration: none;
-  max-width: 100%;
 }
 
 .brand__logo {
   display: block;
   width: auto;
-  height: auto;
-  max-height: 44px; /* ajuste conforme a altura do seu header */
-  max-width: 100%;
+  height: 28px; /* ou 34px, conforme a altura do seu cabeçalho */
+  max-width: none;
 }
 
 .site-nav--desktop {
