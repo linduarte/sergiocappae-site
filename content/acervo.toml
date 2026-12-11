@@ -882,3 +882,34 @@ La estrategia de hacer coexistir en un mismo período exposiciones de artistas p
 
 Al señalar tendencias, evidenciar artistas de interés y, más aún, estimular la reflexión del público sobre el arte contemporáneo, el Salón de Arte de Ribeirão Preto se inscribió definitivamente en el circuito artístico del país. Ahora solo queda esperar las próximas ediciones.
 """
+
+[[items]]
+section = "arte-presente"
+image = "assets/img/arte-presente/pag3.10.webp"
+texto_pt = """Arte como Presente
+É um gesto único e pessoal que transforma o ato de presentear. É uma experiência memorável. É tocar o invisível. É oferecer significado."""
+texto_en = """Art as a Gift
+It is a unique and personal gesture that transforms the act of giving. It is a memorable experience. It is touching the invisible. It is offering meaning."""
+texto_es = """Arte como Regalo
+Es un gesto único y personal que transforma el acto de regalar. Es una experiencia memorable. Es tocar lo invisible. Es ofrecer significado."""
+
+[[items]]
+section = "arte-presente"
+image = "assets/img/arte-presente/pag3.11.webp"
+texto_pt = "Uma obra de arte cria conexões onde tantas coisas nos separam. É despertar uma emoção e surpreender."
+texto_en = "A work of art creates connections where so many things set us apart. It is awakening an emotion and surprising."
+texto_es = "Una obra de arte crea conexiones donde tantas cosas nos separan. Es despertar una emoción y sorprender."
+
+[[items]]
+section = "arte-presente"
+image = "assets/img/arte-presente/pag3.12.webp"
+texto_pt = "Um presente único, que acompanha memórias e que continua a contar uma história."
+texto_en = "A unique gift that accompanies memories and continues to tell a story."
+texto_es = "Un regalo único, que acompaña memorias y que sigue contando una historia."
+
+[[items]]
+section = "arte-presente"
+image = "assets/img/arte-presente/pag3.13.webp"
+texto_pt = "Arte é um presente que perdura, que marca um momento da vida, que é compartilhado por gerações."
+texto_en = "Art is a gift that endures, that marks a moment in life, that is shared across generations."
+texto_es = "El arte es un regalo que perdura, que marca un momento de la vida, que se comparte por generaciones."

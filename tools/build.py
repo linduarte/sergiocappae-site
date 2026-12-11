@@ -162,11 +162,28 @@ def _natural_key(path: Path) -> tuple[int | str, ...]:
     return tuple(int(p) if p.isdigit() else p for p in parts)
 
 
-def load_arte_presente_gallery() -> list[dict[str, str]]:
-    """Load the Arte Presente gallery images used in the site."""
+TOOLTIP_STEMS = {"pag3.10", "pag3.11", "pag3.12", "pag3.13"}
+
+
+def load_arte_presente_gallery(
+    lang: LangCode = "pt",
+    grouped_arte_presente: list[AcervoItem] | None = None,
+    acervo_items: list[AcervoItem] | None = None,
+) -> list[dict[str, str]]:
+    """Load the Arte Presente gallery images and localized tooltip texts."""
     section_dir = PROJECT_ROOT / "site" / "assets" / "img" / "arte-presente"
     if not section_dir.is_dir():
         return []
+
+    items_source = (
+        grouped_arte_presente if grouped_arte_presente is not None else acervo_items
+    )
+    texts_by_stem: dict[str, str] = {}
+    for entry in items_source or []:
+        stem_key = Path(entry.filename).stem.strip().lower()
+        paragraphs = entry.paragraphs(lang)
+        if paragraphs:
+            texts_by_stem[stem_key] = "\n\n".join(paragraphs)
 
     items: list[dict[str, str]] = []
     for img in sorted(section_dir.glob("*.webp"), key=_natural_key):
@@ -174,12 +191,17 @@ def load_arte_presente_gallery() -> list[dict[str, str]]:
             continue
         encoded = quote(img.name)
         rel_url = f"assets/img/arte-presente/{encoded}"
+        stem_lower = img.stem.strip().lower()
+        tooltip_text = (
+            texts_by_stem.get(stem_lower, "") if stem_lower in TOOLTIP_STEMS else ""
+        )
         items.append(
             {
                 "img_url": rel_url,
                 "thumb_url": rel_url,
                 "full_url": rel_url,
                 "caption": img.stem,
+                "tooltip_text": tooltip_text,
             }
         )
     return items
@@ -305,7 +327,10 @@ def _build_page_context(
     elif page_id == "arte-presente":
         context["page_title"] = ui["nav_art_present"]
         context["art_present_lead"] = ui.get("art_present_lead", "")
-        context["items"] = load_arte_presente_gallery()
+        context["items"] = load_arte_presente_gallery(
+            lang=lang,
+            grouped_arte_presente=grouped["arte-presente"],
+        )
         context["arte_presente_entries"] = [
             {
                 "filename": item.filename,

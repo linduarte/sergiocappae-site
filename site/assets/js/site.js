@@ -106,3 +106,14 @@
     }
   });
 })();
+
+document.addEventListener("click", (event) => {
+  const toggle = event.target.closest(".art-present-card__toggle");
+  if (!toggle) return;
+
+  const card = toggle.closest(".art-present-card");
+  if (!card) return;
+
+  const isOpen = card.classList.toggle("is-open");
+  toggle.setAttribute("aria-expanded", String(isOpen));
+});

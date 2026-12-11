@@ -764,3 +764,69 @@ html {
 .lightbox-dialog__close:active {
   transform: scale(0.96);
 }
+
+.art-present-card {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+.art-present-card__trigger {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.art-present-card__img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.art-present-card__toggle {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+  background: rgba(24, 24, 24, 0.78);
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.art-present-card__tooltip {
+  position: absolute;
+  inset-inline: 10px;
+  bottom: 10px;
+  z-index: 2;
+  padding: 12px 14px;
+  border-radius: 6px;
+  background: rgba(20, 20, 20, 0.9);
+  color: #f5f5f5;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+  pointer-events: none;
+}
+
+.art-present-card:hover .art-present-card__tooltip,
+.art-present-card:focus-within .art-present-card__tooltip,
+.art-present-card.is-open .art-present-card__tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}

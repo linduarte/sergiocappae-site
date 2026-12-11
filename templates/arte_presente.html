@@ -28,6 +28,20 @@
           class="art-present-card__img"
         >
       </button>
+
+      {% if item.tooltip_text %}
+      <button
+        type="button"
+        class="art-present-card__toggle"
+        aria-expanded="false"
+        aria-label="{{ item.caption }}"
+      >
+        i
+      </button>
+      <figcaption class="art-present-card__tooltip">
+        {{ item.tooltip_text | replace('\n', '<br>') | safe }}
+      </figcaption>
+      {% endif %}
     </figure>
     {% endfor %}
   </div>
