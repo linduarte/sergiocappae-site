@@ -856,3 +856,23 @@ html {
   text-align: left;
   margin-inline: auto;
 }
+
+
+/* Impede a seleção e cópia direta dos textos estáticos nas páginas PT/EN/ES */
+body {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* Mantém a seleção ativa em campos de formulário */
+input,
+textarea,
+select,
+[contenteditable="true"] {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+}
