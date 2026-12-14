@@ -232,16 +232,21 @@ def load_obras_gallery() -> list[dict[str, str]]:
     return items
 
 
-def prefixes_for(lang: LangCode, subpath: str) -> tuple[str, str]:
-    """Return (root_prefix, asset_prefix) relative to the generated HTML file."""
-    depth = 0 if lang == "pt" else 1
-    normalized = subpath.strip("/")
-    if normalized and "/" in normalized:
-        depth += normalized.count("/")
-    asset_prefix = "../" * depth if depth > 0 else ""
-    root_prefix = asset_prefix
-    return root_prefix, asset_prefix
+def prefixes_for(lang: LangCode, subpath: str) -> tuple[str, str, str]:
+    """Return (root_prefix, asset_prefix, lang_prefix) relative to the HTML file."""
+    rel_file = subpath.strip("/") or "index.html"
+    sub_depth = rel_file.count("/")
+    total_depth = sub_depth + (0 if lang == "pt" else 1)
 
+    asset_prefix = "../" * total_depth if total_depth > 0 else ""
+    root_prefix = asset_prefix
+
+    if lang == "pt":
+        lang_prefix = "../" * sub_depth if sub_depth > 0 else ""
+    else:
+        lang_prefix = "../" * sub_depth if sub_depth > 0 else "./"
+
+    return root_prefix, asset_prefix, lang_prefix
 
 def build_lang_switcher(current_lang: LangCode, subpath: str) -> dict[LangCode, str]:
     """Compute relative URLs between PT (/), EN (/en/), and ES (/es/) for the current page."""
@@ -286,13 +291,14 @@ def _build_page_context(
     grouped: dict[Section, list[AcervoItem]],
 ) -> dict[str, object]:
     """Build the template context for one generated page."""
-    root_prefix, asset_prefix = prefixes_for(lang, subpath)
+    root_prefix, asset_prefix, lang_prefix = prefixes_for(lang, subpath)
     context: dict[str, object] = {
         "lang": lang,
         "lang_html": ui["lang_html"],
         "page_id": page_id,
         "root_prefix": root_prefix,
         "asset_prefix": asset_prefix,
+        "lang_prefix": lang_prefix,
         "lang_urls": build_lang_switcher(lang, subpath),
         "ui": ui,
     }

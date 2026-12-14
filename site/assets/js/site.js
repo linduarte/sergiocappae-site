@@ -117,3 +117,29 @@ document.addEventListener("click", (event) => {
   const isOpen = card.classList.toggle("is-open");
   toggle.setAttribute("aria-expanded", String(isOpen));
 });
+
+
+  (() => {
+    const STORAGE_KEY = "scappae_lang";
+    const currentLang = JSON.parse(String.raw`{{ lang | tojson }}`);
+    const pageId = JSON.parse(String.raw`{{ page_id | tojson }}`);
+    const langUrls = JSON.parse(String.raw`{{ lang_urls | tojson }}`);
+
+    document.querySelectorAll("[data-lang-choice]").forEach((link) => {
+      link.addEventListener("click", () => {
+        const chosen = link.getAttribute("data-lang-choice");
+        if (chosen) {
+          try { localStorage.setItem(STORAGE_KEY, chosen); } catch (_) {}
+        }
+      });
+    });
+
+    if (pageId === "index" && currentLang === "pt") {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if ((saved === "en" || saved === "es") && langUrls[saved]) {
+          window.location.replace(langUrls[saved]);
+        }
+      } catch (_) {}
+    }
+  })();
