@@ -1,31 +1,49 @@
-# Sergio Cappae — Acervo e Portfólio
+# Sergio Cappae — Portfólio Oficial (`scappae.art.br`)
 
-Site estático do portfólio e acervo artístico de **Sérgio Cappae**, gerado a partir de dados estruturados em TOML e templates Jinja2 para publicação no GitHub Pages.
+Site institucional e portfólio trilíngue (**Português**, **Inglês** e **Espanhol**) do artista visual **Sergio Cappae**, desenvolvido como aplicação estática de alta performance e hospedado no GitHub Pages com domínio personalizado.
 
-## Visão geral
+- **Endereço oficial:** [https://scappae.art.br](https://scappae.art.br)
+- **Endereço alternativo (`www`):** [https://www.scappae.art.br](https://www.scappae.art.br)
+- **Versão em produção:** `v2026.12.15`
 
-O projeto reúne páginas editoriais e galeria de obras em um site estático leve e sem banco de dados:
+## Principais Funcionalidades
 
-- **Páginas e navegação:** Início, Biografia, Histórico, Obras, Arte + Presente e Contato, com seletor de idioma e menu responsivo.
-- **Galeria e lightbox (`<dialog>`):** Visualização ampliada das obras com navegação por botões (`←` e `→`), teclado (`ArrowLeft`, `ArrowRight` e `Escape`) e devolução de foco ao gatilho de origem ao fechar.
-- **Dados do acervo:** Centralizados em `content/acervo.toml` (incluindo obras e dados do histórico).
+- **Navegação Trilíngue Persistente (`PT`, `EN`, `ES`):**
+  - Estrutura de rotas dedicada (`/`, `/en/`, `/es/`) gerada a partir de templates com prefixo de idioma (`lang_prefix`), garantindo que o idioma escolhido seja mantido continuamente durante toda a navegação pelo menu desktop, menu mobile e links internos.
+- **Proteção de Conteúdo:**
+  - Bloqueio de seleção e cópia acidental de textos via CSS no `body`, preservando a usabilidade normal dos campos de entrada do formulário de contato.
+- **Cartão de Contato Digital (vCard 3.0):**
+  - QR Code integrado em formato raster (`WebP`) e vetorial (`SVG`) para importação direta dos contatos do artista em dispositivos móveis.
+- **Deploy Automatizado:**
+  - Publicação contínua via **GitHub Actions** a partir da branch `main` para o ambiente `github-pages`.
+
 
 ## Estrutura do projeto
 
 ```text
+## Estrutura do Projeto
+
+```text
 sergiocappae-site/
-├── content/
-│   └── acervo.toml          # Dados do catálogo de obras e histórico
-├── site/
-│   ├── assets/
-│   │   ├── css/site.css     # Estilos do layout, cabeçalho, galeria e modal
-│   │   ├── js/site.js       # Interatividade do lightbox, diálogos e navegação
-│   │   └── svg/             # Identidade visual e logotipos SVG
-│   └── ...                  # Páginas HTML geradas pelo build
-├── tools/
-│   └── build.py             # Script de renderização dos templates Jinja2
-├── pyproject.toml           # Dependências e configuração do ambiente com uv
+├── content/                  # Conteúdos, acervo.toml e ficheiros i18n
+├── raw_assets/               # Originais por secção (obras, biografia, contato, etc.)
+├── raw_assets_obras/         # Páginas/imagens brutas do acervo de obras
+├── raw_assets_obras_backup/  # Cópia de segurança dos originais de obras
+├── site/                     # Saída estática gerada e servida no GitHub Pages
+├── templates/                # Templates HTML (base.html, landing.html, etc.)
+├── tools/                    # Scripts Python de build, otimização e auditoria
+│   ├── audit_borders.py
+│   ├── build.py
+│   ├── export_xlsx_to_toml.py
+│   ├── generate_svgs.py
+│   ├── load_acervo.py
+│   └── optimize_images.py
+├── qr_sergio_cappae.svg
+├── pyproject.toml
+├── uv.lock
 └── README.md
+
+```
 
 ### Ambiente e build
 O gerenciamento de ambiente e execução usa uv:
@@ -38,8 +56,19 @@ uv sync
 uv run -m tools.build
 ```
 
-### Controle de versão e publicação
-O histórico local é versionado com Jujutsu (jj) e publicado na branch main com deploy automatizado para o GitHub Pages via GitHub Actions.
+### Infraestrutura, DNS e Hospedagem
+Hospedagem e SSL/TLS: GitHub Pages com certificado automático Let's Encrypt e redirecionamento HTTPS obrigatório (Enforce HTTPS).
 
+Autoridade DNS: Registro.br (e.sec.dns.br / f.sec.dns.br) configurado em Modo Avançado:
+
+Tipo	Nome	Destino / Valor	TTL
+A	scappae.art.br	185.199.108.153	3600
+A	scappae.art.br	185.199.109.153	3600
+A	scappae.art.br	185.199.110.153	3600
+A	scappae.art.br	185.199.111.153	3600
+CNAME	www.scappae.art.br	linduarte.github.io	3600
+
+### Desenvolvimento e Publicação
+O fluxo de versionamento utiliza Jujutsu (jj) em modo colocalizado com Git, com commits assinados e publicação via bookmark main.
 
 
