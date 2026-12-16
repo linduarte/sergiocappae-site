@@ -1,4 +1,4 @@
-/* === Base & Variáveis === */
+/* === Base, Variáveis & Tipografia === */
 :root {
   --font-sans: "Corbel", "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --bg-surface: #ffffff;
@@ -6,10 +6,39 @@
   --text-muted: #555555;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   font-family: var(--font-sans);
   color: #222222;
   background: #ffffff;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* Mantém a seleção ativa em campos de formulário */
+input,
+textarea,
+select,
+[contenteditable="true"] {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+}
+
+/* Equilíbrio de quebra de linha em títulos e subtítulos */
+h1, h2, h3, .section-title, .card-title {
+  text-wrap: balance;
+}
+
+/* Prevenção de palavras órfãs no fim de parágrafos */
+p {
+  text-wrap: pretty;
 }
 
 /* === Cabeçalho & Navegação === */
@@ -233,6 +262,64 @@ body {
   margin-bottom: 0.35rem;
 }
 
+.bio-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 2.5rem;
+  align-items: start;
+}
+
+.bio-block {
+  min-width: 0;
+}
+
+.bio-block h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.bio-block--exposicoes {
+  grid-column: 1 / -1;
+  width: 100%;
+  max-width: 900px;
+  margin: 1.5rem auto 0;
+}
+
+.bio-exposicoes-title {
+  grid-column: 1 / -1;
+  width: 100%;
+  text-align: left;
+  margin-inline: auto;
+  margin-bottom: 1.25rem;
+}
+
+.bio-exposicoes-center {
+  width: 100%;
+}
+
+.bio-exposicoes-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 3rem;
+}
+
+.bio-exposicoes-col {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.bio-exposicoes-col li {
+  margin-bottom: 0.45rem;
+}
+
+.bio-block--bio {
+  justify-self: end;
+  width: 100%;
+  max-width: 450px;
+}
+
 @media (max-width: 900px) {
   .page-biografia .bio-layout {
     grid-template-columns: 1fr;
@@ -241,6 +328,17 @@ body {
 
   .page-biografia .bio-content {
     max-width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .bio-block--bio {
+    justify-self: stretch;
+    max-width: none;
+  }
+
+  .bio-exposicoes-columns {
+    gap: 0.65rem;
   }
 }
 
@@ -357,6 +455,25 @@ body {
   word-wrap: break-word;
 }
 
+/* Ritmo compacto nos textos de Biografia e Histórico */
+.editorial-card__body :is(p, pre, blockquote, div, ul, ol, li) {
+  background: transparent !important;
+  border: 0 !important;
+  border-left: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 0 0.45rem !important;
+  max-width: 100% !important;
+  white-space: normal !important;
+  line-height: 1.45 !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+}
+
+.editorial-card__body :last-child {
+  margin-bottom: 0 !important;
+}
+
 /* === Obras === */
 .works-gallery {
   max-width: 1120px;
@@ -399,7 +516,189 @@ body {
   height: auto;
 }
 
-/* === Lightbox & Dialogs === */
+/* === Arte + Presente === */
+.art-present-gallery {
+  max-width: 1120px;
+  margin: 0 auto 3rem;
+  padding: 0 1.5rem;
+}
+
+.art-present-sequence {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.art-present-card {
+  position: relative;
+  margin: 0;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.art-present-card__trigger {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.art-present-card__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+}
+
+.art-present-card__toggle {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+  background: rgba(24, 24, 24, 0.78);
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.art-present-card__tooltip {
+  position: absolute;
+  inset-inline: 10px;
+  bottom: 10px;
+  z-index: 2;
+  padding: 12px 14px;
+  border-radius: 6px;
+  background: rgba(20, 20, 20, 0.9);
+  color: #f5f5f5;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+  pointer-events: none;
+}
+
+.art-present-card:hover .art-present-card__tooltip,
+.art-present-card:focus-within .art-present-card__tooltip,
+.art-present-card.is-open .art-present-card__tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* === Contato === */
+.contact-section {
+  display: flex;
+  justify-content: center;
+  padding: 3rem 1rem 4.5rem;
+  background: #efefef;
+  border-top: 1px solid #e0e0e0;
+}
+
+.contact-layout {
+  max-width: 1220px;
+  margin: 2rem auto 3rem;
+  padding: 0 1.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(280px, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.contact-media {
+  margin: 0;
+  width: 100%;
+}
+
+.contact-media__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+.contact-card {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  background: #5a5a5a; /* ajuste para o hex exato do cinza de "Cappae" no SVG */
+  padding: 2.25rem;
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.contact-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.contact-field label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.contact-card input,
+.contact-card select,
+.contact-card textarea,
+.contact-submit {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+.contact-card input,
+.contact-card select,
+.contact-card textarea {
+  background: #ffffff;
+  color: #2b2b2b;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.contact-field input:focus,
+.contact-field select:focus,
+.contact-field textarea:focus {
+  outline: 2px solid #d4d4d4;
+  border-color: #d4d4d4;
+}
+
+.contact-submit {
+  background: #3d3d3d;
+  color: #ffffff;
+}
+
+.contact-submit:hover {
+  background: #2b2b2b;
+}
+
+@media (max-width: 860px) {
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* === Lightbox, Dialogs & Retornar ao Header === */
 .img-dialog {
   max-width: min(92vw, 1100px);
   max-height: 90vh;
@@ -474,278 +773,10 @@ body {
   color: #444444;
 }
 
-/* === Contato === */
-.contact-section {
-  display: flex;
-  justify-content: center;
-  padding: 3rem 1rem 4.5rem;
-  background: #efefef;
-  border-top: 1px solid #e0e0e0;
-}
-
-.contact-card {
-  box-sizing: border-box;
-  width: min(560px, 100%);
-  max-width: 100%;
-  min-width: 0;
-  background: #5a5a5a; /* ajuste para o hex exato do cinza de "Cappae" no SVG */
-  padding: 2.25rem;
-  border-radius: 12px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
-}
-
-.contact-form {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  min-width: 0;
-}
-
-.contact-field {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-  min-width: 0;
-}
-
-.contact-field label {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: #ffffff;
-}
-
-.contact-card input,
-.contact-card select,
-.contact-card textarea,
-.contact-submit {
-  box-sizing: border-box;
-  max-width: 100%;
-}
-
-.contact-card input,
-.contact-card select,
-.contact-card textarea {
-  background: #ffffff;
-  color: #2b2b2b;
-  border: 1px solid rgba(0, 0, 0, 0.15);
-}
-
-.contact-field input:focus,
-.contact-field select:focus,
-.contact-field textarea:focus {
-  outline: 2px solid #d4d4d4;
-  border-color: #d4d4d4;
-}
-
-.contact-submit {
-  background: #3d3d3d;
-  color: #ffffff;
-}
-
-.contact-submit:hover {
-  background: #2b2b2b;
-}
-
-
-/* === Arte + Presente === */
-.art-present-gallery {
-  max-width: 1120px;
-  margin: 0 auto 3rem;
-  padding: 0 1.5rem;
-}
-
-.art-present-sequence {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-}
-
-.art-present-card {
-  margin: 0;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: 8px;
-  overflow: hidden;
-}
-
-.art-present-card__trigger {
-  display: block;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  cursor: zoom-in;
-}
-
-.art-present-card__img {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-width: 100%;
-}
-
-
-/* === Ritmo compacto nos textos de Biografia e Histórico === */
-.editorial-card__body :is(p, pre, blockquote, div, ul, ol, li) {
-  background: transparent !important;
-  border: 0 !important;
-  border-left: 0 !important;
-  box-shadow: none !important;
-  padding: 0 !important;
-  margin: 0 0 0.45rem !important;
-  max-width: 100% !important;
-  white-space: normal !important;
-  line-height: 1.45 !important;
-  overflow-wrap: anywhere !important;
-  word-break: break-word !important;
-}
-
-.editorial-card__body :last-child {
-  margin-bottom: 0 !important;
-}
-
-/* === Retornar ao Header === */
-html {
-  scroll-behavior: smooth;
-}
-
-.back-to-top {
-  max-width: 1220px;
-  margin: 2rem auto 3rem;
-  padding: 0 1.5rem;
-  display: flex;
-  justify-content: flex-end;
-}
-
-.back-to-top__link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.4rem;
-  height: 2.4rem;
-  border: 1px solid var(--border-subtle);
-  border-radius: 6px;
-  background: var(--bg-surface);
-  color: #222222;
-  font-size: 1.15rem;
-  font-weight: 700;
-  line-height: 1;
-  text-decoration: none;
-}
-
-.back-to-top__link:hover {
-  background: #f2f3f5;
-  color: #111111;
-}
-
-/* === Contato: 75% imagem / 25% formulário === */
-.contact-layout {
-  max-width: 1220px;
-  margin: 2rem auto 3rem;
-  padding: 0 1.5rem;
-  display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(280px, 1fr);
-  gap: 2rem;
-  align-items: start;
-}
-
-.contact-media {
-  margin: 0;
-  width: 100%;
-}
-
-.contact-media__img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 6px;
-}
-
-.contact-card {
-  width: 100%;
-  min-width: 0;
-}
-
-@media (max-width: 860px) {
-  .contact-layout {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* === Biografia: 3 blocos (Bio e Prêmios lado a lado; Exposições embaixo) === */
-.bio-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2rem 2.5rem;
-  align-items: start;
-}
-
-.bio-block {
-  min-width: 0;
-}
-
-.bio-block h3 {
-  margin: 0 0 0.75rem;
-  font-size: 1rem;
-  font-weight: 700;
-}
-
-.bio-block--exposicoes {
-  grid-column: 1 / -1;
-  width: 100%;
-  max-width: 900px;
-  margin: 1.5rem auto 0;
-}
-
-.bio-exposicoes-title {
-  text-align: center;
-  margin-bottom: 1.25rem;
-}
-
-.bio-exposicoes-center {
-  width: 100%;
-}
-
-.bio-exposicoes-columns {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem 3rem;
-}
-
-.bio-exposicoes-col {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.bio-exposicoes-col li {
-  margin-bottom: 0.45rem;
-}
-
-
-.bio-block--bio {
-  justify-self: end;
-  width: 100%;
-  max-width: 450px;
-}
-
-@media (max-width: 768px) {
-  .bio-block--bio {
-    justify-self: stretch;
-    max-width: none;
-  }
-
-  .bio-exposicoes-columns {
-    gap: 0.65rem;
-  }
-}
-
 .lightbox-dialog__nav {
   display: inline-flex;
   gap: 0.5rem;
 }
-
-
 
 .lightbox-dialog__btn,
 .lightbox-dialog__close {
@@ -783,96 +814,31 @@ html {
   transform: scale(0.96);
 }
 
-.art-present-card {
-  position: relative;
-  margin: 0;
-  overflow: hidden;
+.back-to-top {
+  max-width: 1220px;
+  margin: 2rem auto 3rem;
+  padding: 0 1.5rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.back-to-top__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 1px solid var(--border-subtle);
   border-radius: 6px;
-}
-
-.art-present-card__trigger {
-  display: block;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-}
-
-.art-present-card__img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.art-present-card__toggle {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  z-index: 2;
-  width: 28px;
-  height: 28px;
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  border-radius: 999px;
-  background: rgba(24, 24, 24, 0.78);
-  color: #ffffff;
-  font-size: 0.85rem;
-  font-weight: 600;
+  background: var(--bg-surface);
+  color: #222222;
+  font-size: 1.15rem;
+  font-weight: 700;
   line-height: 1;
-  cursor: pointer;
+  text-decoration: none;
 }
 
-.art-present-card__tooltip {
-  position: absolute;
-  inset-inline: 10px;
-  bottom: 10px;
-  z-index: 2;
-  padding: 12px 14px;
-  border-radius: 6px;
-  background: rgba(20, 20, 20, 0.9);
-  color: #f5f5f5;
-  font-size: 0.875rem;
-  line-height: 1.45;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(6px);
-  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
-  pointer-events: none;
-}
-
-.art-present-card:hover .art-present-card__tooltip,
-.art-present-card:focus-within .art-present-card__tooltip,
-.art-present-card.is-open .art-present-card__tooltip {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0);
-  pointer-events: auto;
-}
-
-/* === Biografia — título de exposições === */
-.bio-exposicoes-title {
-  grid-column: 1 / -1;
-  width: 100%;
-  text-align: left;
-  margin-inline: auto;
-}
-
-
-/* Impede a seleção e cópia direta dos textos estáticos nas páginas PT/EN/ES */
-body {
-  -webkit-user-select: none;
-  -moz-user-select: none;
-  -ms-user-select: none;
-  user-select: none;
-}
-
-/* Mantém a seleção ativa em campos de formulário */
-input,
-textarea,
-select,
-[contenteditable="true"] {
-  -webkit-user-select: text;
-  -moz-user-select: text;
-  -ms-user-select: text;
-  user-select: text;
+.back-to-top__link:hover {
+  background: #f2f3f5;
+  color: #111111;
 }
