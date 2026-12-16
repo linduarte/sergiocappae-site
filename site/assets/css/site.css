@@ -6,18 +6,16 @@
   --text-muted: #555555;
 }
 
-html {
-  scroll-behavior: smooth;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
   font-family: var(--font-sans);
   color: #222222;
   background: #ffffff;
-  -webkit-user-select: none;
-  -moz-user-select: none;
-  -ms-user-select: none;
-  user-select: none;
 }
 
 /* Mantém a seleção ativa em campos de formulário */
@@ -36,8 +34,12 @@ h1, h2, h3, .section-title, .card-title {
   text-wrap: balance;
 }
 
-/* Prevenção de palavras órfãs no fim de parágrafos */
-p {
+/* Prevenção de palavras órfãs em parágrafos de leitura */
+.page-biografia .bio-content p,
+.editorial-card__body p,
+.history-entry p,
+.history-item p,
+.timeline-item p {
   text-wrap: pretty;
 }
 
@@ -879,5 +881,18 @@ p {
   .site-footer__inner {
     flex-direction: column;
     align-items: flex-start;
+  }
+}
+
+/* === Movimento Reduzido === */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .lightbox-dialog__btn,
+  .lightbox-dialog__close,
+  .art-present-card__tooltip {
+    transition: none;
   }
 }
