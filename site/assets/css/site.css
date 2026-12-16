@@ -842,3 +842,42 @@ p {
   background: #f2f3f5;
   color: #111111;
 }
+
+/* === Rodapé === */
+.site-footer {
+  border-top: 1px solid #b5b5b5;
+  background: #f7f7f7;
+  color: #222222;
+  margin-top: 2rem;
+}
+
+.site-footer__inner {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 1.35rem 1.5rem 1.85rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.site-footer__inner p {
+  margin: 0;
+}
+
+.site-footer__meta {
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 640px) {
+  .site-footer__inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
