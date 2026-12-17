@@ -1,100 +1,111 @@
 """
-Insere QR Code em banners de cartazes a partir de uma imagem de referência.
+Gera um QR Code limpo com os dados de contato e insere nos banners de cartazes.
 """
+
 from pathlib import Path
+
+try:
+    import qrcode  # type: ignore[import-not-found,import-untyped]
+except ImportError:  # pragma: no cover
+    qrcode = None  # type: ignore[assignment]
 
 from PIL import Image, ImageDraw
 
+try:
+    from qrcode.constants import ERROR_CORRECT_H, ERROR_CORRECT_M  # type: ignore[import-not-found,import-untyped]
+except ImportError:  # pragma: no cover
+    ERROR_CORRECT_H = 2
+    ERROR_CORRECT_M = 1
+
 BASE_DIR = Path(".")
-REF_IMG = BASE_DIR / "ref_qr.jpg"
-IMG_PRESENTE = BASE_DIR / "cartaz_presente.jpeg"
-IMG_BIOGRAFIA = BASE_DIR / "cartaz_biografia.jpeg"
+IMG_PRESENTE = (
+    BASE_DIR / "cartaz_presente.jpg"
+    if (BASE_DIR / "cartaz_presente.jpg").exists()
+    else BASE_DIR / "cartaz_present.jpg"
+)
+IMG_BIOGRAFIA = BASE_DIR / "cartaz_biografia.jpg"
 OUT_PRESENTE = BASE_DIR / "cartaz_presente_com_qr.jpg"
 OUT_BIOGRAFIA = BASE_DIR / "cartaz_biografia_com_qr.jpg"
 
-
-def extrair_qr_referencia(ref_path: Path) -> Image.Image:
-    """Extrai e purifica o QR Code da imagem de referência."""
-    img = Image.open(ref_path).convert("RGB")
-    w, h = img.size
-
-    # Box do QR na referência (pág 3.10)
-    # x1 ~ 32.5%, y1 ~ 36.5%, x2 ~ 67.5%, y2 ~ 62.5%
-    x1, y1 = int(w * 0.325), int(h * 0.365)
-    x2, y2 = int(w * 0.675), int(h * 0.625)
-
-    qr_crop = img.crop((x1, y1, x2, y2))
-
-    # Aumenta o contraste para garantir pureza dos módulos pretos e brancos
-    qr_crop = qr_crop.point(lambda p: 0 if p < 140 else 255)
-
-    # Adiciona quiet zone (margem branca de segurança de 12px)
-    pad = 12
-    side = qr_crop.width
-    qr_padded = Image.new("RGB", (side + 2 * pad, side + 2 * pad), "white")
-    qr_padded.paste(qr_crop, (pad, pad))
-    return qr_padded
+QR_PAYLOAD = """Sergio Cappae
+sergiocappae.art@gmail.com
+WhatsApp: +5531999417635
+site: https://scappae.art.br"""
 
 
-def processar_imagens():
-    """Processa os banners, extrai o QR da imagem de referência e o insere nos cartazes."""
-    if not REF_IMG.exists():
-        print(f"Erro: {REF_IMG.name} não encontrado na raiz!")
-        return
+def gerar_qr_limpo(
+    payload: str,
+    error_correction: int = ERROR_CORRECT_M,
+    box_size: int = 12,
+    border: int = 4,
+) -> Image.Image:
+    """Gera um QR Code de alto contraste com margem de segurança (quiet zone)."""
+    if qrcode is None:
+        raise RuntimeError(
+            "O pacote 'qrcode' não está disponível. Rode com: uv run --with qrcode --with pillow ..."
+        )
 
-    print("Extraindo QR Code da referência...")
-    qr_img = extrair_qr_referencia(REF_IMG)
+    qr = qrcode.QRCode(
+        version=None,
+        error_correction=error_correction,
+        box_size=box_size,
+        border=border,
+    )
+    qr.add_data(payload)
+    qr.make(fit=True)
+    return qr.make_image(fill_color="black", back_color="white").convert("RGB")
 
-    # --- 1. Cartaz Presente ---
+
+def colar_qr_quadrado(
+    img: Image.Image,
+    qr_img: Image.Image,
+    target_box: tuple[int, int, int, int],
+) -> None:
+    """Centraliza um QR quadrado nítido dentro da área alvo sem distorção."""
+    x1, y1, x2, y2 = target_box
+    max_side = max(1, min(x2 - x1, y2 - y1))
+    side = max(4, (max_side // 4) * 4)
+
+    qr_resized = qr_img.resize((side, side), Image.Resampling.NEAREST)
+    paste_x = x1 + ((x2 - x1) - side) // 2
+    paste_y = y1 + ((y2 - y1) - side) // 2
+
+    draw = ImageDraw.Draw(img)
+    draw.rectangle((paste_x, paste_y, paste_x + side, paste_y + side), fill="white")
+    img.paste(qr_resized, (paste_x, paste_y))
+
+
+def processar_imagens() -> None:
+    """Insere o QR code gerado nos cartazes disponíveis na raiz."""
+    qr_presente = gerar_qr_limpo(
+        QR_PAYLOAD,
+        error_correction=ERROR_CORRECT_M,
+        box_size=12,
+        border=4,
+    )
+    qr_biografia = gerar_qr_limpo(
+        QR_PAYLOAD,
+        error_correction=ERROR_CORRECT_H,
+        box_size=12,
+        border=4,
+    )
+
     if IMG_PRESENTE.exists():
         img_p = Image.open(IMG_PRESENTE).convert("RGB")
         w, h = img_p.size
-
-        # Área um pouco maior à direita, abaixo de AUTENTICIDADE
-        target_box = (int(w * 0.615), int(h * 0.215), int(w * 0.785), int(h * 0.315))
-        target_w = target_box[2] - target_box[0]
-        target_h = target_box[3] - target_box[1]
-        size = min(target_w, target_h)
-
-        # NEAREST mantém os módulos do QR nítidos, sem borrão cinza
-        qr_resized = qr_img.resize((size, size), Image.Resampling.NEAREST)
-        qr_resized = qr_resized.point(lambda p: 0 if p < 128 else 255)
-
-        draw = ImageDraw.Draw(img_p)
-        draw.rectangle(target_box, fill=(18, 18, 18))
-
-        paste_x = target_box[0] + (target_w - size) // 2
-        paste_y = target_box[1] + (target_h - size) // 2
-        img_p.paste(qr_resized, (paste_x, paste_y))
-
+        # Posicionado logo abaixo de AUTENTICIDADE na área limpa sem "CONHEÇA MAIS"
+        box_presente = (int(w * 0.630), int(h * 0.228), int(w * 0.785), int(h * 0.345))
+        colar_qr_quadrado(img_p, qr_presente, box_presente)
         img_p.save(OUT_PRESENTE, quality=98, subsampling=0)
-        print(f"✓ {OUT_PRESENTE.name} gerado com sucesso!")
+        print(f"✓ {OUT_PRESENTE.name} gerado a partir de {IMG_PRESENTE.name}!")
+    else:
+        print(f"Aviso: {IMG_PRESENTE.name} não encontrado.")
 
-    # --- 2. Cartaz Biografia ---
     if IMG_BIOGRAFIA.exists():
         img_b = Image.open(IMG_BIOGRAFIA).convert("RGB")
         w, h = img_b.size
-
-        # Coordenadas exatas do QR na biografia:
-        # x: ~4.0% a ~13.8%, y: ~47.5% a ~63.5%
-        target_box = (int(w * 0.040), int(h * 0.475), int(w * 0.138), int(h * 0.635))
-        target_w = target_box[2] - target_box[0]
-        target_h = target_box[3] - target_box[1]
-        size = min(target_w, target_h)
-
-        qr_resized = qr_img.resize((size, size), Image.Resampling.LANCZOS)
-
-        # Limpa área
-        draw = ImageDraw.Draw(img_b)
-        draw.rectangle(target_box, fill="white")
-
-        img_b.paste(
-            qr_resized,
-            (
-                target_box[0] + (target_w - size) // 2,
-                target_box[1] + (target_h - size) // 2,
-            ),
-        )
+        box_biografia = (int(w * 0.040), int(h * 0.475), int(w * 0.138), int(h * 0.635))
+        colar_qr_quadrado(img_b, qr_biografia, box_biografia)
         img_b.save(OUT_BIOGRAFIA, quality=95)
         print(f"✓ {OUT_BIOGRAFIA.name} gerado com sucesso!")
     else:
