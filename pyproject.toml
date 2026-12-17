@@ -11,6 +11,10 @@ dependencies = [
     "markdown>=3.7",
     "pyyaml>=6.0.2",
     "pytest>=8.3.3",
+    "google-api-python-client>=2.204.1",
+    "google-auth-httplib2>=0.4.4",
+    "google-auth-oauthlib>=1.6.0",
+    
 ]
 [tool.pytest.ini_options]
 pythonpath = ["."]
