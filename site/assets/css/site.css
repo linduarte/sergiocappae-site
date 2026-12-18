@@ -71,7 +71,7 @@ h1, h2, h3, .section-title, .card-title {
 .brand__logo {
   display: block;
   width: auto;
-  height: 42px; /* ou 34px, conforme a altura do seu cabeçalho */
+  height: 42px;
   max-width: none;
 }
 
@@ -120,6 +120,7 @@ h1, h2, h3, .section-title, .card-title {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
+  min-block-size: 1lh;
   font-size: 0.72rem;
   letter-spacing: 0.06em;
   color: #444444;
@@ -306,6 +307,12 @@ h1, h2, h3, .section-title, .card-title {
   gap: 1rem 3rem;
 }
 
+@supports (column-rule-width: 1px) {
+  .bio-exposicoes-columns {
+    column-rule: 1px solid color-mix(in srgb, var(--border-subtle) 85%, transparent);
+  }
+}
+
 .bio-exposicoes-col {
   list-style: none;
   margin: 0;
@@ -354,6 +361,17 @@ h1, h2, h3, .section-title, .card-title {
   display: flex;
   flex-direction: column;
   gap: 1.75rem;
+}
+
+.editorial-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@supports (column-rule-width: 1px) {
+  .editorial-grid--columns {
+    column-rule: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+  }
 }
 
 .editorial-card {
@@ -561,8 +579,8 @@ h1, h2, h3, .section-title, .card-title {
   top: 10px;
   right: 10px;
   z-index: 2;
-  width: 28px;
-  height: 28px;
+  inline-size: max(28px, 1.4rlh);
+  block-size: max(28px, 1.4rlh);
   border: 1px solid rgba(255, 255, 255, 0.45);
   border-radius: 999px;
   background: rgba(24, 24, 24, 0.78);
@@ -636,7 +654,7 @@ h1, h2, h3, .section-title, .card-title {
   width: 100%;
   max-width: 100%;
   min-width: 0;
-  background: #5a5a5a; /* ajuste para o hex exato do cinza de "Cappae" no SVG */
+  background: #5a5a5a;
   padding: 2.25rem;
   border-radius: 12px;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
@@ -662,25 +680,29 @@ h1, h2, h3, .section-title, .card-title {
   color: #ffffff;
 }
 
-.contact-card input,
-.contact-card select,
-.contact-card textarea,
-.contact-submit {
+@supports selector(:has(*)) {
+  .contact-field:has(> :is(input, textarea, select):user-invalid) {
+    border-inline-start: 3px solid #ffd27d;
+    padding-inline-start: 0.75rem;
+  }
+
+  .contact-field:has(> :is(input, textarea, select):focus-visible) label {
+    letter-spacing: 0.01em;
+  }
+}
+
+.contact-card :is(input, select, textarea, .contact-submit) {
   box-sizing: border-box;
   max-width: 100%;
 }
 
-.contact-card input,
-.contact-card select,
-.contact-card textarea {
+.contact-card :is(input, select, textarea) {
   background: #ffffff;
   color: #2b2b2b;
   border: 1px solid rgba(0, 0, 0, 0.15);
 }
 
-.contact-field input:focus,
-.contact-field select:focus,
-.contact-field textarea:focus {
+.contact-field :is(input, select, textarea):focus {
   outline: 2px solid #d4d4d4;
   border-color: #d4d4d4;
 }
