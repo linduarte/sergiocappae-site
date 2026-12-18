@@ -93,8 +93,8 @@ def processar_imagens() -> None:
     if IMG_PRESENTE.exists():
         img_p = Image.open(IMG_PRESENTE).convert("RGB")
         w, h = img_p.size
-        # Posicionado logo abaixo de AUTENTICIDADE na área limpa sem "CONHEÇA MAIS"
-        box_presente = (int(w * 0.630), int(h * 0.228), int(w * 0.785), int(h * 0.345))
+        # Mais próximo de AUTENTICIDADE e afastado do vértice da caixa "Art+"
+        box_presente = (int(w * 0.642), int(h * 0.206), int(w * 0.795), int(h * 0.316))
         colar_qr_quadrado(img_p, qr_presente, box_presente)
         img_p.save(OUT_PRESENTE, quality=98, subsampling=0)
         print(f"✓ {OUT_PRESENTE.name} gerado a partir de {IMG_PRESENTE.name}!")
