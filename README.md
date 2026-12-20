@@ -14,6 +14,7 @@ Site institucional e portfólio trilíngue (**Português**, **Inglês** e **Espa
   - QR Code integrado em formato raster (`WebP`) e vetorial (`SVG`) para importação direta dos contatos do artista em dispositivos móveis.
 - **Deploy Automatizado:**
   - Publicação contínua via **GitHub Actions** a partir da branch `main` para o ambiente `github-pages`.
+- **Metadados de compartilhamento:** descrições por página e idioma em `tools/build.py`, URLs canônicas e imagem Open Graph compartilhada em `site/assets/img/og/obras.jpg`.
 
 ## Estrutura do Projeto
 

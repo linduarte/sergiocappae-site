@@ -4,6 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ page_title }} — Sergio Cappae</title>
+  <meta name="description" content="{{ page_description }}">
+  <link rel="canonical" href="{{ canonical_url }}">
+  <link rel="alternate" hreflang="pt-BR" href="{{ hreflang_urls['pt-BR'] }}">
+  <link rel="alternate" hreflang="en" href="{{ hreflang_urls['en'] }}">
+  <link rel="alternate" hreflang="es" href="{{ hreflang_urls['es'] }}">
+  <link rel="icon" href="{{ asset_prefix }}assets/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ page_title }} — Sergio Cappae">
+  <meta property="og:description" content="{{ social_description }}">
+  <meta property="og:url" content="{{ canonical_url }}">
+  <meta property="og:image" content="https://scappae.art.br/assets/img/og/obras.jpg">
   <link rel="stylesheet" href="{{ asset_prefix }}assets/css/site.css">
   <script src="{{ asset_prefix }}assets/js/site.js" defer></script>
 </head>
@@ -35,17 +47,13 @@
          <a href="{{ lang_prefix }}contato/index.html" class="nav-contact-link">{{ ui.nav_contact }}</a>
       </nav>
 
-      <div class="lang-switch" aria-label="{{ ui.lang_label }}">
-            <a href="{{ lang_urls.pt }}" data-lang-choice="pt" {% if lang == 'pt' %}aria-current="true"{% endif %} aria-label="Português">
-              <img src="{{ asset_prefix }}assets/svg/flag-br.svg" alt="" width="22" height="15" aria-hidden="true">
-            </a>
-            <a href="{{ lang_urls.en }}" data-lang-choice="en" {% if lang == 'en' %}aria-current="true"{% endif %} aria-label="English">
-              <img src="{{ asset_prefix }}assets/svg/flag-us.svg" alt="" width="22" height="15" aria-hidden="true">
-            </a>
-            <a href="{{ lang_urls.es }}" data-lang-choice="es" {% if lang == 'es' %}aria-current="true"{% endif %} aria-label="Español">
-              <img src="{{ asset_prefix }}assets/svg/flag-es.svg" alt="" width="22" height="15" aria-hidden="true">
-            </a>
-      </div>
+      <nav class="lang-switch" aria-label="{{ ui.lang_label }}">
+        <a href="{{ lang_urls.pt }}" data-lang-choice="pt" lang="pt-BR" {% if lang == 'pt' %}aria-current="page"{% endif %} aria-label="Português">PT</a>
+        <span aria-hidden="true">/</span>
+        <a href="{{ lang_urls.en }}" data-lang-choice="en" lang="en" {% if lang == 'en' %}aria-current="page"{% endif %} aria-label="English">EN</a>
+        <span aria-hidden="true">/</span>
+        <a href="{{ lang_urls.es }}" data-lang-choice="es" lang="es" {% if lang == 'es' %}aria-current="page"{% endif %} aria-label="Español">ES</a>
+      </nav>
     </div>
 
     <div id="mobile-nav-popover" popover class="mobile-drawer">

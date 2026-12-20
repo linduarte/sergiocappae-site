@@ -26,6 +26,33 @@ SITE_DIR = ROOT_DIR / "site"
 PROJECT_ROOT = ROOT_DIR
 TEMPLATES_DIR = ROOT_DIR / "templates"
 
+PAGE_DESCRIPTIONS: dict[LangCode, dict[str, str]] = {
+    "pt": {
+        "index": "Acervo de Sergio Cappae: obras, biografia, exposições e projetos de arte.",
+        "obras": "Acervo de Sergio Cappae: obras, biografia, exposições e projetos de arte.",
+        "biografia": "Conheça a trajetória de vida e a formação artística de Sergio Cappae.",
+        "historico": "Explore a cronologia, exposições e registros históricos de Sergio Cappae.",
+        "arte-presente": "Conheça o projeto Arte + Presente de Sergio Cappae.",
+        "contato": "Entre em contato sobre o acervo, as obras e as exposições de Sergio Cappae.",
+    },
+    "en": {
+        "index": "Sergio Cappae's archive: artworks, biography, exhibitions, and art projects.",
+        "obras": "Explore the artworks in Sergio Cappae's archive.",
+        "biografia": "Discover Sergio Cappae's life and artistic background.",
+        "historico": "Explore Sergio Cappae's chronology, exhibitions, and historical records.",
+        "arte-presente": "Discover Sergio Cappae's Art + Present project.",
+        "contato": "Get in touch about Sergio Cappae's archive, artworks, and exhibitions.",
+    },
+    "es": {
+        "index": "Archivo de Sergio Cappae: obras, biografía, exposiciones y proyectos de arte.",
+        "obras": "Explore las obras del archivo de Sergio Cappae.",
+        "biografia": "Conozca la vida y la formación artística de Sergio Cappae.",
+        "historico": "Explore la cronología, exposiciones y registros históricos de Sergio Cappae.",
+        "arte-presente": "Conozca el proyecto Arte + Presente de Sergio Cappae.",
+        "contato": "Contacte sobre el archivo, las obras y las exposiciones de Sergio Cappae.",
+    },
+}
+
 UI_STRINGS: dict[LangCode, dict[str, str]] = {
     "pt": {
         "lang_html": "pt-BR",
@@ -295,6 +322,8 @@ def _build_page_context(
 ) -> dict[str, object]:
     """Build the template context for one generated page."""
     root_prefix, asset_prefix, lang_prefix = prefixes_for(lang, subpath)
+    description = PAGE_DESCRIPTIONS[lang]["index" if page_id == "landing" else page_id]
+    page_path = subpath.removesuffix("index.html")
     context: dict[str, object] = {
         "lang": lang,
         "lang_html": ui["lang_html"],
@@ -303,6 +332,21 @@ def _build_page_context(
         "asset_prefix": asset_prefix,
         "lang_prefix": lang_prefix,
         "lang_urls": build_lang_switcher(lang, subpath),
+        "hreflang_urls": {
+            "pt-BR": f"https://scappae.art.br/{page_path}",
+            "en": f"https://scappae.art.br/en/{page_path}",
+            "es": f"https://scappae.art.br/es/{page_path}",
+        },
+        "canonical_url": (
+            f"https://scappae.art.br/{'' if lang == 'pt' else lang + '/'}"
+            f"{page_path}"
+        ),
+        "page_description": description,
+        "social_description": (
+            "Conheça o acervo artístico de Sergio Cappae."
+            if lang == "pt" and page_id == "obras"
+            else description
+        ),
         "ui": ui,
     }
 
