@@ -1,4 +1,5 @@
 """Test the head elements of generated HTML pages."""
+import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
 from shutil import copyfile
@@ -148,6 +149,40 @@ class ContactFormParser(HTMLParser):
             self.in_privacy = False
         elif tag == "form" and self.in_form:
             self.in_form = False
+
+
+def test_sitemap_lists_indexable_canonical_pages(tmp_path: Path, monkeypatch) -> None:
+    """Verify the sitemap follows the generated pages and excludes 404s."""
+    monkeypatch.setattr(build, "SITE_DIR", tmp_path)
+    pages = build.build_site()
+    canonical_urls = set()
+    for page in pages:
+        head = HeadParser()
+        head.feed(page.read_text(encoding="utf-8"))
+        if any(
+            tag == "meta" and attrs.get("name") == "robots" and attrs.get("content") == "noindex"
+            for tag, attrs in head.tags
+        ):
+            continue
+        canonical_urls.update(
+            attrs["href"]
+            for tag, attrs in head.tags
+            if tag == "link" and attrs.get("rel") == "canonical"
+        )
+
+    sitemap = ET.parse(tmp_path / "sitemap.xml").getroot()
+    namespace = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+    assert sitemap.tag == f"{namespace}urlset"
+    locations = [url.findtext(f"{namespace}loc") for url in sitemap.findall(f"{namespace}url")]
+    assert len(locations) == len(set(locations))
+    assert set(locations) == canonical_urls
+    assert len(locations) == 18
+
+
+def test_robots_txt_advertises_sitemap() -> None:
+    assert (build.SITE_DIR / "robots.txt").read_text(encoding="utf-8") == (
+        "User-agent: *\nAllow: /\n\nSitemap: https://scappae.art.br/sitemap.xml\n"
+    )
 
 
 def test_generated_page_heads(tmp_path: Path, monkeypatch) -> None:

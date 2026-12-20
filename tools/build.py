@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Literal
 from urllib.parse import quote
@@ -380,6 +381,12 @@ def output_path_for(lang: LangCode, subpath: str) -> Path:
     return base / subpath
 
 
+def canonical_url_for(lang: LangCode, subpath: str) -> str:
+    """Return the canonical URL of a generated page."""
+    page_path = subpath.removesuffix("index.html")
+    return f"https://scappae.art.br/{'' if lang == 'pt' else lang + '/'}{page_path}"
+
+
 def _build_page_context(
     lang: LangCode,
     subpath: str,
@@ -408,10 +415,7 @@ def _build_page_context(
             "en": f"https://scappae.art.br/en/{page_path}",
             "es": f"https://scappae.art.br/es/{page_path}",
         },
-        "canonical_url": (
-            f"https://scappae.art.br/{'' if lang == 'pt' else lang + '/'}"
-            f"{page_path}"
-        ),
+        "canonical_url": canonical_url_for(lang, subpath),
         "page_description": description,
         "social_description": (
             "Conheça o acervo artístico de Sergio Cappae."
@@ -494,7 +498,7 @@ def build_site(
     toml_path: Path = DEFAULT_TOML_PATH,
     require_all_translations: bool = True,
 ) -> list[Path]:
-    """Load the archive data and generate the multilingual static site."""
+    """Generate the site and sitemap, returning the HTML page paths."""
     if not TEMPLATES_DIR.is_dir():
         raise FileNotFoundError(f"Pasta de templates não encontrada: {TEMPLATES_DIR}")
 
@@ -511,6 +515,7 @@ def build_site(
     grouped = group_by_section(items)
 
     generated_files: list[Path] = []
+    sitemap = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
     pages: list[tuple[str, str, str]] = [
         ("landing.html", "index", "index.html"),
         ("biografia.html", "biografia", "biografia/index.html"),
@@ -530,7 +535,14 @@ def build_site(
             out_file.parent.mkdir(parents=True, exist_ok=True)
             out_file.write_text(rendered, encoding="utf-8")
             generated_files.append(out_file)
+            if page_id != "404":
+                url = ET.SubElement(sitemap, "url")
+                ET.SubElement(url, "loc").text = canonical_url_for(lang, subpath)
 
+    ET.indent(sitemap)
+    ET.ElementTree(sitemap).write(
+        SITE_DIR / "sitemap.xml", encoding="utf-8", xml_declaration=True
+    )
     return generated_files
 
 
