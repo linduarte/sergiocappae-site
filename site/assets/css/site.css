@@ -1,9 +1,20 @@
 /* === Base, Variáveis & Tipografia === */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 :root {
   --font-sans: "Corbel", "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --bg-surface: #ffffff;
   --border-subtle: #d8d8d8;
   --text-muted: #555555;
+}
+
+html {
+  color-scheme: light;
+  text-size-adjust: 100%;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -13,9 +24,33 @@
 }
 
 body {
+  min-width: 320px;
+  margin: 0;
   font-family: var(--font-sans);
   color: #222222;
   background: #ffffff;
+  line-height: 1.5;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  min-block-size: 44px;
+  min-inline-size: 44px;
 }
 
 :focus-visible {
@@ -24,7 +59,7 @@ body {
 }
 
 .skip-link {
-  position: absolute;
+  position: fixed;
   z-index: 1000;
   inset-block-start: 0.5rem;
   inset-inline-start: 0.5rem;
@@ -1109,13 +1144,12 @@ h1, h2, h3, .section-title, .card-title {
 
 /* === Movimento Reduzido === */
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  .lightbox-dialog__btn,
-  .lightbox-dialog__close,
-  .art-present-card__tooltip {
-    transition: none;
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
