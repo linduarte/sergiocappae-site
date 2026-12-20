@@ -1,6 +1,7 @@
 """Test the head elements of generated HTML pages."""
 from html.parser import HTMLParser
 from pathlib import Path
+from shutil import copyfile
 from urllib.parse import urlparse
 
 from PIL import Image
@@ -25,6 +26,49 @@ class HeadParser(HTMLParser):
     def handle_endtag(self, tag: str) -> None:
         if tag == "head":
             self.in_head = False
+
+
+class LandingParser(HTMLParser):
+    """Collect the key visible content and image alt text from a homepage."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.main_id: str | None = None
+        self.headings: list[str] = []
+        self.paragraphs: list[str] = []
+        self.links: list[tuple[str, str | None]] = []
+        self.images: list[tuple[str | None, str | None]] = []
+        self._active_tag: str | None = None
+        self._active_parts: list[str] = []
+        self._active_href: str | None = None
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        attributes = dict(attrs)
+        if tag == "main":
+            self.main_id = attributes.get("id")
+        elif tag == "img":
+            self.images.append((attributes.get("class"), attributes.get("alt")))
+        elif tag in {"h1", "p", "a"}:
+            self._active_tag = tag
+            self._active_parts = []
+            self._active_href = attributes.get("href")
+
+    def handle_data(self, data: str) -> None:
+        if self._active_tag:
+            self._active_parts.append(data)
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag != self._active_tag:
+            return
+        text = " ".join("".join(self._active_parts).split())
+        if tag == "h1":
+            self.headings.append(text)
+        elif tag == "p":
+            self.paragraphs.append(text)
+        else:
+            self.links.append((text, self._active_href))
+        self._active_tag = None
+        self._active_href = None
 
 
 def test_generated_page_heads(tmp_path: Path, monkeypatch) -> None:
@@ -110,3 +154,47 @@ def test_generated_page_heads(tmp_path: Path, monkeypatch) -> None:
     with Image.open(asset_dir / "assets" / "img" / "og" / "obras.jpg") as image:
         assert image.format == "JPEG"
         assert image.size == (1200, 630)
+
+
+def test_homepage_has_visible_identity_and_descriptive_image(
+    tmp_path: Path, monkeypatch
+) -> None:
+    """Verify each localized homepage identifies the artist and artwork."""
+    source_image = build.SITE_DIR / "assets" / "img" / "biografia" / "pag 00.webp"
+    monkeypatch.setattr(build, "SITE_DIR", tmp_path)
+    fallback_image = tmp_path / "assets" / "img" / "biografia" / "pag 00.webp"
+    fallback_image.parent.mkdir(parents=True)
+    copyfile(source_image, fallback_image)
+    build.build_site()
+
+    homepages = {
+        "pt": (
+            "Artista plástico, designer e pesquisador que vive e trabalha em Belo Horizonte, Brasil.",
+            "Conheça as obras",
+            "Retrato de Sergio Cappae ao lado de obras de sua autoria.",
+            "obras/index.html",
+        ),
+        "en": (
+            "Visual artist, designer, and researcher living and working in Belo Horizonte, Brazil.",
+            "Explore the artworks",
+            "Portrait of Sergio Cappae alongside artworks by the artist.",
+            "./obras/index.html",
+        ),
+        "es": (
+            "Artista visual, diseñador e investigador que vive y trabaja en Belo Horizonte, Brasil.",
+            "Conozca las obras",
+            "Retrato de Sergio Cappae junto a obras de su autoría.",
+            "./obras/index.html",
+        ),
+    }
+
+    for lang, (intro, cta, image_alt, works_url) in homepages.items():
+        homepage = tmp_path / ("" if lang == "pt" else lang) / "index.html"
+        parser = LandingParser()
+        parser.feed(homepage.read_text(encoding="utf-8"))
+
+        assert parser.main_id == "main-content"
+        assert parser.headings == ["Sergio Cappae"]
+        assert intro in parser.paragraphs
+        assert (cta, works_url) in parser.links
+        assert ("landing-hero__img", image_alt) in parser.images

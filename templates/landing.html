@@ -1,13 +1,25 @@
 {% extends "base.html" %}
 
 {% block content %}
-<section class="landing-showcase">
+<section class="landing-hero" aria-labelledby="home-title">
+  <div class="landing-hero__content">
+    <p class="landing-hero__eyebrow">{{ ui.home_eyebrow }}</p>
+    <h1 id="home-title">Sergio Cappae</h1>
+    <p class="landing-hero__intro">{{ ui.home_intro }}</p>
+    <a class="landing-hero__link" href="{{ lang_prefix }}obras/index.html">
+      {{ ui.home_cta }}
+    </a>
+  </div>
+
   {% if landing_item %}
-    <figure class="landing-showcase__figure">
+    <figure class="landing-hero__figure">
       <img
         src="{{ root_prefix }}{{ landing_item.rel_url_from_site }}"
-        alt="Sergio Cappae — {{ landing_item.filename }}"
-        class="landing-showcase__img"
+        alt="{{ ui.home_image_alt }}"
+        class="landing-hero__img"
+        width="2200"
+        height="967"
+        fetchpriority="high"
         loading="eager"
       >
     </figure>

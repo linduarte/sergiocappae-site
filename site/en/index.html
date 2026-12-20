@@ -6,6 +6,9 @@
   <title>Home — Sergio Cappae</title>
   <meta name="description" content="Sergio Cappae&#39;s archive: artworks, biography, exhibitions, and art projects.">
   <link rel="canonical" href="https://scappae.art.br/en/">
+  <link rel="alternate" hreflang="pt-BR" href="https://scappae.art.br/">
+  <link rel="alternate" hreflang="en" href="https://scappae.art.br/en/">
+  <link rel="alternate" hreflang="es" href="https://scappae.art.br/es/">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#ffffff">
   <meta property="og:type" content="website">
@@ -63,15 +66,27 @@
     </div>
   </header>
 
-  <main class="site-main">
+  <main id="main-content" class="site-main">
     
-<section class="landing-showcase">
+<section class="landing-hero" aria-labelledby="home-title">
+  <div class="landing-hero__content">
+    <p class="landing-hero__eyebrow">Art collection</p>
+    <h1 id="home-title">Sergio Cappae</h1>
+    <p class="landing-hero__intro">Visual artist, designer, and researcher living and working in Belo Horizonte, Brazil.</p>
+    <a class="landing-hero__link" href="./obras/index.html">
+      Explore the artworks
+    </a>
+  </div>
+
   
-    <figure class="landing-showcase__figure">
+    <figure class="landing-hero__figure">
       <img
         src="../assets/img/biografia/pag%2000.webp"
-        alt="Sergio Cappae — pag 00.webp"
-        class="landing-showcase__img"
+        alt="Portrait of Sergio Cappae alongside artworks by the artist."
+        class="landing-hero__img"
+        width="2200"
+        height="967"
+        fetchpriority="high"
         loading="eager"
       >
     </figure>
