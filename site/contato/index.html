@@ -99,12 +99,24 @@
       >
         <input type="hidden" name="lang" value="pt">
 
+        <div class="contact-honeypot" aria-hidden="true">
+          <label for="contact-website">Website</label>
+          <input
+            id="contact-website"
+            name="website"
+            type="text"
+            tabindex="-1"
+            autocomplete="off"
+          >
+        </div>
+
         <div class="contact-field">
           <label for="contact-name">Nome</label>
           <input
             id="contact-name"
             name="name"
             type="text"
+            autocomplete="name"
             required
             placeholder="Seu nome completo"
           >
@@ -116,6 +128,8 @@
             id="contact-email"
             name="email"
             type="email"
+            autocomplete="email"
+            inputmode="email"
             required
             placeholder="seu@email.com"
           >
@@ -127,6 +141,8 @@
             id="contact-whatsapp"
             name="whatsapp"
             type="tel"
+            autocomplete="tel"
+            inputmode="tel"
             placeholder="+55 (00) 99999-9999"
           >
         </div>
@@ -146,18 +162,27 @@
           <textarea
             id="contact-message"
             name="message"
-            rows="5"
+            rows="7"
+            minlength="10"
             required
             placeholder="Conte-nos sobre seu interesse..."
           ></textarea>
         </div>
+
+        <p class="contact-privacy">Seus dados de contato e sua mensagem serão encaminhados pelo Google Apps Script para responder à sua solicitação.</p>
 
         <button type="submit" class="contact-submit">
           Enviar mensagem
         </button>
 
         <p
-          id="contact-feedback"
+          id="contact-error"
+          class="contact-feedback"
+          role="alert"
+          hidden
+        ></p>
+        <p
+          id="contact-status"
           class="contact-feedback"
           role="status"
           aria-live="polite"
@@ -171,29 +196,53 @@
 <script>
   (() => {
     const form = document.getElementById('contact-form');
-    const feedback = document.getElementById('contact-feedback');
-    if (!form || !feedback) return;
+    const errorMessage = document.getElementById('contact-error');
+    const statusMessage = document.getElementById('contact-status');
+    if (!form || !errorMessage || !statusMessage) return;
 
     const submitBtn = form.querySelector('button[type="submit"]');
+    const honeypot = form.querySelector('#contact-website');
     const originalBtnText = submitBtn ? submitBtn.textContent.trim() : '';
     const msgSending = "Enviando mensagem...";
-    const msgSuccess = "Mensagem enviada com sucesso! Em breve entraremos em contato.";
+    const msgSuccess = "Mensagem enviada. O recebimento n\u00e3o pode ser confirmado por esta p\u00e1gina; caso n\u00e3o receba retorno, tente novamente.";
     const msgError = "N\u00e3o foi poss\u00edvel enviar no momento. Tente novamente em instantes.";
 
-    function showFeedback(text, state) {
-      feedback.hidden = false;
-      feedback.textContent = text;
-      feedback.dataset.state = state;
+    function clearMessages() {
+      errorMessage.hidden = true;
+      errorMessage.textContent = '';
+      statusMessage.hidden = true;
+      statusMessage.textContent = '';
+      form.removeAttribute('aria-describedby');
+    }
+
+    function showError(text) {
+      errorMessage.hidden = false;
+      errorMessage.textContent = text;
+      form.setAttribute('aria-describedby', 'contact-error');
+    }
+
+    function showStatus(text, state) {
+      statusMessage.hidden = false;
+      statusMessage.textContent = text;
+      statusMessage.dataset.state = state;
     }
 
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
+      clearMessages();
+
+      if (honeypot && honeypot.value.trim()) {
+        showError(msgError);
+        return;
+      }
 
       if (submitBtn) {
         submitBtn.disabled = true;
         submitBtn.textContent = msgSending;
+        submitBtn.setAttribute('aria-busy', 'true');
       }
-      showFeedback(msgSending, 'sending');
+      form.setAttribute('aria-busy', 'true');
+      showStatus(msgSending, 'sending');
 
       try {
         const payload = new URLSearchParams(new FormData(form));
@@ -203,15 +252,19 @@
           body: payload,
         });
 
-        showFeedback(msgSuccess, 'success');
+        showStatus(msgSuccess, 'success');
         form.reset();
       } catch (error) {
-        showFeedback(msgError, 'error');
+        statusMessage.hidden = true;
+        statusMessage.textContent = '';
+        showError(msgError);
       } finally {
         if (submitBtn) {
           submitBtn.disabled = false;
           submitBtn.textContent = originalBtnText;
+          submitBtn.removeAttribute('aria-busy');
         }
+        form.removeAttribute('aria-busy');
       }
     });
   })();

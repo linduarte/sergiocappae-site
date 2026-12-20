@@ -875,6 +875,48 @@ h1, h2, h3, .section-title, .card-title {
   background: #2b2b2b;
 }
 
+.contact-submit[aria-busy="true"] {
+  cursor: progress;
+  opacity: 0.75;
+}
+
+.contact-honeypot {
+  position: absolute;
+  inset-inline-start: -10000px;
+}
+
+.contact-feedback {
+  margin: 0;
+  padding: 0.75rem;
+  border-radius: 4px;
+}
+
+.contact-feedback[hidden] {
+  display: none;
+}
+
+#contact-error {
+  color: #7f1d1d;
+  background: #fff0f0;
+}
+
+#contact-status[data-state="sending"] {
+  color: #ffffff;
+  background: #3d3d3d;
+}
+
+#contact-status[data-state="success"] {
+  color: #14532d;
+  background: #e8f5e9;
+}
+
+.contact-privacy {
+  margin: 0;
+  color: #ffffff;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
 @media (max-width: 860px) {
   .contact-layout {
     grid-template-columns: 1fr;

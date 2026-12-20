@@ -95,6 +95,52 @@ class WorksGalleryParser(HTMLParser):
             self.in_gallery = False
 
 
+class ContactFormParser(HTMLParser):
+    """Collect contact-form controls, labels, and status text."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.in_form = False
+        self.controls: dict[str, dict[str, str | None]] = {}
+        self.labels: set[str] = set()
+        self.error_attrs: dict[str, str | None] = {}
+        self.privacy_parts: list[str] = []
+        self.in_privacy = False
+        self.has_privacy_notice = False
+        self.active_label: str | None = None
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        attributes = dict(attrs)
+        if tag == "form" and attributes.get("id") == "contact-form":
+            self.in_form = True
+        elif self.in_form and tag in {"input", "select", "textarea"}:
+            control_id = attributes.get("id")
+            if control_id:
+                self.controls[control_id] = attributes
+        elif self.in_form and tag == "label":
+            self.active_label = attributes.get("for")
+        elif self.in_form and tag == "p":
+            if attributes.get("id") == "contact-error":
+                self.error_attrs = attributes
+            self.in_privacy = "contact-privacy" in (
+                attributes.get("class") or ""
+            ).split()
+            self.has_privacy_notice |= self.in_privacy
+
+    def handle_data(self, data: str) -> None:
+        if self.in_privacy:
+            self.privacy_parts.append(data)
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "label" and self.active_label:
+            self.labels.add(self.active_label)
+            self.active_label = None
+        elif tag == "p":
+            self.in_privacy = False
+        elif tag == "form" and self.in_form:
+            self.in_form = False
+
+
 def test_generated_page_heads(tmp_path: Path, monkeypatch) -> None:
     """Verify generated pages include the required head metadata and assets."""
     asset_dir = build.SITE_DIR
@@ -303,3 +349,43 @@ def test_works_gallery_preserves_full_artwork_and_image_metadata(
 
             with Image.open(thumb_path) as thumbnail:
                 assert (int(image["width"]), int(image["height"])) == thumbnail.size
+
+
+def test_contact_form_has_accessible_fields_and_submission_feedback(
+    tmp_path: Path, monkeypatch
+) -> None:
+    """Verify localized contact forms expose usable fields and clear status feedback."""
+    monkeypatch.setattr(build, "SITE_DIR", tmp_path)
+    build.build_site()
+
+    for lang in ("pt", "en", "es"):
+        page = tmp_path / ("" if lang == "pt" else lang) / "contato" / "index.html"
+        rendered = page.read_text(encoding="utf-8")
+        parser = ContactFormParser()
+        parser.feed(rendered)
+
+        assert parser.labels >= {
+            "contact-name",
+            "contact-email",
+            "contact-whatsapp",
+            "contact-interest",
+            "contact-message",
+        }
+        assert parser.controls["contact-name"]["autocomplete"] == "name"
+        assert parser.controls["contact-email"]["autocomplete"] == "email"
+        assert parser.controls["contact-email"]["inputmode"] == "email"
+        assert parser.controls["contact-whatsapp"]["autocomplete"] == "tel"
+        assert parser.controls["contact-whatsapp"]["inputmode"] == "tel"
+        assert parser.controls["contact-message"]["rows"] == "7"
+        assert parser.controls["contact-message"]["minlength"] == "10"
+        assert parser.controls["contact-website"]["autocomplete"] == "off"
+        assert parser.controls["contact-website"]["tabindex"] == "-1"
+        assert parser.error_attrs["role"] == "alert"
+        assert parser.has_privacy_notice
+        assert build.UI_STRINGS[lang]["contact_privacy_notice"] in " ".join(
+            parser.privacy_parts
+        )
+        assert 'role="status"' in rendered
+        assert 'aria-live="polite"' in rendered
+        assert "form.setAttribute('aria-describedby', 'contact-error')" in rendered
+        assert "submitBtn.setAttribute('aria-busy', 'true')" in rendered
