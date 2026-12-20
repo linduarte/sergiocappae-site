@@ -1,12 +1,14 @@
 {% extends "base.html" %}
 
 {% block content %}
-<section class="page-head">
+<header class="section-header">
+  <p class="eyebrow">{{ ui.section_eyebrow }}</p>
   <h1>{{ page_title }}</h1>
-  <p class="page-head__lead">{{ ui.contact_lead }}</p>
-</section>
+  <p class="section-intro">{{ ui.contact_lead }}</p>
+</header>
 
-<section class="contact-section" aria-label="{{ page_title }}">
+<section class="contact-section" aria-labelledby="contact-section-title">
+  <h2 id="contact-section-title" class="sr-only">{{ ui.contact_section_title }}</h2>
   <div class="contact-layout">
     <figure class="contact-media">
       <img

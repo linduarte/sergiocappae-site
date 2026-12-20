@@ -2,12 +2,13 @@
 
 {% block content %}
 
-<section class="section-header">
+<header class="section-header">
+  <p class="eyebrow">{{ ui.section_eyebrow }}</p>
   <h1>{{ page_title }}</h1>
-  <p>{{ ui.history_lead }}</p>
-</section>
+  <p class="section-intro">{{ ui.history_lead }}</p>
+</header>
 
-<div class="editorial-list">
+<section class="editorial-list" aria-label="{{ ui.history_content_label }}">
   {% for entry in entries %}
     <article class="editorial-card">
       <div class="editorial-card__media">
@@ -29,7 +30,7 @@
       {% include "_editorial_body.html" %}
     </article>
   {% endfor %}
-</div>
+</section>
 <div class="back-to-top">
   <a href="#top" class="back-to-top__link" aria-label="Header">↑</a>
 </div>

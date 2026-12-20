@@ -198,3 +198,38 @@ def test_homepage_has_visible_identity_and_descriptive_image(
         assert intro in parser.paragraphs
         assert (cta, works_url) in parser.links
         assert ("landing-hero__img", image_alt) in parser.images
+
+
+def test_internal_pages_use_consistent_semantic_structure(
+    tmp_path: Path, monkeypatch
+) -> None:
+    """Verify internal pages share a semantic shell and heading hierarchy."""
+    monkeypatch.setattr(build, "SITE_DIR", tmp_path)
+    pages = build.build_site()
+
+    for page in pages:
+        relative = page.relative_to(tmp_path).as_posix()
+        parts = relative.split("/")
+        if parts[0] in {"en", "es"}:
+            parts = parts[1:]
+        if parts == ["index.html"]:
+            continue
+
+        rendered = page.read_text(encoding="utf-8")
+        assert '<main id="main-content" class="site-main page-shell">' in rendered
+        assert '<header class="section-header">' in rendered
+        assert 'class="eyebrow"' in rendered
+        assert 'class="section-intro"' in rendered
+        assert rendered.count("<h1") == 1
+
+        section = parts[0]
+        if section == "obras":
+            assert 'aria-labelledby="gallery-title"' in rendered
+            assert 'id="gallery-title" class="sr-only"' in rendered
+        elif section == "arte-presente":
+            assert 'aria-labelledby="art-present-gallery-title"' in rendered
+        elif section == "contato":
+            assert 'aria-labelledby="contact-section-title"' in rendered
+        elif section == "biografia":
+            assert "<h3" not in rendered
+            assert rendered.count("<h2") >= 3

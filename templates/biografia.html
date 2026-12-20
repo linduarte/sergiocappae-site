@@ -1,12 +1,13 @@
 {% extends "base.html" %}
 
 {% block content %}
-<section class="section-header">
+<header class="section-header">
+  <p class="eyebrow">{{ ui.section_eyebrow }}</p>
   <h1>{{ ui.bio_title }}</h1>
-  <p>{{ ui.bio_lead }}</p>
-</section>
+  <p class="section-intro">{{ ui.bio_lead }}</p>
+</header>
 
-<div class="editorial-list">
+<section class="editorial-list" aria-label="{{ ui.bio_content_label }}">
   {% for entry in entries %}
     <article class="editorial-card">
       <div class="editorial-card__media">
@@ -105,10 +106,11 @@
       <div class="editorial-card__body">
         <div class="bio-grid">
           <section class="bio-block bio-block--bio">
+            {% if ns_bio.items %}
+              <h2>{{ ui.bio_path_heading }}</h2>
+            {% endif %}
             {% for bio_item in ns_bio.items %}
-              {% if loop.first %}
-                <h3>{{ bio_item }}</h3>
-              {% else %}
+              {% if not (loop.first and bio_item|lower in ['biografia', 'biografía', 'biography']) %}
                 <p>{{ bio_item }}</p>
               {% endif %}
             {% endfor %}
@@ -116,7 +118,7 @@
 
           <section class="bio-block bio-block--premios">
             {% if ns_premios.heading %}
-              <h3>{{ ns_premios.heading }}</h3>
+              <h2>{{ ns_premios.heading }}</h2>
             {% endif %}
             {% for premio_item in ns_premios.items %}
               <p>{{ premio_item }}</p>
@@ -125,7 +127,7 @@
 
           <section class="bio-block bio-block--exposicoes">
             {% if ns_exp.heading %}
-              <h3 class="bio-exposicoes-title">{{ ns_exp.heading }}</h3>
+              <h2 class="bio-exposicoes-title">{{ ns_exp.heading }}</h2>
             {% endif %}
 
             {% if ns_exp.items %}
@@ -150,7 +152,7 @@
       </div>
     </article>
   {% endfor %}
-</div>
+</section>
 
 <div class="back-to-top">
   <a href="#top" class="back-to-top__link" aria-label="Header">↑</a>
