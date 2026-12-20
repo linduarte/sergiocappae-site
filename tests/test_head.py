@@ -2,7 +2,7 @@
 from html.parser import HTMLParser
 from pathlib import Path
 from shutil import copyfile
-from urllib.parse import urlparse
+from urllib.parse import unquote, urlparse
 
 from PIL import Image
 
@@ -69,6 +69,30 @@ class LandingParser(HTMLParser):
             self.links.append((text, self._active_href))
         self._active_tag = None
         self._active_href = None
+
+
+class WorksGalleryParser(HTMLParser):
+    """Collect artwork image and lightbox metadata from the works gallery."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.in_gallery = False
+        self.images: list[dict[str, str | None]] = []
+        self.triggers: list[dict[str, str | None]] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        attributes = dict(attrs)
+        classes = set((attributes.get("class") or "").split())
+        if tag == "section" and "works-gallery" in classes:
+            self.in_gallery = True
+        elif self.in_gallery and tag == "img" and "works-card__img" in classes:
+            self.images.append(attributes)
+        elif self.in_gallery and tag == "button" and "works-card__trigger" in classes:
+            self.triggers.append(attributes)
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "section" and self.in_gallery:
+            self.in_gallery = False
 
 
 def test_generated_page_heads(tmp_path: Path, monkeypatch) -> None:
@@ -233,3 +257,49 @@ def test_internal_pages_use_consistent_semantic_structure(
         elif section == "biografia":
             assert "<h3" not in rendered
             assert rendered.count("<h2") >= 3
+
+
+def test_works_gallery_preserves_full_artwork_and_image_metadata(
+    tmp_path: Path, monkeypatch
+) -> None:
+    """Verify localized gallery thumbnails are uncropped and lightbox-backed."""
+    monkeypatch.setattr(build, "SITE_DIR", tmp_path)
+    build.build_site()
+
+    alt_prefixes = {
+        "pt": "Obra de Sergio Cappae, página ",
+        "en": "Artwork by Sergio Cappae, page ",
+        "es": "Obra de Sergio Cappae, página ",
+    }
+
+    for lang in ("pt", "en", "es"):
+        page = tmp_path / ("" if lang == "pt" else lang) / "obras" / "index.html"
+        parser = WorksGalleryParser()
+        parser.feed(page.read_text(encoding="utf-8"))
+
+        assert parser.images
+        assert len(parser.images) == len(parser.triggers)
+        for index, (image, trigger) in enumerate(
+            zip(parser.images, parser.triggers, strict=True)
+        ):
+            assert image["alt"].startswith(alt_prefixes[lang])
+            assert image["width"] and int(image["width"]) > 0
+            assert image["height"] and int(image["height"]) > 0
+            assert image["decoding"] == "async"
+            assert image["loading"] == ("eager" if index == 0 else "lazy")
+
+            filename = unquote(image["src"].rsplit("/", 1)[-1])
+            thumb_path = (
+                build.PROJECT_ROOT / "site" / "assets" / "img" / "obras" / "thumbs" / filename
+            )
+            full_path = (
+                build.PROJECT_ROOT / "site" / "assets" / "img" / "obras" / "full" / filename
+            )
+            assert thumb_path.is_file()
+            assert full_path.is_file()
+            assert unquote(trigger["data-img-src"]).endswith(
+                f"assets/img/obras/full/{filename}"
+            )
+
+            with Image.open(thumb_path) as thumbnail:
+                assert (int(image["width"]), int(image["height"])) == thumbnail.size

@@ -8,6 +8,7 @@ from typing import Literal
 from urllib.parse import quote
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
+from PIL import Image
 
 from tools.load_acervo import (
     DEFAULT_TOML_PATH,
@@ -83,6 +84,7 @@ UI_STRINGS: dict[LangCode, dict[str, str]] = {
         "section_eyebrow": "Acervo",
         "works_lead": "Uma seleção de trabalhos de Sergio Cappae.",
         "works_gallery_title": "Galeria de obras",
+        "work_alt_prefix": "Obra de Sergio Cappae, página",
         "art_present_lead": "Conheça o projeto Arte + Presente de Sergio Cappae.",
         "art_present_gallery_title": "Galeria Arte + Presente",
         "contact_section_title": "Formulário de contato",
@@ -138,6 +140,7 @@ UI_STRINGS: dict[LangCode, dict[str, str]] = {
         "section_eyebrow": "Archive",
         "works_lead": "A selection of works by Sergio Cappae.",
         "works_gallery_title": "Artwork gallery",
+        "work_alt_prefix": "Artwork by Sergio Cappae, page",
         "art_present_lead": "Discover Sergio Cappae's Art + Present project.",
         "art_present_gallery_title": "Art + Present gallery",
         "contact_section_title": "Contact form",
@@ -193,6 +196,7 @@ UI_STRINGS: dict[LangCode, dict[str, str]] = {
         "section_eyebrow": "Archivo",
         "works_lead": "Una selección de obras de Sergio Cappae.",
         "works_gallery_title": "Galería de obras",
+        "work_alt_prefix": "Obra de Sergio Cappae, página",
         "art_present_lead": "Conozca el proyecto Arte + Presente de Sergio Cappae.",
         "art_present_gallery_title": "Galería Arte + Presente",
         "contact_section_title": "Formulario de contacto",
@@ -282,7 +286,7 @@ def load_arte_presente_gallery(
     return items
 
 
-def load_obras_gallery() -> list[dict[str, str]]:
+def load_obras_gallery(lang: LangCode = "pt") -> list[dict[str, str | int]]:
     """Load artwork thumbnails and full-size image metadata for the gallery."""
     thumbs_dir = PROJECT_ROOT / "site" / "assets" / "img" / "obras" / "thumbs"
     full_dir = PROJECT_ROOT / "site" / "assets" / "img" / "obras" / "full"
@@ -296,12 +300,18 @@ def load_obras_gallery() -> list[dict[str, str]]:
             continue
         if not (full_dir / thumb.name).is_file():
             continue
+        with Image.open(thumb) as image:
+            width, height = image.size
         encoded = quote(thumb.name)
+        page_number = re.sub(r"^pag\s*", "", thumb.stem, flags=re.IGNORECASE).strip()
         items.append(
             {
                 "thumb_url": f"assets/img/obras/thumbs/{encoded}",
                 "full_url": f"assets/img/obras/full/{encoded}",
                 "caption": thumb.stem,
+                "alt": f"{UI_STRINGS[lang]['work_alt_prefix']} {page_number}",
+                "width": width,
+                "height": height,
             }
         )
     return items
@@ -417,7 +427,7 @@ def _build_page_context(
     elif page_id == "obras":
         context["page_title"] = ui["nav_works"]
         context["works_lead"] = ui.get("works_lead", "")
-        context["works"] = load_obras_gallery()
+        context["works"] = load_obras_gallery(lang)
 
     elif page_id == "contato":
         context["page_title"] = ui["nav_contact"]

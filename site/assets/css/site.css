@@ -644,26 +644,21 @@ h1, h2, h3, .section-title, .card-title {
 }
 
 .works-sequence {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 2rem);
 }
 
 .works-card {
+  min-width: 0;
   margin: 0;
-  width: fit-content;
-  max-width: 100%;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: 8px;
-  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
 }
 
 .works-card__trigger {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
   width: 100%;
   padding: 0;
   border: 0;
@@ -673,9 +668,30 @@ h1, h2, h3, .section-title, .card-title {
 
 .works-card__img {
   display: block;
-  width: auto;
-  max-width: 100%;
+  width: 100%;
   height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+  background: #f7f7f7;
+  transition: opacity 180ms ease;
+}
+
+.works-card__trigger:hover .works-card__img,
+.works-card__trigger:focus-visible .works-card__img {
+  opacity: 0.78;
+}
+
+@media (max-width: 760px) {
+  .works-sequence {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .works-sequence {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* === Arte + Presente === */
