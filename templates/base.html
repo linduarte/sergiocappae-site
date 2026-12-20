@@ -20,9 +20,10 @@
   <script src="{{ asset_prefix }}assets/js/site.js" defer></script>
 </head>
   <body class="page-{{ page_id }}" data-lang="{{ lang }}" data-page-id="{{ page_id }}">
+  <a class="skip-link" href="#main-content">{{ ui.skip_to_content }}</a>
   <header class="site-header" data-site-nav>
     <div class="site-header__inner">
-      <a class="brand" href="{{ lang_prefix }}index.html" aria-label="Sergio Cappae">
+      <a class="brand" href="{{ lang_prefix }}index.html" aria-label="Sergio Cappae" {% if page_id == 'index' %}aria-current="page"{% endif %}>
         <img
           src="{{ asset_prefix }}assets/svg/logo-sergiocappae.svg"
           alt="Sergio Cappae"
@@ -33,21 +34,25 @@
       <button
         type="button"
         class="nav-toggle"
-        popovertarget="mobile-nav-popover"
-        aria-label="{{ ui.open_menu }}"
+        aria-controls="mobile-nav"
+        aria-expanded="false"
+        data-open-label="{{ ui.open_menu }}"
+        data-close-label="{{ ui.close_menu }}"
       >
-        ☰
+        <span class="nav-toggle__icon" aria-hidden="true">☰</span>
+        <span class="sr-only">{{ ui.open_menu }}</span>
       </button>
 
       <nav class="site-nav site-nav--desktop" aria-label="{{ ui.nav_label }}">
-         <a href="{{ lang_prefix }}biografia/index.html" {% if page_id == 'biografia' %}aria-current="page"{% endif %}>{{ ui.nav_bio }}</a>
-         <a href="{{ lang_prefix }}historico/index.html" {% if page_id == 'historico' %}aria-current="page"{% endif %}>{{ ui.nav_history }}</a>
-         <a href="{{ lang_prefix }}obras/index.html" {% if page_id == 'obras' %}aria-current="page"{% endif %}>{{ ui.nav_works }}</a>
-         <a href="{{ lang_prefix }}arte-presente/index.html" {% if page_id == 'arte-presente' %}aria-current="page"{% endif %}>{{ ui.nav_art_present }}</a>
-         <a href="{{ lang_prefix }}contato/index.html" class="nav-contact-link">{{ ui.nav_contact }}</a>
+        <a href="{{ lang_prefix }}biografia/index.html" {% if page_id == 'biografia' %}aria-current="page"{% endif %}>{{ ui.nav_bio }}</a>
+        <a href="{{ lang_prefix }}historico/index.html" {% if page_id == 'historico' %}aria-current="page"{% endif %}>{{ ui.nav_history }}</a>
+        <a href="{{ lang_prefix }}obras/index.html" {% if page_id == 'obras' %}aria-current="page"{% endif %}>{{ ui.nav_works }}</a>
+        <a href="{{ lang_prefix }}arte-presente/index.html" {% if page_id == 'arte-presente' %}aria-current="page"{% endif %}>{{ ui.nav_art_present }}</a>
+        <a href="{{ lang_prefix }}contato/index.html" class="nav-contact-link" {% if page_id == 'contato' %}aria-current="page"{% endif %}>{{ ui.nav_contact }}</a>
       </nav>
 
       <nav class="lang-switch" aria-label="{{ ui.lang_label }}">
+        <span class="lang-switch__label">{{ ui.lang_label }}</span>
         <a href="{{ lang_urls.pt }}" data-lang-choice="pt" lang="pt-BR" {% if lang == 'pt' %}aria-current="page"{% endif %} aria-label="Português">PT</a>
         <span aria-hidden="true">/</span>
         <a href="{{ lang_urls.en }}" data-lang-choice="en" lang="en" {% if lang == 'en' %}aria-current="page"{% endif %} aria-label="English">EN</a>
@@ -56,14 +61,13 @@
       </nav>
     </div>
 
-    <div id="mobile-nav-popover" popover class="mobile-drawer">
-      <nav class="site-nav site-nav--drawer" aria-label="{{ ui.nav_label }}">
-        <a href="{{ lang_prefix }}biografia/index.html" ...>{{ ui.nav_bio }}</a>
-        <a href="{{ lang_prefix }}historico/index.html" ...>{{ ui.nav_history }}</a>
-        <a href="{{ lang_prefix }}obras/index.html" ...>{{ ui.nav_works }}</a>
-        <a href="{{ lang_prefix }}arte-presente/index.html" ...>{{ ui.nav_art_present }}</a>
-        <a href="{{ lang_prefix }}contato/index.html" class="nav-contact-link">{{ ui.nav_contact }}</a>nav>
-    </div>
+    <nav id="mobile-nav" class="mobile-drawer site-nav--drawer" hidden aria-label="{{ ui.nav_label }}">
+      <a href="{{ lang_prefix }}biografia/index.html" {% if page_id == 'biografia' %}aria-current="page"{% endif %}>{{ ui.nav_bio }}</a>
+      <a href="{{ lang_prefix }}historico/index.html" {% if page_id == 'historico' %}aria-current="page"{% endif %}>{{ ui.nav_history }}</a>
+      <a href="{{ lang_prefix }}obras/index.html" {% if page_id == 'obras' %}aria-current="page"{% endif %}>{{ ui.nav_works }}</a>
+      <a href="{{ lang_prefix }}arte-presente/index.html" {% if page_id == 'arte-presente' %}aria-current="page"{% endif %}>{{ ui.nav_art_present }}</a>
+      <a href="{{ lang_prefix }}contato/index.html" class="nav-contact-link" {% if page_id == 'contato' %}aria-current="page"{% endif %}>{{ ui.nav_contact }}</a>
+    </nav>
   </header>
 
   <main id="main-content" class="site-main">
@@ -126,6 +130,6 @@
     </div>
   </footer>
 
-  <script src="{{ asset_prefix }}assets/js/site.js" defer></script>
+
 </body>
 </html>

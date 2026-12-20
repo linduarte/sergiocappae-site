@@ -20,9 +20,10 @@
   <script src="../../assets/js/site.js" defer></script>
 </head>
   <body class="page-arte-presente" data-lang="en" data-page-id="arte-presente">
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header" data-site-nav>
     <div class="site-header__inner">
-      <a class="brand" href="../index.html" aria-label="Sergio Cappae">
+      <a class="brand" href="../index.html" aria-label="Sergio Cappae" >
         <img
           src="../../assets/svg/logo-sergiocappae.svg"
           alt="Sergio Cappae"
@@ -33,21 +34,25 @@
       <button
         type="button"
         class="nav-toggle"
-        popovertarget="mobile-nav-popover"
-        aria-label="Open menu"
+        aria-controls="mobile-nav"
+        aria-expanded="false"
+        data-open-label="Open menu"
+        data-close-label="Close menu"
       >
-        ☰
+        <span class="nav-toggle__icon" aria-hidden="true">☰</span>
+        <span class="sr-only">Open menu</span>
       </button>
 
       <nav class="site-nav site-nav--desktop" aria-label="Primary navigation">
-         <a href="../biografia/index.html" >Biography</a>
-         <a href="../historico/index.html" >History</a>
-         <a href="../obras/index.html" >Works</a>
-         <a href="../arte-presente/index.html" aria-current="page">Art + Present</a>
-         <a href="../contato/index.html" class="nav-contact-link">Contact</a>
+        <a href="../biografia/index.html" >Biography</a>
+        <a href="../historico/index.html" >History</a>
+        <a href="../obras/index.html" >Works</a>
+        <a href="../arte-presente/index.html" aria-current="page">Art + Present</a>
+        <a href="../contato/index.html" class="nav-contact-link" >Contact</a>
       </nav>
 
       <nav class="lang-switch" aria-label="Language">
+        <span class="lang-switch__label">Language</span>
         <a href="../../arte-presente/index.html" data-lang-choice="pt" lang="pt-BR"  aria-label="Português">PT</a>
         <span aria-hidden="true">/</span>
         <a href="index.html" data-lang-choice="en" lang="en" aria-current="page" aria-label="English">EN</a>
@@ -56,14 +61,13 @@
       </nav>
     </div>
 
-    <div id="mobile-nav-popover" popover class="mobile-drawer">
-      <nav class="site-nav site-nav--drawer" aria-label="Primary navigation">
-        <a href="../biografia/index.html" ...>Biography</a>
-        <a href="../historico/index.html" ...>History</a>
-        <a href="../obras/index.html" ...>Works</a>
-        <a href="../arte-presente/index.html" ...>Art + Present</a>
-        <a href="../contato/index.html" class="nav-contact-link">Contact</a>nav>
-    </div>
+    <nav id="mobile-nav" class="mobile-drawer site-nav--drawer" hidden aria-label="Primary navigation">
+      <a href="../biografia/index.html" >Biography</a>
+      <a href="../historico/index.html" >History</a>
+      <a href="../obras/index.html" >Works</a>
+      <a href="../arte-presente/index.html" aria-current="page">Art + Present</a>
+      <a href="../contato/index.html" class="nav-contact-link" >Contact</a>
+    </nav>
   </header>
 
   <main id="main-content" class="site-main">
@@ -350,6 +354,6 @@
     </div>
   </footer>
 
-  <script src="../../assets/js/site.js" defer></script>
+
 </body>
 </html>

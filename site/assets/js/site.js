@@ -76,15 +76,49 @@
 
   const contactDialog = document.getElementById("contact-dialog");
   const contactClose = document.getElementById("contact-close");
-  const mobilePopover = document.getElementById("mobile-nav-popover");
+  const mobileNavToggle = document.querySelector(".nav-toggle");
+  const mobileNav = document.getElementById("mobile-nav");
+  let closeMobileNav = () => {};
+
+  if (mobileNavToggle && mobileNav) {
+    const toggleLabel = mobileNavToggle.querySelector(".sr-only");
+    const openLabel = mobileNavToggle.dataset.openLabel || "";
+    const closeLabel = mobileNavToggle.dataset.closeLabel || "";
+
+    function setMobileNavOpen(isOpen) {
+      mobileNavToggle.setAttribute("aria-expanded", String(isOpen));
+      mobileNav.hidden = !isOpen;
+      if (toggleLabel) {
+        toggleLabel.textContent = isOpen ? closeLabel : openLabel;
+      }
+    }
+
+    closeMobileNav = () => setMobileNavOpen(false);
+    setMobileNavOpen(false);
+
+    mobileNavToggle.addEventListener("click", () => {
+      const isOpen = mobileNavToggle.getAttribute("aria-expanded") === "true";
+      setMobileNavOpen(!isOpen);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (
+        event.key === "Escape" &&
+        mobileNavToggle.getAttribute("aria-expanded") === "true"
+      ) {
+        closeMobileNav();
+        mobileNavToggle.focus();
+      }
+    });
+
+    mobileNav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", closeMobileNav);
+    });
+  }
 
   document.querySelectorAll("[data-open-contact]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      if (mobilePopover && typeof mobilePopover.hidePopover === "function") {
-        try {
-          mobilePopover.hidePopover();
-        } catch (_) {}
-      }
+      closeMobileNav();
       if (contactDialog && typeof contactDialog.showModal === "function") {
         contactDialog.showModal();
       }
@@ -121,9 +155,14 @@ document.addEventListener("click", (event) => {
 
   (() => {
     const STORAGE_KEY = "scappae_lang";
-    const currentLang = JSON.parse(String.raw`{{ lang | tojson }}`);
-    const pageId = JSON.parse(String.raw`{{ page_id | tojson }}`);
-    const langUrls = JSON.parse(String.raw`{{ lang_urls | tojson }}`);
+    const currentLang = document.body.dataset.lang;
+    const pageId = document.body.dataset.pageId;
+    const langUrls = Object.fromEntries(
+      Array.from(document.querySelectorAll("[data-lang-choice]"), (link) => [
+        link.dataset.langChoice,
+        link.getAttribute("href"),
+      ]),
+    );
 
     document.querySelectorAll("[data-lang-choice]").forEach((link) => {
       link.addEventListener("click", () => {
