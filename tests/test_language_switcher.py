@@ -169,7 +169,7 @@ def test_navigation_accessibility_on_all_pages(
             current_links = [
                 attrs for attrs in links if attrs.get("aria-current") == "page"
             ]
-            if current_page:
+            if current_page and current_page != "404":
                 assert len(current_links) == 1
                 assert current_links[0]["href"].endswith(
                     f"{current_page}/index.html"

@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ page_title }} — Sergio Cappae</title>
-  <meta name="description" content="{{ page_description }}">
+  <meta name="description" content="{{ page_description }}">{% if page_id == '404' %}
+  <meta name="robots" content="noindex">{% endif %}
   <link rel="canonical" href="{{ canonical_url }}">
   <link rel="alternate" hreflang="pt-BR" href="{{ hreflang_urls['pt-BR'] }}">
   <link rel="alternate" hreflang="en" href="{{ hreflang_urls['en'] }}">
@@ -72,7 +73,7 @@
 
   <main id="main-content" class="site-main{% if page_id != 'index' %} page-shell{% endif %}">
     {% block content %}{% endblock %}
-  </main>{% if page_id != 'index' %}
+  </main>{% if page_id not in ('index', '404') %}
 
   <dialog id="contact-dialog" class="contact-dialog">
     <div class="lightbox-dialog__bar">

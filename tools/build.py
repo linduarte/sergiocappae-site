@@ -67,6 +67,9 @@ UI_STRINGS: dict[LangCode, dict[str, str]] = {
         "home_intro": "Artista plástico, designer e pesquisador que vive e trabalha em Belo Horizonte, Brasil.",
         "home_cta": "Conheça as obras",
         "home_image_alt": "Retrato de Sergio Cappae ao lado de obras de sua autoria.",
+        "not_found_title": "Página não encontrada",
+        "not_found_lead": "A página que você procura não existe ou foi movida.",
+        "not_found_home": "Voltar ao início",
         "nav_bio": "Biografia",
         "nav_history": "Histórico",
         "nav_works": "Obras",
@@ -124,6 +127,9 @@ UI_STRINGS: dict[LangCode, dict[str, str]] = {
         "home_intro": "Visual artist, designer, and researcher living and working in Belo Horizonte, Brazil.",
         "home_cta": "Explore the artworks",
         "home_image_alt": "Portrait of Sergio Cappae alongside artworks by the artist.",
+        "not_found_title": "Page not found",
+        "not_found_lead": "The page you are looking for does not exist or has moved.",
+        "not_found_home": "Return to home",
         "nav_bio": "Biography",
         "nav_history": "History",
         "nav_works": "Works",
@@ -181,6 +187,9 @@ UI_STRINGS: dict[LangCode, dict[str, str]] = {
         "home_intro": "Artista visual, diseñador e investigador que vive y trabaja en Belo Horizonte, Brasil.",
         "home_cta": "Conozca las obras",
         "home_image_alt": "Retrato de Sergio Cappae junto a obras de su autoría.",
+        "not_found_title": "Página no encontrada",
+        "not_found_lead": "La página que buscas no existe o ha sido trasladada.",
+        "not_found_home": "Volver al inicio",
         "nav_bio": "Biografía",
         "nav_history": "Historial",
         "nav_works": "Obra",
@@ -380,7 +389,11 @@ def _build_page_context(
 ) -> dict[str, object]:
     """Build the template context for one generated page."""
     root_prefix, asset_prefix, lang_prefix = prefixes_for(lang, subpath)
-    description = PAGE_DESCRIPTIONS[lang]["index" if page_id == "landing" else page_id]
+    description = (
+        ui["not_found_lead"]
+        if page_id == "404"
+        else PAGE_DESCRIPTIONS[lang]["index" if page_id == "landing" else page_id]
+    )
     page_path = subpath.removesuffix("index.html")
     context: dict[str, object] = {
         "lang": lang,
@@ -408,7 +421,16 @@ def _build_page_context(
         "ui": ui,
     }
 
-    if page_id in ("index", "landing"):
+    if page_id == "404":
+        context.update(
+            page_title=ui["not_found_title"],
+            root_prefix="/",
+            asset_prefix="/",
+            lang_prefix="/" if lang == "pt" else f"/{lang}/",
+            lang_urls={"pt": "/404.html", "en": "/en/404.html", "es": "/es/404.html"},
+        )
+
+    elif page_id in ("index", "landing"):
         context["page_title"] = ui["nav_home"]
         landing_items = grouped["landing"]
         if landing_items:
@@ -496,6 +518,7 @@ def build_site(
         ("obras.html", "obras", "obras/index.html"),
         ("arte_presente.html", "arte-presente", "arte-presente/index.html"),
         ("contato.html", "contato", "contato/index.html"),
+        ("404.html", "404", "404.html"),
     ]
 
     for lang in ("pt", "en", "es"):

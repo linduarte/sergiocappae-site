@@ -15,6 +15,7 @@ Site institucional e portfólio trilíngue (**Português**, **Inglês** e **Espa
 - **Deploy Automatizado:**
   - Publicação contínua via **GitHub Actions** a partir da branch `main` para o ambiente `github-pages`.
 - **Metadados de compartilhamento:** descrições por página e idioma em `tools/build.py`, URLs canônicas e imagem Open Graph compartilhada em `site/assets/img/og/obras.jpg`.
+- **Página 404:** o GitHub Pages serve a página em português para endereços inexistentes; o seletor de idioma oferece versões em inglês e espanhol.
 
 ## Estrutura do Projeto
 

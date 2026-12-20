@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block content %}
+<header class="section-header">
+  <p class="eyebrow">404</p>
+  <h1>{{ page_title }}</h1>
+  <p class="section-intro">{{ ui.not_found_lead }}</p>
+  <a class="landing-hero__link" href="{{ lang_prefix }}index.html">{{ ui.not_found_home }}</a>
+</header>
+{% endblock %}

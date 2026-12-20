@@ -2,7 +2,7 @@
 from html.parser import HTMLParser
 from pathlib import Path
 from shutil import copyfile
-from urllib.parse import unquote, urlparse
+from urllib.parse import unquote, urljoin, urlparse
 
 from PIL import Image
 
@@ -16,8 +16,11 @@ class HeadParser(HTMLParser):
         super().__init__()
         self.in_head = False
         self.tags: list[tuple[str, dict[str, str | None]]] = []
+        self.scripts: list[tuple[dict[str, str | None], bool]] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag == "script":
+            self.scripts.append((dict(attrs), self.in_head))
         if tag == "head":
             self.in_head = True
         elif self.in_head:
@@ -153,7 +156,7 @@ def test_generated_page_heads(tmp_path: Path, monkeypatch) -> None:
     monkeypatch.setattr(build, "SITE_DIR", tmp_path)
     pages = build.build_site()
 
-    assert len(pages) == 18
+    assert len(pages) == 21
     for page in pages:
         head = HeadParser()
         head.feed(page.read_text(encoding="utf-8"))
@@ -174,7 +177,20 @@ def test_generated_page_heads(tmp_path: Path, monkeypatch) -> None:
         page_path = page_file.removesuffix("index.html")
         canonical = f"https://scappae.art.br/{relative}"
 
+        site_scripts = [
+            (attrs, in_head)
+            for attrs, in_head in head.scripts
+            if urlparse(urljoin(canonical, attrs.get("src") or ""))._replace(
+                query="", fragment=""
+            ).geturl() == "https://scappae.art.br/assets/js/site.js"
+        ]
+        assert len(site_scripts) == 1
+        assert site_scripts[0][1]
+        assert "defer" in site_scripts[0][0]
+
         assert meta["description"]
+        if page.name == "404.html":
+            assert meta["robots"] == "noindex"
         assert links["canonical"] == canonical == meta["og:url"]
         alternates = {
             attrs.get("hreflang"): attrs.get("href")
@@ -193,7 +209,8 @@ def test_generated_page_heads(tmp_path: Path, monkeypatch) -> None:
         assert meta["og:image"] == "https://scappae.art.br/assets/img/og/obras.jpg"
         assert (asset_dir / urlparse(meta["og:image"]).path.lstrip("/")).is_file()
         assert links["icon"] is not None
-        assert (asset_dir / page.relative_to(tmp_path).parent / links["icon"]).is_file()
+        icon_path = urlparse(urljoin(canonical, links["icon"])).path.lstrip("/")
+        assert (asset_dir / icon_path).is_file()
 
     obras = HeadParser()
     obras.feed((tmp_path / "obras" / "index.html").read_text(encoding="utf-8"))
@@ -230,6 +247,46 @@ def test_generated_page_heads(tmp_path: Path, monkeypatch) -> None:
     with Image.open(asset_dir / "assets" / "img" / "og" / "obras.jpg") as image:
         assert image.format == "JPEG"
         assert image.size == (1200, 630)
+
+
+def test_not_found_pages_work_at_nested_missing_urls(tmp_path: Path, monkeypatch) -> None:
+    """Keep 404 navigation and assets valid regardless of the requested URL."""
+    asset_dir = build.SITE_DIR
+    monkeypatch.setattr(build, "SITE_DIR", tmp_path)
+    build.build_site()
+
+    class LocalResources(HTMLParser):
+        def __init__(self) -> None:
+            super().__init__()
+            self.urls: list[str] = []
+
+        def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+            for name, value in attrs:
+                if name in {"href", "src"} and value and not value.startswith(("#", "https://")):
+                    self.urls.append(value)
+
+    for lang in ("pt", "en", "es"):
+        page = tmp_path / ("" if lang == "pt" else lang) / "404.html"
+        rendered = page.read_text(encoding="utf-8")
+        landing = LandingParser()
+        landing.feed(rendered)
+        assert landing.headings == [build.UI_STRINGS[lang]["not_found_title"]]
+        assert build.UI_STRINGS[lang]["not_found_lead"] in landing.paragraphs
+        prefix = "/" if lang == "pt" else f"/{lang}/"
+        assert (build.UI_STRINGS[lang]["not_found_home"], f"{prefix}index.html") in landing.links
+
+        resources = LocalResources()
+        resources.feed(rendered)
+        assert "/assets/css/site.css" in resources.urls
+        assert "/assets/js/site.js" in resources.urls
+        assert {"/404.html", "/en/404.html", "/es/404.html"} <= set(resources.urls)
+        for url in resources.urls:
+            assert url.startswith("/") and not url.startswith("//")
+            assert urljoin("https://scappae.art.br/missing/deep/page", url) == (
+                f"https://scappae.art.br{url}"
+            )
+            target = url.lstrip("/")
+            assert (tmp_path / target).is_file() or (asset_dir / target).is_file()
 
 
 def test_homepage_has_visible_identity_and_descriptive_image(
