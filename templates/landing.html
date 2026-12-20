@@ -2,15 +2,6 @@
 
 {% block content %}
 <section class="landing-hero" aria-labelledby="home-title">
-  <div class="landing-hero__content">
-    <p class="landing-hero__eyebrow">{{ ui.home_eyebrow }}</p>
-    <h1 id="home-title">Sergio Cappae</h1>
-    <p class="landing-hero__intro">{{ ui.home_intro }}</p>
-    <a class="landing-hero__link" href="{{ lang_prefix }}obras/index.html">
-      {{ ui.home_cta }}
-    </a>
-  </div>
-
   {% if landing_item %}
     <figure class="landing-hero__figure">
       <img
@@ -20,9 +11,19 @@
         width="2200"
         height="967"
         fetchpriority="high"
+        decoding="async"
         loading="eager"
       >
     </figure>
   {% endif %}
+
+  <div class="landing-hero__content">
+    <p class="landing-hero__eyebrow">{{ ui.home_eyebrow }}</p>
+    <h1 id="home-title">Sergio Cappae</h1>
+    <p class="landing-hero__intro">{{ ui.home_intro }}</p>
+    <a class="landing-hero__link" href="{{ lang_prefix }}obras/index.html">
+      {{ ui.home_cta }}
+    </a>
+  </div>
 </section>
 {% endblock %}

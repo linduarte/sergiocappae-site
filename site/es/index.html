@@ -73,15 +73,6 @@
   <main id="main-content" class="site-main">
     
 <section class="landing-hero" aria-labelledby="home-title">
-  <div class="landing-hero__content">
-    <p class="landing-hero__eyebrow">Colección artística</p>
-    <h1 id="home-title">Sergio Cappae</h1>
-    <p class="landing-hero__intro">Artista visual, diseñador e investigador que vive y trabaja en Belo Horizonte, Brasil.</p>
-    <a class="landing-hero__link" href="./obras/index.html">
-      Conozca las obras
-    </a>
-  </div>
-
   
     <figure class="landing-hero__figure">
       <img
@@ -91,60 +82,23 @@
         width="2200"
         height="967"
         fetchpriority="high"
+        decoding="async"
         loading="eager"
       >
     </figure>
   
+
+  <div class="landing-hero__content">
+    <p class="landing-hero__eyebrow">Colección artística</p>
+    <h1 id="home-title">Sergio Cappae</h1>
+    <p class="landing-hero__intro">Artista visual, diseñador e investigador que vive y trabaja en Belo Horizonte, Brasil.</p>
+    <a class="landing-hero__link" href="./obras/index.html">
+      Conozca las obras
+    </a>
+  </div>
 </section>
 
   </main>
-
-  <dialog id="contact-dialog" class="contact-dialog">
-    <div class="lightbox-dialog__bar">
-      <strong>Contacto — Sergio Cappae</strong>
-      <button type="button" id="contact-close" class="lightbox-dialog__close" aria-label="Cerrar visor">
-        <img src="../assets/svg/icon-close.svg" alt="" width="16" height="16" aria-hidden="true">
-      </button>
-    </div>
-    <p class="contact-dialog__text">Consultas sobre el archivo, obra y exposiciones.</p>
-    <p class="contact-dialog__domain">scappae.art.br</p>
-  </dialog>
-
-  <dialog id="lightbox-dialog" class="lightbox-dialog">
-  <div class="lightbox-dialog__bar">
-    <div class="lightbox-dialog__nav">
-      <button
-        type="button"
-        id="lightbox-prev"
-        class="lightbox-dialog__btn"
-        aria-label="Obra anterior"
-      >
-        ←
-      </button>
-      <button
-        type="button"
-        id="lightbox-next"
-        class="lightbox-dialog__btn"
-        aria-label="Próxima obra"
-      >
-        →
-      </button>
-    </div>
-    <button
-      type="button"
-      id="lightbox-close"
-      class="lightbox-dialog__close"
-      aria-label="Fechar"
-    >
-      ×
-    </button>
-  </div>
-
-  <figure class="lightbox-dialog__figure">
-    <img id="lightbox-img" src="" alt="">
-    <figcaption id="lightbox-caption"></figcaption>
-  </figure>
-  </dialog>
 
   <footer class="site-footer">
     <div class="site-footer__inner">

@@ -72,7 +72,7 @@
 
   <main id="main-content" class="site-main{% if page_id != 'index' %} page-shell{% endif %}">
     {% block content %}{% endblock %}
-  </main>
+  </main>{% if page_id != 'index' %}
 
   <dialog id="contact-dialog" class="contact-dialog">
     <div class="lightbox-dialog__bar">
@@ -119,7 +119,7 @@
     <img id="lightbox-img" src="" alt="">
     <figcaption id="lightbox-caption"></figcaption>
   </figure>
-  </dialog>
+  </dialog>{% endif %}
 
   <footer class="site-footer">
     <div class="site-footer__inner">

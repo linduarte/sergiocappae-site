@@ -38,6 +38,8 @@ class LandingParser(HTMLParser):
         self.paragraphs: list[str] = []
         self.links: list[tuple[str, str | None]] = []
         self.images: list[tuple[str | None, str | None]] = []
+        self.hero_image: dict[str, str | None] = {}
+        self.dialog_ids: list[str | None] = []
         self._active_tag: str | None = None
         self._active_parts: list[str] = []
         self._active_href: str | None = None
@@ -48,6 +50,10 @@ class LandingParser(HTMLParser):
             self.main_id = attributes.get("id")
         elif tag == "img":
             self.images.append((attributes.get("class"), attributes.get("alt")))
+            if attributes.get("class") == "landing-hero__img":
+                self.hero_image = attributes
+        elif tag == "dialog":
+            self.dialog_ids.append(attributes.get("id"))
         elif tag in {"h1", "p", "a"}:
             self._active_tag = tag
             self._active_parts = []
@@ -261,13 +267,25 @@ def test_homepage_has_visible_identity_and_descriptive_image(
     for lang, (intro, cta, image_alt, works_url) in homepages.items():
         homepage = tmp_path / ("" if lang == "pt" else lang) / "index.html"
         parser = LandingParser()
-        parser.feed(homepage.read_text(encoding="utf-8"))
+        rendered = homepage.read_text(encoding="utf-8")
+        parser.feed(rendered)
 
         assert parser.main_id == "main-content"
         assert parser.headings == ["Sergio Cappae"]
         assert intro in parser.paragraphs
         assert (cta, works_url) in parser.links
         assert ("landing-hero__img", image_alt) in parser.images
+        assert parser.hero_image["decoding"] == "async"
+        assert parser.hero_image["fetchpriority"] == "high"
+        assert rendered.index('class="landing-hero__figure"') < rendered.index(
+            'class="landing-hero__content"'
+        )
+        assert not parser.dialog_ids
+
+        works_page = tmp_path / ("" if lang == "pt" else lang) / "obras" / "index.html"
+        works = LandingParser()
+        works.feed(works_page.read_text(encoding="utf-8"))
+        assert works.dialog_ids == ["contact-dialog", "lightbox-dialog"]
 
 
 def test_internal_pages_use_consistent_semantic_structure(
