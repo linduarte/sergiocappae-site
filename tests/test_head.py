@@ -337,19 +337,19 @@ def test_homepage_has_visible_identity_and_descriptive_image(
 
     homepages = {
         "pt": (
-            "Artista plástico, designer e pesquisador que vive e trabalha em Belo Horizonte, Brasil.",
+            "Artista plástico e designer que vive e trabalha em Belo Horizonte, Brasil.",
             "Conheça as obras",
             "Retrato de Sergio Cappae ao lado de obras de sua autoria.",
             "obras/index.html",
         ),
         "en": (
-            "Visual artist, designer, and researcher living and working in Belo Horizonte, Brazil.",
+            "Visual artist and designer living and working in Belo Horizonte, Brazil.",
             "Explore the artworks",
             "Portrait of Sergio Cappae alongside artworks by the artist.",
             "./obras/index.html",
         ),
         "es": (
-            "Artista visual, diseñador e investigador que vive y trabaja en Belo Horizonte, Brasil.",
+            "Artista visual y diseñador que vive y trabaja en Belo Horizonte, Brasil.",
             "Conozca las obras",
             "Retrato de Sergio Cappae junto a obras de su autoría.",
             "./obras/index.html",
