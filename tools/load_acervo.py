@@ -23,6 +23,15 @@ SectionName = Literal[
     "landing", "biografia", "historico", "arte-presente", "obras", "outros"
 ]
 LangCode = Literal["pt", "en", "es"]
+LANG_CODES: tuple[LangCode, ...] = ("pt", "en", "es")
+PAGE_DESCRIPTION_IDS = (
+    "index",
+    "obras",
+    "biografia",
+    "historico",
+    "arte-presente",
+    "contato",
+)
 
 
 def _normalize_raw_path(raw_file_value: str) -> str:
@@ -230,6 +239,42 @@ def load_acervo(
         items.append(item)
 
     return items
+
+
+def load_page_descriptions(
+    toml_path: Path = DEFAULT_TOML_PATH,
+) -> dict[LangCode, dict[str, str]]:
+    """Load and validate page descriptions from the acervo TOML file."""
+    if not toml_path.is_file():
+        raise FileNotFoundError(f"Ficheiro TOML não encontrado: {toml_path}")
+
+    with toml_path.open("rb") as fh:
+        data = tomllib.load(fh)
+
+    raw_descriptions = data.get("page_descriptions")
+    if not isinstance(raw_descriptions, dict):
+        raise ValueError("O ficheiro TOML deve conter [page_descriptions.<idioma>].")
+
+    descriptions: dict[LangCode, dict[str, str]] = {}
+    for lang in LANG_CODES:
+        raw_language = raw_descriptions.get(lang)
+        if not isinstance(raw_language, dict):
+            raise ValueError(
+                f"O ficheiro TOML deve conter [page_descriptions.{lang}]."
+            )
+
+        language_descriptions: dict[str, str] = {}
+        for page_id in PAGE_DESCRIPTION_IDS:
+            description = raw_language.get(page_id)
+            if not isinstance(description, str) or not description.strip():
+                raise ValueError(
+                    f"Descrição ausente ou inválida: "
+                    f"[page_descriptions.{lang}].{page_id}."
+                )
+            language_descriptions[page_id] = description.strip()
+        descriptions[lang] = language_descriptions
+
+    return descriptions
 
 
 def group_by_section(items: list[AcervoItem]) -> dict[SectionName, list[AcervoItem]]:

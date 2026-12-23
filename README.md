@@ -14,7 +14,7 @@ Site institucional e portfólio trilíngue (**Português**, **Inglês** e **Espa
   - QR Code integrado em formato raster (`WebP`) e vetorial (`SVG`) para importação direta dos contatos do artista em dispositivos móveis.
 - **Deploy Automatizado:**
   - Publicação contínua via **GitHub Actions** a partir da branch `main` para o ambiente `github-pages`.
-- **Metadados de compartilhamento:** descrições por página e idioma em `tools/build.py`, URLs canônicas e imagem Open Graph compartilhada em `site/assets/img/og/obras.jpg`.
+- **Metadados de compartilhamento:** descrições por página e idioma em `content/acervo.toml`, URLs canônicas e imagem Open Graph compartilhada em `site/assets/img/og/obras.jpg`.
 - **Página 404:** o GitHub Pages serve a página em português para endereços inexistentes; o seletor de idioma oferece versões em inglês e espanhol.
 - **Indexação:** `site/robots.txt` permite rastreamento e aponta para `site/sitemap.xml`, gerado no build com as URLs canônicas das páginas em todos os idiomas.
 

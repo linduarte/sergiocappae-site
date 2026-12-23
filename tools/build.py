@@ -16,6 +16,7 @@ from tools.load_acervo import (
     AcervoItem,
     group_by_section,
     load_acervo,
+    load_page_descriptions,
 )
 
 LangCode = Literal["pt", "en", "es"]
@@ -27,33 +28,6 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 SITE_DIR = ROOT_DIR / "site"
 PROJECT_ROOT = ROOT_DIR
 TEMPLATES_DIR = ROOT_DIR / "templates"
-
-PAGE_DESCRIPTIONS: dict[LangCode, dict[str, str]] = {
-    "pt": {
-        "index": "Acervo de Sergio Cappae: obras, biografia, exposições e projetos de arte.",
-        "obras": "Acervo de Sergio Cappae: obras, biografia, exposições e projetos de arte.",
-        "biografia": "Conheça a trajetória de vida e a formação artística de Sergio Cappae.",
-        "historico": "Explore a cronologia, exposições e registros históricos de Sergio Cappae.",
-        "arte-presente": "Conheça o projeto Arte + Presente de Sergio Cappae.",
-        "contato": "Entre em contato sobre o acervo, as obras e as exposições de Sergio Cappae.",
-    },
-    "en": {
-        "index": "Sergio Cappae's archive: artworks, biography, exhibitions, and art projects.",
-        "obras": "Explore the artworks in Sergio Cappae's archive.",
-        "biografia": "Discover Sergio Cappae's life and artistic background.",
-        "historico": "Explore Sergio Cappae's chronology, exhibitions, and historical records.",
-        "arte-presente": "Discover Sergio Cappae's Art + Present project.",
-        "contato": "Get in touch about Sergio Cappae's archive, artworks, and exhibitions.",
-    },
-    "es": {
-        "index": "Archivo de Sergio Cappae: obras, biografía, exposiciones y proyectos de arte.",
-        "obras": "Explore las obras del archivo de Sergio Cappae.",
-        "biografia": "Conozca la vida y la formación artística de Sergio Cappae.",
-        "historico": "Explore la cronología, exposiciones y registros históricos de Sergio Cappae.",
-        "arte-presente": "Conozca el proyecto Arte + Presente de Sergio Cappae.",
-        "contato": "Contacte sobre el archivo, las obras y las exposiciones de Sergio Cappae.",
-    },
-}
 
 UI_STRINGS: dict[LangCode, dict[str, str]] = {
     "pt": {
@@ -306,7 +280,7 @@ def load_obras_gallery(lang: LangCode = "pt") -> list[dict[str, str | int]]:
     if not thumbs_dir.is_dir():
         return []
 
-    items = []
+    items: list[dict[str, str | int]] = []
     for thumb in sorted(thumbs_dir.glob("*.webp"), key=_natural_key):
         # Ignora arquivos de capa/bio caso existam na pasta
         if thumb.name.lower() in {"pag 0.webp", "pag 00.webp"}:
@@ -392,6 +366,7 @@ def _build_page_context(
     subpath: str,
     page_id: str,
     ui: dict[str, str],
+    page_descriptions: dict[LangCode, dict[str, str]],
     grouped: dict[Section, list[AcervoItem]],
 ) -> dict[str, object]:
     """Build the template context for one generated page."""
@@ -399,7 +374,7 @@ def _build_page_context(
     description = (
         ui["not_found_lead"]
         if page_id == "404"
-        else PAGE_DESCRIPTIONS[lang]["index" if page_id == "landing" else page_id]
+        else page_descriptions[lang]["index" if page_id == "landing" else page_id]
     )
     page_path = subpath.removesuffix("index.html")
     context: dict[str, object] = {
@@ -512,6 +487,7 @@ def build_site(
         project_root=PROJECT_ROOT,
         require_all_translations=require_all_translations,
     )
+    page_descriptions = load_page_descriptions(toml_path)
     grouped = group_by_section(items)
 
     generated_files: list[Path] = []
@@ -529,7 +505,9 @@ def build_site(
     for lang in ("pt", "en", "es"):
         ui = UI_STRINGS[lang]
         for template_name, page_id, subpath in pages:
-            context = _build_page_context(lang, subpath, page_id, ui, grouped)
+            context = _build_page_context(
+                lang, subpath, page_id, ui, page_descriptions, grouped
+            )
             rendered = env.get_template(template_name).render(**context)
             out_file = output_path_for(lang, subpath)
             out_file.parent.mkdir(parents=True, exist_ok=True)

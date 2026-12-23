@@ -2,6 +2,30 @@
 
 # Revise os textos em PT, EN e ES e mantenha os parágrafos separados por linha em branco.
 
+[page_descriptions.pt]
+index = "Acervo de Sergio Cappae: obras, biografia, exposições e projetos de arte."
+obras = "Acervo de Sergio Cappae: obras, biografia, exposições e projetos de arte."
+biografia = "Conheça a trajetória de vida e a formação artística de Sergio Cappae."
+historico = "Explore a cronologia, exposições e registros históricos de Sergio Cappae."
+arte-presente = "Conheça o projeto Arte + Presente de Sergio Cappae."
+contato = "Entre em contato sobre o acervo, as obras e as exposições de Sergio Cappae."
+
+[page_descriptions.en]
+index = "Sergio Cappae's archive: artworks, biography, exhibitions, and art projects."
+obras = "Explore the artworks in Sergio Cappae's archive."
+biografia = "Discover Sergio Cappae's life and artistic background."
+historico = "Explore Sergio Cappae's chronology, exhibitions, and historical records."
+arte-presente = "Discover Sergio Cappae's Art + Present project."
+contato = "Get in touch about Sergio Cappae's archive, artworks, and exhibitions."
+
+[page_descriptions.es]
+index = "Archivo de Sergio Cappae: obras, biografía, exposiciones y proyectos de arte."
+obras = "Explore las obras del archivo de Sergio Cappae."
+biografia = "Conozca la vida y la formación artística de Sergio Cappae."
+historico = "Explore la cronología, exposiciones y registros históricos de Sergio Cappae."
+arte-presente = "Conozca el proyecto Arte + Presente de Sergio Cappae."
+contato = "Contacte sobre el archivo, las obras y las exposiciones de Sergio Cappae."
+
 
 
 [[items]]

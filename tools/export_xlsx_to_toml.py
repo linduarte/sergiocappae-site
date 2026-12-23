@@ -5,10 +5,13 @@ from __future__ import annotations
 import argparse
 import math
 import re
+import tomllib
 from pathlib import Path
 from typing import Any
 
 from openpyxl import load_workbook  # type: ignore[import-untyped]
+
+from tools.load_acervo import LANG_CODES, PAGE_DESCRIPTION_IDS  # type: ignore[import-untyped]
 
 
 def _clean_cell(value: Any) -> str:
@@ -76,6 +79,7 @@ def export_xlsx_to_toml(
     if not xlsx_path.exists():
         raise FileNotFoundError(f"Planilha não encontrada: {xlsx_path}")
 
+    description_blocks = _load_page_descriptions_blocks(toml_path)
     wb = load_workbook(filename=xlsx_path, data_only=True)
     ws = wb[sheet_name] if sheet_name else wb.active
 
@@ -85,7 +89,9 @@ def export_xlsx_to_toml(
     except StopIteration:
         toml_path.parent.mkdir(parents=True, exist_ok=True)
         toml_path.write_text(
-            "# Arquivo gerado a partir de planilha vazia\nitems = []\n",
+            "# Arquivo gerado a partir de planilha vazia\nitems = []\n"
+            + ("\n\n" + "\n\n".join(description_blocks) if description_blocks else "")
+            + "\n",
             encoding="utf-8",
         )
         return 0
@@ -95,6 +101,7 @@ def export_xlsx_to_toml(
         "# Gerado automaticamente a partir de acervo_cappae.xlsx",
         "# Revise os textos em PT, EN e ES e mantenha os parágrafos separados por linha em branco.",
         "",
+        *description_blocks,
     ]
 
     exported_count = 0
@@ -230,6 +237,42 @@ def export_xlsx_to_toml(
     toml_path.parent.mkdir(parents=True, exist_ok=True)
     toml_path.write_text("\n\n".join(blocks) + "\n", encoding="utf-8")
     return exported_count
+
+
+def _load_page_descriptions_blocks(toml_path: Path) -> list[str]:
+    """Preserve page descriptions when rewriting the spreadsheet-generated TOML."""
+    if not toml_path.is_file():
+        return []
+
+    with toml_path.open("rb") as fh:
+        data = tomllib.load(fh)
+
+    raw_descriptions = data.get("page_descriptions")
+    if raw_descriptions is None:
+        return []
+    if not isinstance(raw_descriptions, dict):
+        raise ValueError("'page_descriptions' deve ser uma tabela TOML.")
+
+    blocks: list[str] = []
+    for lang in LANG_CODES:
+        raw_language = raw_descriptions.get(lang)
+        if raw_language is None:
+            continue
+        if not isinstance(raw_language, dict):
+            raise ValueError(f"'page_descriptions.{lang}' deve ser uma tabela TOML.")
+
+        lines = [f"[page_descriptions.{lang}]"]
+        for page_id in PAGE_DESCRIPTION_IDS:
+            description = raw_language.get(page_id)
+            if description is None:
+                continue
+            if not isinstance(description, str):
+                raise ValueError(
+                    f"'page_descriptions.{lang}.{page_id}' deve ser texto."
+                )
+            lines.append(f"{page_id} = {_toml_escape_basic_string(description)}")
+        blocks.append("\n".join(lines))
+    return blocks
 
 
 def main() -> None:
