@@ -6,14 +6,15 @@
 }
 
 :root {
+  color-scheme: light dark;
+
   --font-sans: "Corbel", "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --bg-surface: #ffffff;
-  --border-subtle: #d8d8d8;
-  --text-muted: #555555;
+  --bg-surface: light-dark(#ffffff, #141414);
+  --border-subtle: light-dark(#d8d8d8, #333333);
+  --text-muted: light-dark(#555555, #a3a3a3);
 }
 
 html {
-  color-scheme: light;
   text-size-adjust: 100%;
 }
 
@@ -27,8 +28,8 @@ body {
   min-width: 320px;
   margin: 0;
   font-family: var(--font-sans);
-  color: #222222;
-  background: #ffffff;
+  color: light-dark(#222222, #f2f2f2);
+  background: var(--bg-surface);
   line-height: 1.5;
 }
 
@@ -1217,3 +1218,4 @@ body.page-contato .page-shell {
     transition-duration: 0.01ms !important;
   }
 }
+
